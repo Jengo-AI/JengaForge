@@ -11,7 +11,7 @@ import {
   runTransaction,
   serverTimestamp,
 } from 'firebase/firestore';
-import { db, auth } from '../firebase';
+import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { isValidHttpUrl, sanitizeClientErrorMessage, normalizeIsoTimestamp } from './securityUtils';
 
 export interface FetchToolsParams {
@@ -99,7 +99,8 @@ export const toolService = {
    * Fetch the persisted aggregate community upvote count for a canonical tool.
    */
   getToolUpvotes: async (toolId: string): Promise<number> => {
-    if (!getLocalToolById(toolId)) return 0;
+    if (!firebaseClient || !getLocalToolById(toolId)) return 0;
+    const { db } = firebaseClient;
     try {
       const statsSnap = await getDoc(doc(db, 'toolStats', toolId));
       if (statsSnap.exists()) {
@@ -117,6 +118,8 @@ export const toolService = {
    * Validates toolId against the canonical registry to prevent querying arbitrary document paths.
    */
   hasUserUpvoted: async (toolId: string): Promise<boolean> => {
+    if (!firebaseClient) return false;
+    const { db, auth } = firebaseClient;
     const user = auth.currentUser;
     if (!user || !getLocalToolById(toolId)) return false;
     try {
@@ -132,6 +135,8 @@ export const toolService = {
    * Toggle persistent upvote for a tool via atomic Firestore transaction (1 user + 1 tool = 1 vote).
    */
   upvoteTool: async (toolId: string): Promise<UpvoteResult> => {
+    if (!firebaseClient) return { status: 'error', message: FIREBASE_UNAVAILABLE };
+    const { db, auth } = firebaseClient;
     const user = auth.currentUser;
     if (!user) {
       return {
@@ -208,6 +213,8 @@ export const toolService = {
    * Fetch the signed-in creator's own community tool submissions.
    */
   getUserSubmissions: async (): Promise<ToolSubmission[]> => {
+    if (!firebaseClient) return [];
+    const { db, auth } = firebaseClient;
     const user = auth.currentUser;
     if (!user) return [];
     try {
@@ -243,6 +250,8 @@ export const toolService = {
    * Derives verified user identity from Firebase Auth (preventing spoofing).
    */
   submitTool: async (submission: ToolSubmission): Promise<{ success: boolean; message: string; data?: any }> => {
+    if (!firebaseClient) return { success: false, message: FIREBASE_UNAVAILABLE };
+    const { db, auth } = firebaseClient;
     const user = auth.currentUser;
     if (!user) {
       return {

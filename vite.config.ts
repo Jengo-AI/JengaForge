@@ -9,6 +9,11 @@ export default defineConfig(() => {
         port: 3000,
         host: '0.0.0.0',
       },
+      define: {
+        // Use Vercel's native markers even when no Vite framework preset is set.
+        __JF_VERCEL_ENV__: JSON.stringify(process.env.VERCEL_ENV ?? process.env.VITE_VERCEL_ENV ?? ''),
+        __JF_VERCEL_TARGET_ENV__: JSON.stringify(process.env.VERCEL_TARGET_ENV ?? process.env.VITE_VERCEL_TARGET_ENV ?? ''),
+      },
       plugins: [react(), tailwindcss()],
       resolve: {
         alias: {

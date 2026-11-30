@@ -2,11 +2,12 @@
 import React, { useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { FIREBASE_UNAVAILABLE } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { useTilt3D } from '../hooks/useTilt3D';
 
 export const AuthModal: React.FC = () => {
-  const { isAuthModalOpen, closeAuthModal, login } = useAuth();
+  const { isAuthModalOpen, closeAuthModal, login, isSignInAvailable } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const { ref, rotateX, rotateY, handleMouseMove, handleMouseLeave } = useTilt3D<HTMLDivElement>(5);
@@ -66,7 +67,7 @@ export const AuthModal: React.FC = () => {
               Welcome
             </h2>
             <p className="text-surface-muted text-sm font-mono">
-              Sign in to access your arsenal and build stacks.
+              {isSignInAvailable ? 'Sign in to access your arsenal and build stacks.' : FIREBASE_UNAVAILABLE}
             </p>
           </div>
 
@@ -75,7 +76,7 @@ export const AuthModal: React.FC = () => {
 
             <button
               onClick={handleGoogleLogin}
-              disabled={isLoading}
+              disabled={isLoading || !isSignInAvailable}
               type="button"
               className="w-full bg-white hover:bg-slate-200 text-dark-950 rounded-none font-black py-4 flex items-center justify-center gap-3 transition-all border-4 border-dark-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none disabled:opacity-70 uppercase tracking-widest"
             >

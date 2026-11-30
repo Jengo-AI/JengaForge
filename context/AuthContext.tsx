@@ -2,7 +2,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
-import { auth, db, googleProvider } from '../firebase';
+import { firebaseClient, FIREBASE_UNAVAILABLE, isProductionFirebase } from '../firebase';
 import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { isValidHttpUrl, sanitizeProfileUpdates, normalizeIsoTimestamp } from '../services/securityUtils';
@@ -35,15 +35,16 @@ export interface FirestoreErrorInfo {
 }
 
 export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
+  const auth = firebaseClient?.auth;
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo: auth.currentUser?.providerData?.map(provider => ({
+      userId: auth?.currentUser?.uid,
+      email: auth?.currentUser?.email,
+      emailVerified: auth?.currentUser?.emailVerified,
+      isAnonymous: auth?.currentUser?.isAnonymous,
+      tenantId: auth?.currentUser?.tenantId,
+      providerInfo: auth?.currentUser?.providerData?.map(provider => ({
         providerId: provider.providerId,
         email: provider.email,
       })) || []
@@ -66,6 +67,7 @@ interface AuthContextType {
   closeAuthModal: () => void;
   isAuthReady: boolean;
   authError: Error | null;
+  isSignInAvailable: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -73,10 +75,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [isAuthReady, setIsAuthReady] = useState(false);
+  const [isAuthReady, setIsAuthReady] = useState(firebaseClient === null);
   const [authError, setAuthError] = useState<Error | null>(null);
 
   useEffect(() => {
+    if (!firebaseClient) return;
+    const { auth, db } = firebaseClient;
     let unsubscribeSnapshot: (() => void) | null = null;
 
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
@@ -139,7 +143,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
           // Migrate any legacy local storage stacks to user's Firestore collection
           try {
-            const legacyLocalStacks = localStorage.getItem('user_stacks');
+            const legacyLocalStacks = isProductionFirebase ? localStorage.getItem('user_stacks') : null;
             if (legacyLocalStacks) {
               const parsed = JSON.parse(legacyLocalStacks);
               if (Array.isArray(parsed) && parsed.length > 0) {
@@ -153,7 +157,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             }
           } catch (migError) {
             console.error("Local stack migration error:", migError instanceof Error ? migError.message : "Unknown error");
-            localStorage.removeItem('user_stacks');
+            if (isProductionFirebase) localStorage.removeItem('user_stacks');
           }
         } catch (error) {
           try {
@@ -178,6 +182,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = async () => {
+    if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
+    const { auth, googleProvider } = firebaseClient;
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
@@ -187,7 +193,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateProfile = async (updates: Partial<User>) => {
-    if (!user) return;
+    if (!user || !firebaseClient) return;
+    const { db } = firebaseClient;
     try {
       const allowedUpdates = sanitizeProfileUpdates(updates);
 
@@ -205,8 +212,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const logout = async () => {
+    if (!firebaseClient) return;
     try {
-      await signOut(auth);
+      await signOut(firebaseClient.auth);
     } catch (error) {
       console.error("Logout failed", error);
     }
@@ -218,6 +226,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
+    if (!firebaseClient) return;
+    const { db } = firebaseClient;
     const isSaved = user.savedToolIds.includes(toolId);
     const updatedIds = isSaved 
       ? user.savedToolIds.filter(id => id !== toolId)
@@ -241,7 +251,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   return (
     <AuthContext.Provider value={{ 
       user, login, updateProfile, logout, toggleSavedTool, 
-      isAuthModalOpen, openAuthModal, closeAuthModal, isAuthReady, authError
+      isAuthModalOpen, openAuthModal, closeAuthModal, isAuthReady, authError,
+      isSignInAvailable: firebaseClient !== null
     }}>
       {children}
     </AuthContext.Provider>
