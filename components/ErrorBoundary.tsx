@@ -1,6 +1,6 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, LogOut } from 'lucide-react';
-import { auth } from '../firebase';
+import { firebaseClient } from '../firebase';
 
 interface Props {
   children?: ReactNode;
@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private handleSignOut = async () => {
     try {
-      await auth.signOut();
+      await firebaseClient?.auth.signOut();
       window.location.reload();
     } catch (e) {
       console.error(e);

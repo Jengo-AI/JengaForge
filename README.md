@@ -74,17 +74,11 @@ GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
 ### 3. Firebase Configuration
-Firebase web configuration is provided in `firebase-applet-config.json` for client-side authentication and Cloud Firestore persistence. Schema and access control are enforced via `firestore.rules`, automatically synced from `constants.ts` via `npm run sync:rules`.
+- **Local development:** run `npx firebase-tools emulators:start --only auth,firestore --project demo-jengaforge` with Java 21 installed, then start the app and open `http://localhost:3000`. Use a mock account from the local Google popup. The SDK uses the loopback Auth (9099) and Firestore (8085) emulators; do not use real credentials.
+- **Vercel Preview:** set `VITE_FIREBASE_PREVIEW_CONFIG` for **Preview only** (and each intended custom preview environment). Paste the JSON object for a dedicated, non-production Firebase Web App with its `projectId`, `authDomain`, `apiKey`, `messagingSenderId`, and `appId`. These are public client identifiers, not a service-account key. Use the stage project's default `<projectId>.firebaseapp.com` auth domain and default Firestore database. Ensure the Vercel system environment variables are exposed. If the config is missing, malformed, or identifies production, the catalog is available but the Firebase SDK is not started.
+- **Production:** the production build uses the existing `firebase-applet-config.json`. A build lacking both Vercel environment markers only enables production Firebase on the existing canonical host, `jenga-forge.vercel.app`; elsewhere it defaults to catalog-only. A preview-marked build never switches to production Firebase based on hostname. Use a fresh production build rather than promoting a preview artifact.
 
-If you prefer to connect your own Firebase project:
-1. Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com).
-2. Enable **Authentication** (Email/Password & Google Provider) and **Cloud Firestore**.
-3. Update `firebase-applet-config.json` with your project's web credentials.
-4. Sync and deploy the security rules:
-   ```bash
-   npm run sync:rules
-   firebase deploy --only firestore:rules
-   ```
+Before hosted testing, confirm the preview Web App and browser key belong to the same separate Firebase project in its console. Enable the Google provider there, add the exact preview hostname to that project's Authorized Domains, and apply this repository's Firestore rules and indexes to **that project only**. If using App Check, scope its browser site key to the matching environment. As a smoke test: verify the intended project, sign in with a test account, save and reload a disposable stack, test the share URL from a signed-out window, and verify that a second test account cannot edit the first account's stack. Under the current rules, saved stacks are publicly readable; use dummy data only. Remove the disposable stack after testing. Do not enable or run real model calls as part of this Firebase check.
 
 ### 4. Run Development Server
 ```bash
