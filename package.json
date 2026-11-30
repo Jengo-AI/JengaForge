@@ -11,8 +11,8 @@
     "start": "node dist/server.cjs",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "sync:rules": "tsx scripts/syncRules.ts",
-    "test": "npm run sync:rules && tsx --test tests/*.test.ts"
+    "sync:rules": "node --import tsx scripts/syncRules.ts",
+    "test": "npm run sync:rules && node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",

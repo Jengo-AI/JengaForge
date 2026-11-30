@@ -1,5 +1,6 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { TOOLS_REGISTRY, FEATURED_STACKS } from "../../constants.js";
+import type { ChatHistoryEntry } from "./aiValidation.js";
 
 const GEMINI_MODEL = "gemini-4-hydrogen";
 
@@ -171,7 +172,7 @@ export async function generateWorkflowSuggestion(userPrompt: string): Promise<an
   return parsed;
 }
 
-export async function generateChatResponse(message: string, history: any[] = []): Promise<string> {
+export async function generateChatResponse(message: string, history: ChatHistoryEntry[] = []): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("SERVER_API_KEY_NOT_CONFIGURED");
@@ -179,19 +180,10 @@ export async function generateChatResponse(message: string, history: any[] = [])
 
   const aiClient = createAiClient(apiKey);
 
-  const formattedHistory = Array.isArray(history)
-    ? history.slice(-10).map((h: any) => ({
-        role: h.role === "model" ? "model" : "user",
-        parts: Array.isArray(h.parts)
-          ? h.parts.map((p: any) => ({ text: String(p?.text || "").slice(0, 1000) }))
-          : [{ text: String(h.text || "").slice(0, 1000) }]
-      }))
-    : [];
-
   const response = await aiClient.models.generateContent({
     model: GEMINI_MODEL,
     contents: [
-      ...formattedHistory,
+      ...history,
       { role: "user", parts: [{ text: message.trim() }] },
     ],
     config: {

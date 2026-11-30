@@ -2,6 +2,7 @@ import { Router, Request, Response } from "express";
 import { TOOLS_REGISTRY, FEATURED_STACKS, getToolById, queryToolsRegistry, getRelatedTools } from "../../constants.js";
 import { chatLimiter, workflowSynthesisLimiter } from "../middleware/security.js";
 import { generateChatResponse, generateWorkflowSuggestion } from "../services/aiService.js";
+import { parseChatHistory, readJsonObject } from "../services/aiValidation.js";
 
 export const apiRouter = Router();
 
@@ -113,7 +114,7 @@ function handleAiRouteError(
   unconfiguredMessage: string,
   fallbackMessage: string
 ) {
-  const errMsg = err instanceof Error ? err.message : String(err);
+  const errMsg = err instanceof Error ? err.message : "";
   if (errMsg === "SERVER_API_KEY_NOT_CONFIGURED") {
     res.status(503).json({
       error: unconfiguredMessage,
@@ -130,14 +131,15 @@ function handleAiRouteError(
     return;
   }
 
-  console.error(`${routeLabel}:`, errMsg);
-  res.status(500).json({ error: fallbackMessage });
+  // Do not log upstream error bodies, which may contain provider or user data.
+  console.error(`${routeLabel}: upstream request failed`);
+  res.status(502).json({ error: fallbackMessage });
 }
 
 // Chat AI Route
 apiRouter.post("/chat", chatLimiter, async (req: Request, res: Response) => {
   try {
-    const { message, history } = req.body;
+    const { message, history } = readJsonObject(req.body) ?? {};
 
     if (!message || typeof message !== "string" || !message.trim()) {
       res.status(400).json({ error: "Message is required and must be non-empty text." });
@@ -149,8 +151,14 @@ apiRouter.post("/chat", chatLimiter, async (req: Request, res: Response) => {
       return;
     }
 
+    const validatedHistory = parseChatHistory(history);
+    if (!validatedHistory) {
+      res.status(400).json({ error: "History must contain user or model messages with text." });
+      return;
+    }
+
     try {
-      const text = await generateChatResponse(message, history);
+      const text = await generateChatResponse(message, validatedHistory);
       res.json({ status: "success", text });
     } catch (err: unknown) {
       handleAiRouteError(
@@ -161,8 +169,8 @@ apiRouter.post("/chat", chatLimiter, async (req: Request, res: Response) => {
         "Failed to generate AI response. Please try again later."
       );
     }
-  } catch (error: unknown) {
-    console.error("Unhandled Chat Controller Error:", error instanceof Error ? error.message : "Unknown error");
+  } catch {
+    console.error("Unhandled Chat Controller Error");
     res.status(500).json({ error: "Failed to process chat request." });
   }
 });
@@ -170,7 +178,7 @@ apiRouter.post("/chat", chatLimiter, async (req: Request, res: Response) => {
 // Workflow Synthesis Route - strictly limited to suggesting workflows using repository tools
 apiRouter.post("/workflow/suggest", workflowSynthesisLimiter, async (req: Request, res: Response) => {
   try {
-    const { prompt } = req.body;
+    const { prompt } = readJsonObject(req.body) ?? {};
 
     if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
       res.status(400).json({ error: "Workflow goal prompt is required and must be non-empty text." });
@@ -194,8 +202,8 @@ apiRouter.post("/workflow/suggest", workflowSynthesisLimiter, async (req: Reques
         "Failed to synthesize workflow suggestion. Please try again."
       );
     }
-  } catch (error: unknown) {
-    console.error("Unhandled Workflow Controller Error:", error instanceof Error ? error.message : "Unknown error");
+  } catch {
+    console.error("Unhandled Workflow Controller Error");
     res.status(500).json({ error: "Failed to process workflow synthesis request." });
   }
 });
