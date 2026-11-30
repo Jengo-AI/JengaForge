@@ -171,11 +171,20 @@ export function requestLogger(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
-export function errorHandler(err: any, _req: Request, res: Response, _next: NextFunction) {
-  console.error("Unhandled Server Error:", err?.message || "Unknown error");
+export function errorHandler(err: unknown, _req: Request, res: Response, next: NextFunction) {
   if (res.headersSent) {
-    _next(err);
+    next(err);
     return;
   }
+  const kind = err && typeof err === "object" && "type" in err ? err.type : undefined;
+  if (kind === "entity.parse.failed") {
+    res.status(400).json({ error: "Invalid request body." });
+    return;
+  }
+  if (kind === "entity.too.large") {
+    res.status(413).json({ error: "Request body exceeds the size limit." });
+    return;
+  }
+  console.error("Unhandled Server Error");
   res.status(500).json({ error: "Internal Server Error" });
 }

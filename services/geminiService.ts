@@ -13,7 +13,10 @@ export const chatWithGemini = async (
       },
       body: JSON.stringify({
         message,
-        history,
+        history: history.slice(-10).map(({ role, parts }) => ({
+          role,
+          parts: parts.slice(0, 4).map(({ text }) => ({ text: text.slice(0, 1000) })),
+        })),
       }),
     });
 
