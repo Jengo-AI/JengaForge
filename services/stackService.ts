@@ -1,5 +1,5 @@
 import { collection, doc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from 'firebase/firestore';
-import { db, auth } from '../firebase';
+import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { handleFirestoreError, OperationType } from '../context/AuthContext';
 import { TOOLS_REGISTRY } from '../constants';
 import { normalizeIsoTimestamp } from './securityUtils';
@@ -25,7 +25,8 @@ export function filterCanonicalToolIds(ids: unknown[]): string[] {
 
 export const stackService = {
   async getUserStacks(userId: string): Promise<UserStack[]> {
-    if (!userId) return [];
+    if (!userId || !firebaseClient) return [];
+    const { db } = firebaseClient;
     try {
       const q = query(collection(db, 'stacks'), where('userId', '==', userId));
       const snapshot = await getDocs(q);
@@ -44,6 +45,8 @@ export const stackService = {
   },
 
   async getStackById(stackId: string): Promise<UserStack | null> {
+    if (!firebaseClient) return null;
+    const { db } = firebaseClient;
     try {
       const docRef = doc(db, 'stacks', stackId);
       const docSnap = await getDoc(docRef);
@@ -63,6 +66,8 @@ export const stackService = {
   },
 
   async createStack(name: string, initialToolIds: string[] = []): Promise<UserStack> {
+    if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
+    const { db, auth } = firebaseClient;
     const verifiedUid = auth.currentUser?.uid;
     if (!verifiedUid) throw new Error("Authenticated session is required to create a stack");
     
@@ -96,6 +101,8 @@ export const stackService = {
   },
 
   async updateStackTools(stackId: string, toolIds: string[]): Promise<boolean> {
+    if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
+    const { db } = firebaseClient;
     const validatedToolIds = filterCanonicalToolIds(toolIds);
     try {
       const docRef = doc(db, 'stacks', stackId);
@@ -111,6 +118,8 @@ export const stackService = {
   },
 
   async deleteStack(stackId: string): Promise<boolean> {
+    if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
+    const { db } = firebaseClient;
     try {
       const docRef = doc(db, 'stacks', stackId);
       await deleteDoc(docRef);

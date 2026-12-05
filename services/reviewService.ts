@@ -1,5 +1,5 @@
 import { collection, doc, getDoc, setDoc, getDocs, query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
-import { db, auth } from '../firebase';
+import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { handleFirestoreError, OperationType } from '../context/AuthContext';
 import { getToolById } from '../constants';
 import { isValidHttpUrl, sanitizeClientErrorMessage, normalizeIsoTimestamp } from './securityUtils';
@@ -18,7 +18,8 @@ export interface Review {
 
 export const reviewService = {
   getToolReviews: async (toolId: string): Promise<Review[]> => {
-    if (!getToolById(toolId)) return [];
+    if (!firebaseClient || !getToolById(toolId)) return [];
+    const { db } = firebaseClient;
     try {
       const q = query(
         collection(db, 'reviews'),
@@ -57,6 +58,8 @@ export const reviewService = {
     rating: number,
     text: string
   ): Promise<Review | null> => {
+    if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
+    const { db, auth } = firebaseClient;
     const currentUser = auth.currentUser;
     if (!currentUser) {
       throw new Error("Authentication required to submit a review.");
