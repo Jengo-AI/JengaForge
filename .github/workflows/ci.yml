@@ -8,21 +8,21 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   validate:
     name: Lint, Test, Security & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20.x
+      - name: Setup Node.js 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install Dependencies
@@ -62,3 +62,9 @@ jobs:
         run: |
           mkdir -p build-artifacts
           npm list --json --all > build-artifacts/sbom.json
+      - name: Upload dependency inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-inventory
+          path: build-artifacts/sbom.json
+          if-no-files-found: error
