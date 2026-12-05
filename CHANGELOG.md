@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Validate and bound assistant conversation history in both the client and API. Return consistent JSON errors for invalid or oversized requests without logging request-body or upstream error contents.
+- Keep unknown API routes out of the SPA fallback and respect the host-provided port in the standalone server.
+
 ## [4.1.0] - 2026-11-17
 
 ### Codebase Audit Fixes, Gemini 4 Server Proxy & Security Hardening

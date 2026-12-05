@@ -29,6 +29,26 @@ test("Vercel API adapter serves direct and rewritten JSON requests", async () =>
     const missing = await fetch(`${base}/api/index?__jf_route=unknown`);
     assert.equal(missing.status, 404);
     assert.match(missing.headers.get("content-type") ?? "", /application\/json/);
+
+    const malformed = await fetch(`${base}/api/chat`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{",
+    });
+    assert.equal(malformed.status, 400);
+    assert.deepEqual(await malformed.json(), { error: "Invalid request body." });
+
+    const unsupportedHistory = await fetch(`${base}/api/chat`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "Explain this workflow", history: [null] }),
+    });
+    assert.equal(unsupportedHistory.status, 400);
+    assert.match((await unsupportedHistory.json()).error, /History/);
+
+    const tooLarge = await fetch(`${base}/api/workflow/suggest`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: "x".repeat(52_000) }),
+    });
+    assert.equal(tooLarge.status, 413);
+    assert.deepEqual(await tooLarge.json(), { error: "Request body exceeds the size limit." });
   } finally {
     await new Promise<void>((resolve, reject) => server.close((error) => {
       if (error) reject(error);
