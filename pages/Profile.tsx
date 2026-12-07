@@ -256,7 +256,7 @@ export const Profile: React.FC = () => {
                           {sub.category} · {sub.pricing}
                         </span>
                         <span className={`px-2 py-0.5 border text-[10px] font-mono font-bold uppercase tracking-widest ${statusBadge}`}>
-                          {sub.status.replace('_', ' ')}
+                          {sub.status?.replace('_', ' ') ?? 'Status unavailable'}
                         </span>
                       </div>
                       <h3 className="text-xl font-black text-surface-text uppercase tracking-wider">{sub.name}</h3>
