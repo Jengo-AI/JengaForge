@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { initializeTestEnvironment, assertFails, assertSucceeds, RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
+import { collection, query, where, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { TOOLS_REGISTRY } from '../constants';
 import { chatWithGemini } from '../services/geminiService';
 
@@ -150,10 +150,18 @@ test('Integration & Production Flows Verification', async (t) => {
         })
       );
 
-      // Step B: Anyone (including unauthenticated users) can read the public stack
-      await assertSucceeds(
-        getDoc(doc(anon, 'stacks', stackId))
-      );
+      // New and legacy stacks are private until their owner enables link sharing.
+      await assertSucceeds(getDoc(doc(user1, 'stacks', stackId)));
+      const ownStacks = await assertSucceeds(getDocs(query(collection(user1, 'stacks'), where('userId', '==', 'user_creator_01'))));
+      assert.equal(ownStacks.size, 1);
+      await assertFails(getDoc(doc(anon, 'stacks', stackId)));
+      await assertFails(getDoc(doc(user2, 'stacks', stackId)));
+      await assertFails(updateDoc(doc(user2, 'stacks', stackId), { shared: true, updatedAt: serverTimestamp() }));
+      await assertSucceeds(updateDoc(doc(user1, 'stacks', stackId), { shared: true, updatedAt: serverTimestamp() }));
+      await assertSucceeds(getDoc(doc(anon, 'stacks', stackId)));
+      await assertFails(getDocs(query(collection(anon, 'stacks'), where('shared', '==', true))));
+      await assertSucceeds(updateDoc(doc(user1, 'stacks', stackId), { shared: false, updatedAt: serverTimestamp() }));
+      await assertFails(getDoc(doc(anon, 'stacks', stackId)));
 
       // Step C: User 1 updates their stack
       await assertSucceeds(

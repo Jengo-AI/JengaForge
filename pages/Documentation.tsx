@@ -39,7 +39,7 @@ export const Documentation: React.FC = () => {
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Sign in with Google to save tools to your Arsenal and build custom stacks persisted to Cloud Firestore across sessions and devices.</li>
                 <li>Synthesize end-to-end toolchains using Jengo&apos;s AI Workflow Architect and save verified pipelines directly to your workspace.</li>
-                <li>Share custom stacks via public URLs, social cards, or one-click cloning.</li>
+                <li>Custom stacks are private until you enable link sharing. You can turn sharing off at any time.</li>
               </ul>
             </div>
           </div>

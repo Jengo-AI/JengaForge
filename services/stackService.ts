@@ -11,6 +11,7 @@ export interface UserStack {
   toolIds: string[];
   createdAt: string;
   updatedAt: string;
+  shared: boolean;
 }
 
 const CANONICAL_TOOL_IDS = new Set<string>(TOOLS_REGISTRY.map(t => t.id));
@@ -34,6 +35,7 @@ export const stackService = {
         const data = doc.data();
         return {
           ...data,
+          shared: data.shared === true,
           createdAt: normalizeIsoTimestamp(data.createdAt),
           updatedAt: normalizeIsoTimestamp(data.updatedAt),
         } as UserStack;
@@ -54,12 +56,14 @@ export const stackService = {
         const data = docSnap.data();
         return {
           ...data,
+          shared: data.shared === true,
           createdAt: normalizeIsoTimestamp(data.createdAt),
           updatedAt: normalizeIsoTimestamp(data.updatedAt),
         } as UserStack;
       }
       return null;
     } catch (error) {
+      if ((error as { code?: string } | null)?.code === 'permission-denied') return null;
       handleFirestoreError(error, OperationType.GET, `stacks/${stackId}`);
       return null;
     }
@@ -73,7 +77,7 @@ export const stackService = {
     
     // Strict registry validation: only canonical registered tools are persisted
     const validatedToolIds = filterCanonicalToolIds(initialToolIds);
-    const sanitizedName = name.trim().slice(0, 100) || "Custom Workflow Stack";
+    const sanitizedName = name.trim().slice(0, 99) || "Custom Workflow Stack";
 
     try {
       const newStackRef = doc(collection(db, 'stacks'));
@@ -91,6 +95,7 @@ export const stackService = {
         userId: verifiedUid,
         name: sanitizedName,
         toolIds: validatedToolIds,
+        shared: false,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
@@ -115,6 +120,11 @@ export const stackService = {
       handleFirestoreError(error, OperationType.UPDATE, `stacks/${stackId}`);
       return false;
     }
+  },
+
+  async setStackSharing(stackId: string, shared: boolean): Promise<void> {
+    if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
+    await updateDoc(doc(firebaseClient.db, 'stacks', stackId), { shared, updatedAt: serverTimestamp() });
   },
 
   async deleteStack(stackId: string): Promise<boolean> {
