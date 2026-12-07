@@ -277,9 +277,7 @@ export const ArchitecturalGrid: React.FC = () => {
           <bufferGeometry>
             <bufferAttribute
               attach="attributes-position"
-              count={4}
-              array={new Float32Array([-1.5, 0, 0, 1.5, 0, 0, 0, -1.5, 0, 0, 1.5, 0])}
-              itemSize={3}
+              args={[new Float32Array([-1.5, 0, 0, 1.5, 0, 0, 0, -1.5, 0, 0, 1.5, 0]), 3]}
             />
           </bufferGeometry>
           <lineBasicMaterial color={BRAND_YELLOW} transparent opacity={0.8} />
@@ -369,9 +367,7 @@ export const ParticleField: React.FC = () => {
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={particleCount}
-          array={positions}
-          itemSize={3}
+          args={[positions, 3]}
         />
       </bufferGeometry>
       <pointsMaterial

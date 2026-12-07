@@ -179,7 +179,7 @@ export const ApiDocs: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <span className="px-3 py-1.5 bg-dark-800 border-2 border-green-500 text-green-400 font-mono text-xs font-black uppercase tracking-widest">
-              {healthStatus?.ok ? `READY (${healthStatus.latencyMs}ms)` : 'REST API'}
+              {healthStatus?.ok ? `READY (${healthStatus.latencyMs}ms)` : healthStatus ? 'API UNAVAILABLE' : 'CHECKING API'}
             </span>
             <span className="px-3 py-1.5 bg-dark-800 border-2 border-dark-600 text-jenga-500 font-mono text-xs font-black uppercase tracking-widest">
               v{sysInfo?.version || '4.1.0'}
@@ -191,7 +191,7 @@ export const ApiDocs: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono">
           <div className="p-4 bg-dark-900 border-2 border-dark-700">
             <span className="text-[10px] text-surface-muted uppercase tracking-widest block mb-1">
-              Active Tools in DB
+              Tools in Registry
             </span>
             <span className="text-2xl md:text-3xl font-black text-jenga-500">
               {stats?.totalTools ?? sysInfo?.totalTools ?? TOOLS_REGISTRY.length}
@@ -209,7 +209,7 @@ export const ApiDocs: React.FC = () => {
 
           <div className="p-4 bg-dark-900 border-2 border-dark-700">
             <span className="text-[10px] text-surface-muted uppercase tracking-widest block mb-1">
-              Indexed Reviews
+              Registry Review Count
             </span>
             <span className="text-2xl md:text-3xl font-black text-surface-text">
               {fallbackReviewsCount}
@@ -465,7 +465,7 @@ export const ApiDocs: React.FC = () => {
                 <strong>Strict Canonical Whitelist:</strong> Synthesized workflows validate every returned tool ID against the active <code className="text-jenga-500">TOOLS_REGISTRY</code> catalog before responding to clients.
               </li>
               <li>
-                <strong>Rate Limiting, Helmet CSP & Origin Controls:</strong> API routes enforce per-IP rate limiting, strict Content Security Policy headers, HPP protection, and explicit CORS origin allowlists.
+                <strong>Rate Limiting, Helmet CSP & Origin Controls:</strong> API routes enforce per-IP limits, browser security headers, and an origin allowlist. Ask AI endpoints are off during the catalog pilot.
               </li>
             </ul>
           </div>

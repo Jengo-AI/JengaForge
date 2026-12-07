@@ -1,3 +1,4 @@
+import { verifyApiHealth } from './apiHealth';
 import { Tool, ToolSubmission, PlatformStats, ToolsApiResponse } from '../types';
 import { getToolById as getLocalToolById, queryToolsRegistry, getRelatedTools } from '../constants';
 import {
@@ -321,16 +322,6 @@ export const toolService = {
    * Check backend health and ping latency
    */
   checkServerHealth: async (): Promise<{ ok: boolean; latencyMs: number; statusText: string }> => {
-    const start = performance.now();
-    try {
-      const res = await fetch('/api/health');
-      const latencyMs = Math.round(performance.now() - start);
-      if (res.ok) {
-        return { ok: true, latencyMs, statusText: 'ONLINE' };
-      }
-      return { ok: false, latencyMs, statusText: `HTTP ${res.status}` };
-    } catch {
-      return { ok: false, latencyMs: 0, statusText: 'OFFLINE' };
-    }
+    return verifyApiHealth('/api/health');
   },
 };
