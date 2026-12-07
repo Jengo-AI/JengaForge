@@ -6,55 +6,8 @@ import { firebaseClient, FIREBASE_UNAVAILABLE, isProductionFirebase } from '../f
 import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { isValidHttpUrl, sanitizeProfileUpdates, normalizeIsoTimestamp } from '../services/securityUtils';
+import { handleFirestoreError, OperationType } from '../services/firebaseErrors';
 import { stackService } from '../services/stackService';
-
-export enum OperationType {
-  CREATE = 'create',
-  UPDATE = 'update',
-  DELETE = 'delete',
-  LIST = 'list',
-  GET = 'get',
-  WRITE = 'write',
-}
-
-export interface FirestoreErrorInfo {
-  error: string;
-  operationType: OperationType;
-  path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
-}
-
-export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
-  const auth = firebaseClient?.auth;
-  const errInfo: FirestoreErrorInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth?.currentUser?.uid,
-      email: auth?.currentUser?.email,
-      emailVerified: auth?.currentUser?.emailVerified,
-      isAnonymous: auth?.currentUser?.isAnonymous,
-      tenantId: auth?.currentUser?.tenantId,
-      providerInfo: auth?.currentUser?.providerData?.map(provider => ({
-        providerId: provider.providerId,
-        email: provider.email,
-      })) || []
-    },
-    operationType,
-    path
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
-}
 
 interface AuthContextType {
   user: User | null;
@@ -102,7 +55,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         }, (error) => {
           try {
-            handleFirestoreError(error, OperationType.GET, `users/${firebaseUser.uid}`);
+            handleFirestoreError(error, OperationType.GET);
           } catch (e) {
             setAuthError(e as Error);
           }
@@ -155,13 +108,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               }
               localStorage.removeItem('user_stacks');
             }
-          } catch (migError) {
-            console.error("Local stack migration error:", migError instanceof Error ? migError.message : "Unknown error");
+          } catch {
+            console.warn("Local stack migration did not finish.");
             if (isProductionFirebase) localStorage.removeItem('user_stacks');
           }
         } catch (error) {
           try {
-            handleFirestoreError(error, OperationType.GET, `users/${firebaseUser.uid}`);
+            handleFirestoreError(error, OperationType.GET);
           } catch (e) {
             setAuthError(e as Error);
           }
@@ -184,12 +137,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async () => {
     if (!firebaseClient) throw new Error(FIREBASE_UNAVAILABLE);
     const { auth, googleProvider } = firebaseClient;
-    try {
-      await signInWithPopup(auth, googleProvider);
-    } catch (error) {
-      console.error("Login failed", error);
-      throw error;
-    }
+    await signInWithPopup(auth, googleProvider);
   };
 
   const updateProfile = async (updates: Partial<User>) => {
@@ -204,7 +152,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await updateDoc(userRef, allowedUpdates);
     } catch (error) {
       try {
-        handleFirestoreError(error, OperationType.UPDATE, `users/${user.id}`);
+        handleFirestoreError(error, OperationType.UPDATE);
       } catch (e) {
         setAuthError(e as Error);
       }
@@ -215,8 +163,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!firebaseClient) return;
     try {
       await signOut(firebaseClient.auth);
-    } catch (error) {
-      console.error("Logout failed", error);
+    } catch {
+      console.warn("Could not sign out. Please try again.");
     }
   };
 
@@ -238,7 +186,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await updateDoc(userRef, { savedToolIds: updatedIds });
     } catch (error) {
       try {
-        handleFirestoreError(error, OperationType.UPDATE, `users/${user.id}`);
+        handleFirestoreError(error, OperationType.UPDATE);
       } catch (e) {
         setAuthError(e as Error);
       }

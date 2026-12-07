@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FIREBASE_UNAVAILABLE } from '../firebase';
+import { authFailureMessage, firebaseErrorCode } from '../services/firebaseErrors';
 import { useAuth } from '../context/AuthContext';
 import { useTilt3D } from '../hooks/useTilt3D';
 
@@ -19,13 +20,8 @@ export const AuthModal: React.FC = () => {
     try {
       await login();
       closeAuthModal();
-    } catch (err: any) {
-      // Ignore the error if the user simply closed the popup
-      if (err?.code === 'auth/popup-closed-by-user') {
-        console.log('Login popup closed by user');
-      } else {
-        setError(err.message || "Authentication failed");
-      }
+    } catch (err: unknown) {
+      if (firebaseErrorCode(err) !== 'auth/popup-closed-by-user') setError(authFailureMessage(err));
     } finally {
       setIsLoading(false);
     }

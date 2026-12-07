@@ -1,6 +1,6 @@
 import { collection, doc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from 'firebase/firestore';
 import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
-import { handleFirestoreError, OperationType } from '../context/AuthContext';
+import { handleFirestoreError, OperationType } from './firebaseErrors';
 import { TOOLS_REGISTRY } from '../constants';
 import { normalizeIsoTimestamp } from './securityUtils';
 
@@ -41,7 +41,7 @@ export const stackService = {
         } as UserStack;
       });
     } catch (error) {
-      handleFirestoreError(error, OperationType.LIST, 'stacks');
+      handleFirestoreError(error, OperationType.LIST);
       return [];
     }
   },
@@ -64,7 +64,7 @@ export const stackService = {
       return null;
     } catch (error) {
       if ((error as { code?: string } | null)?.code === 'permission-denied') return null;
-      handleFirestoreError(error, OperationType.GET, `stacks/${stackId}`);
+      handleFirestoreError(error, OperationType.GET);
       return null;
     }
   },
@@ -100,7 +100,7 @@ export const stackService = {
         updatedAt: new Date().toISOString(),
       };
     } catch (error) {
-      handleFirestoreError(error, OperationType.CREATE, `stacks`);
+      handleFirestoreError(error, OperationType.CREATE);
       throw error;
     }
   },
@@ -117,7 +117,7 @@ export const stackService = {
       });
       return true;
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, `stacks/${stackId}`);
+      handleFirestoreError(error, OperationType.UPDATE);
       return false;
     }
   },
@@ -135,7 +135,7 @@ export const stackService = {
       await deleteDoc(docRef);
       return true;
     } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, `stacks/${stackId}`);
+      handleFirestoreError(error, OperationType.DELETE);
       return false;
     }
   }
