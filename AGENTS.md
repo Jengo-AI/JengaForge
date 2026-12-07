@@ -26,3 +26,7 @@ Before completing any coding task, an AI assistant should confirm the following:
 ## 📦 Versioning Mechanics
 - When adding a significant feature (e.g., Firestore Storage), update the **App Version** in `CHANGELOG.md` properly using SemVer formatting.
 - Check and update `PLANNING.md` when closing out major Phase goals. Check off boxes in `TASKS.md` when micro-tickets are closed.
+
+## Engineering workflow skills
+
+At the start of a coding task, check whether an AI Hero workflow fits. Use the relevant [repository-local skill](.agents/skills/README.md); consult AI Hero when local guidance is missing or needs verification. Existing repository and CI requirements still apply.
