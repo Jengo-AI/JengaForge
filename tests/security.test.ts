@@ -86,7 +86,7 @@ test('Security: Stack Tool IDs Canonical Enforcement (Production Implementation)
 test('Security: CORS Origin Policy (Production Implementation)', async (t) => {
   await t.test('allows official production domains in production mode', () => {
     assert.equal(isAllowedOrigin('https://jenga-forge.vercel.app', true), true);
-    assert.equal(isAllowedOrigin('https://jengaforge.ai', true), true);
+    assert.equal(isAllowedOrigin('https://jengaforge.ai', true), false);
     assert.equal(isAllowedOrigin(undefined, true), true); // Server-to-server / curl
   });
 

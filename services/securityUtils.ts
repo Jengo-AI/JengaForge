@@ -54,7 +54,6 @@ export function isValidHttpUrl(value: string, requireHttps = false): boolean {
  */
 export const PRODUCTION_ALLOWED_ORIGINS: ReadonlySet<string> = new Set([
   'https://jenga-forge.vercel.app',
-  'https://jengaforge.ai',
 ]);
 
 /**

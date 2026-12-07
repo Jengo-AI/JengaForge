@@ -28,7 +28,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   const [activeTab, setActiveTab] = useState<'share' | 'preview' | 'embed'>('share');
 
   // Compute canonical share URL
-  const resolvedUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://jengaforge.ai');
+  const resolvedUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://jenga-forge.vercel.app');
   const shareText = `${title} — on JengaForge (Jengo.AI Suite)`;
   const hashtagList = tags.length > 0
     ? tags.slice(0, 3).map(t => t.replace(/[^a-zA-Z0-9]/g, '')).filter(Boolean).join(',')
@@ -346,7 +346,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-mono uppercase tracking-widest text-surface-muted">
-                          jengaforge.ai
+                          jenga-forge.vercel.app
                         </span>
                         <span className="text-dark-600">•</span>
                         <span className="text-[10px] font-mono uppercase tracking-widest text-jenga-500">
