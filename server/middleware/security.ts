@@ -8,57 +8,17 @@ import path from "path";
 import { isIP } from "node:net";
 import { isAllowedOrigin } from "../../services/securityUtils.js";
 
-export function parseForwardedForIp(forwardedHeader: string | string[] | undefined): string | null {
-  const raw = Array.isArray(forwardedHeader) ? forwardedHeader[0] : forwardedHeader;
-  if (!raw || typeof raw !== "string") return null;
-
-  const segments = raw.split(",");
-  for (let i = segments.length - 1; i >= 0; i--) {
-    const match = segments[i].match(/(?:^|;)\s*for=(?:"([^"]+)"|([^;\s]+))/i);
-    let candidate = (match?.[1] || match?.[2] || "").trim();
-    if (!candidate || candidate.toLowerCase() === "unknown" || candidate.startsWith("_")) {
-      continue;
-    }
-
-    if (candidate.startsWith("[")) {
-      const closingBracket = candidate.indexOf("]");
-      if (closingBracket !== -1) {
-        candidate = candidate.slice(1, closingBracket);
-      }
-    } else if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(candidate)) {
-      candidate = candidate.slice(0, candidate.lastIndexOf(":"));
-    }
-
-    if (isIP(candidate)) {
-      return candidate;
-    }
-  }
-  return null;
-}
-
-export function getRateLimitClientIp(req: Request): string {
-  const trustProxyEnabled = req.app?.get("trust proxy") !== false;
-  const socketIp = req.socket?.remoteAddress || "127.0.0.1";
-  const expressIp = req.ip;
-
-  if (trustProxyEnabled) {
-    if (expressIp && expressIp !== socketIp && isIP(expressIp)) {
-      return expressIp;
-    }
-    const forwardedIp = parseForwardedForIp(req.headers?.forwarded);
-    if (forwardedIp) {
-      return forwardedIp;
-    }
-  }
-
-  return expressIp && isIP(expressIp) ? expressIp : socketIp;
+export function getRateLimitClientIp(req: Pick<Request, 'ip' | 'socket'>): string {
+  // Only use the client IP resolved by Express's configured trusted-proxy chain.
+  const ip = req.ip ?? '';
+  return isIP(ip) ? ip : req.socket.remoteAddress || '127.0.0.1';
 }
 
 export function configureSecurity(app: Express) {
   // Configure trust proxy safely for Cloud Run / reverse-proxy deployments (dev preview & production):
   // - If TRUST_PROXY is explicitly set ("false", hop count like "1", or subnet name like "loopback"), honor it.
   // - Never set boolean `true` directly (avoid permissive bypass); map "true" to 1 hop.
-  // - Default to 1 reverse proxy hop so X-Forwarded-For / Forwarded headers from Cloud Run are handled cleanly.
+  // - Default to 1 reverse proxy hop so the trusted X-Forwarded-For chain from Cloud Run are handled cleanly.
   const rawTrustProxy = process.env.TRUST_PROXY;
   if (rawTrustProxy !== undefined) {
     if (rawTrustProxy === "false") {
@@ -165,7 +125,7 @@ export function requestLogger(req: Request, res: Response, next: NextFunction) {
     const start = Date.now();
     res.on('finish', () => {
       const duration = Date.now() - start;
-      console.log(`[API] ${req.method} ${req.originalUrl || req.path} -> ${res.statusCode} (${duration}ms)`);
+      console.log(`[API] ${req.method} ${req.path} -> ${res.statusCode} (${duration}ms)`);
     });
   }
   next();

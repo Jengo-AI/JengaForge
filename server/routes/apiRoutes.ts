@@ -158,6 +158,10 @@ apiRouter.post("/chat", chatLimiter, async (req: Request, res: Response) => {
     }
 
     try {
+      if (process.env.ENABLE_AI_ASSISTANT !== 'true') {
+        res.status(503).json({ error: "AI assistant is currently unavailable." });
+        return;
+      }
       const text = await generateChatResponse(message, validatedHistory);
       res.json({ status: "success", text });
     } catch (err: unknown) {
@@ -165,7 +169,7 @@ apiRouter.post("/chat", chatLimiter, async (req: Request, res: Response) => {
         res,
         err,
         "Gemini Chat Route Error",
-        "Gemini API key is not configured on the server. Set GEMINI_API_KEY in Secrets or your server environment.",
+        "AI assistant is currently unavailable.",
         "Failed to generate AI response. Please try again later."
       );
     }
@@ -191,6 +195,10 @@ apiRouter.post("/workflow/suggest", workflowSynthesisLimiter, async (req: Reques
     }
 
     try {
+      if (process.env.ENABLE_AI_ASSISTANT !== 'true') {
+        res.status(503).json({ error: "AI assistant is currently unavailable." });
+        return;
+      }
       const suggestion = await generateWorkflowSuggestion(prompt);
       res.json({ status: "success", data: suggestion });
     } catch (err: unknown) {
@@ -198,7 +206,7 @@ apiRouter.post("/workflow/suggest", workflowSynthesisLimiter, async (req: Reques
         res,
         err,
         "Workflow Suggest Route Error",
-        "Gemini workflow service is not configured on the server. Set GEMINI_API_KEY in Secrets or your server environment.",
+        "AI assistant is currently unavailable.",
         "Failed to synthesize workflow suggestion. Please try again."
       );
     }

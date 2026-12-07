@@ -158,21 +158,18 @@ test('Security: Profile Mutation Sanitization (Production Implementation)', asyn
   });
 });
 
-test('Security: Proxy Trust & Rate Limiter Forwarded Header Resolution', async (t) => {
-  const { parseForwardedForIp, configureSecurity, apiLimiter } = await import('../server/middleware/security');
+test('Security: Rate Limiter Uses Express Trusted Proxy Resolution', async (t) => {
+  const { getRateLimitClientIp, configureSecurity, apiLimiter } = await import('../server/middleware/security');
   const expressModule = await import('express');
   const express = expressModule.default;
 
-  await t.test('parses valid IPv4, IPv4:port, and bracketed IPv6 tokens from RFC 7239 Forwarded headers', () => {
-    assert.equal(parseForwardedForIp('for=203.0.113.195;proto=https;by=203.0.113.43'), '203.0.113.195');
-    assert.equal(parseForwardedForIp('for="198.51.100.17:4711";proto=https'), '198.51.100.17');
-    assert.equal(parseForwardedForIp('for="[2001:db8:cafe::17]:4711";proto=https'), '2001:db8:cafe::17');
-    assert.equal(parseForwardedForIp('for=10.0.0.1, for=203.0.113.60;proto=https'), '203.0.113.60');
-    assert.equal(parseForwardedForIp('for=unknown, for=_hidden'), null);
-    assert.equal(parseForwardedForIp(undefined), null);
+  await t.test('uses the framework-resolved address and falls back to the socket', () => {
+    const socket = { remoteAddress: '127.0.0.1' } as import('net').Socket;
+    assert.equal(getRateLimitClientIp({ ip: '203.0.113.5', socket }), '203.0.113.5');
+    assert.equal(getRateLimitClientIp({ip: undefined, socket}), '127.0.0.1');
   });
 
-  await t.test('handles X-Forwarded-For and Forwarded headers through apiLimiter without ValidationErrors', async () => {
+  await t.test('uses the configured reverse proxy without limiter warnings', async () => {
     const app = express();
     configureSecurity(app);
     assert.equal(app.get('trust proxy'), 1);
@@ -197,7 +194,6 @@ test('Security: Proxy Trust & Rate Limiter Forwarded Header Resolution', async (
       const res = await fetch(`http://127.0.0.1:${address.port}/api/ping`, {
         headers: {
           'X-Forwarded-For': '203.0.113.42',
-          'Forwarded': 'for=203.0.113.42;proto=https',
         },
       });
       assert.equal(res.status, 200);

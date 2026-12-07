@@ -1,6 +1,6 @@
 import { collection, doc, getDoc, setDoc, getDocs, query, where, orderBy, limit, serverTimestamp } from 'firebase/firestore';
 import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
-import { handleFirestoreError, OperationType } from '../context/AuthContext';
+import { handleFirestoreError, OperationType } from './firebaseErrors';
 import { getToolById } from '../constants';
 import { isValidHttpUrl, sanitizeClientErrorMessage, normalizeIsoTimestamp } from './securityUtils';
 
@@ -118,7 +118,7 @@ export const reviewService = {
       }
     } catch (error) {
       sanitizeClientErrorMessage(error, 'Unable to submit review. Please try again.');
-      handleFirestoreError(error, OperationType.WRITE, `reviews/${reviewId}`);
+      handleFirestoreError(error, OperationType.WRITE);
       return null;
     }
   }

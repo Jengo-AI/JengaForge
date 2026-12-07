@@ -43,6 +43,24 @@ test("Vercel API adapter serves direct and rewritten JSON requests", async () =>
     assert.equal(unsupportedHistory.status, 400);
     assert.match((await unsupportedHistory.json()).error, /History/);
 
+    const aiFlag = process.env.ENABLE_AI_ASSISTANT;
+    delete process.env.ENABLE_AI_ASSISTANT;
+    try {
+      for (const [route, payload] of [
+        ['chat', { message: 'Recommend a catalog tool for voiceovers' }],
+        ['workflow/suggest', { prompt: 'Choose tools for a short video' }],
+      ] as const) {
+        const disabled = await fetch(`${base}/api/${route}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        assert.equal(disabled.status, 503);
+        assert.deepEqual(await disabled.json(), { error: 'AI assistant is currently unavailable.' });
+      }
+    } finally {
+      if (aiFlag !== undefined) process.env.ENABLE_AI_ASSISTANT = aiFlag;
+    }
+
     const tooLarge = await fetch(`${base}/api/workflow/suggest`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt: "x".repeat(52_000) }),
