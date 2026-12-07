@@ -58,6 +58,13 @@ jobs:
       - name: Build Application
         run: npm run build
 
+      - name: Keep server build out of public assets
+        run: |
+          test -s build-artifacts/server.cjs
+          test ! -e build-artifacts/server.cjs.map
+          test ! -e dist/server.cjs
+          test ! -e dist/server.cjs.map
+
       - name: Generate Software Bill of Materials (SBOM)
         run: |
           mkdir -p build-artifacts
