@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TOOLS_REGISTRY, FEATURED_STACKS } from '../constants';
 
-test('Registry: Data Integrity and October 2026 Ground Truth', async (t) => {
+test('Registry: editorial catalog integrity', async (t) => {
   await t.test('all tools have required schema properties', () => {
     assert.ok(TOOLS_REGISTRY.length > 20, 'Should have rich tool library');
 
@@ -13,7 +13,7 @@ test('Registry: Data Integrity and October 2026 Ground Truth', async (t) => {
       assert.ok(['Free', 'Freemium', 'Paid', 'Enterprise'].includes(tool.pricing), `Invalid pricing for ${tool.id}`);
       assert.ok(typeof tool.rating === 'number' && tool.rating >= 1 && tool.rating <= 5, `Invalid rating for ${tool.id}`);
       assert.ok(tool.status === 'Active' || tool.status === 'Watch' || tool.status === 'Deprecated', `Invalid status for ${tool.id}`);
-      assert.equal(tool.lastVerified, 'October 2026', `Stale lastVerified for ${tool.id}`);
+      assert.equal('reviews' in tool, false, 'Do not ship placeholder community counts');
       assert.ok(tool.specs, `Specs missing for ${tool.id}`);
       assert.ok(typeof tool.specs.power === 'number');
       assert.ok(typeof tool.specs.easeOfUse === 'number');

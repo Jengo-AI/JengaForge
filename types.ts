@@ -18,12 +18,10 @@ export interface Tool {
   description: string;
   category: ToolCategory;
   pricing: "Free" | "Freemium" | "Paid" | "Enterprise";
-  rating: number; // 0-5
-  reviews: number;
+  rating: number; // Editorial score, 0–5; not community data
   tags: string[];
   websiteUrl: string;
   status?: ToolStatus; // Active | Watch | Deprecated
-  lastVerified?: string; // e.g. "October 2026"
   deprecatedReason?: string;
   specs: {
     easeOfUse: number; // 0-100
@@ -52,7 +50,6 @@ export interface ToolStack {
   role: string;
   tools: string[]; // List of Tool IDs
   description: string;
-  likes: number;
 }
 
 export interface StarterStack extends ToolStack {

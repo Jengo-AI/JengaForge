@@ -27,5 +27,6 @@ export function parseChatHistory(value: unknown): ChatHistoryEntry[] | null {
     }
     history.push({ role: entry.role, parts });
   }
-  return history;
+  const firstUser = history.findIndex(entry => entry.role === "user");
+  return firstUser < 0 ? [] : history.slice(firstUser);
 }

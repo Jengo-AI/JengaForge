@@ -1,4 +1,4 @@
-import { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ReactNode } from 'react';
 import { AlertTriangle, LogOut } from 'lucide-react';
 import { firebaseClient } from '../firebase';
 
@@ -21,38 +21,24 @@ export class ErrorBoundary extends Component<Props, State> {
     return { hasError: true, error };
   }
 
-  public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('Uncaught error:', error, errorInfo);
+  public componentDidCatch() {
+    console.error('Unexpected application error.');
   }
 
   private handleSignOut = async () => {
     try {
       await firebaseClient?.auth.signOut();
       window.location.reload();
-    } catch (e) {
-      console.error(e);
+    } catch {
+      console.error('Could not sign out.');
       window.location.reload();
     }
   };
 
   public render() {
     if (this.state.hasError) {
-      let errorMessage = "An unexpected error occurred.";
-      let isPermissionDenied = false;
-
-      try {
-        if (this.state.error?.message) {
-          const parsedError = JSON.parse(this.state.error.message);
-          if (parsedError.operationType && parsedError.error) {
-            const rawErr = String(parsedError.error);
-            isPermissionDenied = /permission|insufficient|missing or insufficient permissions/i.test(rawErr);
-            errorMessage = `Database Error (${parsedError.operationType}): ${rawErr}`;
-          }
-        }
-      } catch {
-        errorMessage = this.state.error?.message || errorMessage;
-        isPermissionDenied = /permission-denied|missing or insufficient permissions/i.test(errorMessage);
-      }
+      const isPermissionDenied = /permission-denied|missing or insufficient permissions|don’t have access/i
+        .test(this.state.error?.message ?? '');
 
       return (
         <div className="min-h-screen bg-dark-900 flex items-center justify-center p-4">
@@ -69,11 +55,6 @@ export class ErrorBoundary extends Component<Props, State> {
                   </>
                 : "The application encountered an unexpected runtime error. Reloading usually resolves transient issues."}
             </p>
-            <div className="bg-dark-900 rounded-none p-4 text-left overflow-auto max-h-48 mb-8 border-4 border-dark-600">
-              <code className="text-red-400 text-sm font-mono whitespace-pre-wrap">
-                {errorMessage}
-              </code>
-            </div>
             <div className="flex flex-col gap-3">
               <button
                 onClick={() => window.location.reload()}

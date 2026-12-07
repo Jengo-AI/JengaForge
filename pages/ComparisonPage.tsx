@@ -77,7 +77,7 @@ export const ComparisonPage: React.FC = () => {
       <div className="text-center max-w-2xl mx-auto">
         <h1 className="text-3xl md:text-4xl font-black text-surface-text mb-3 uppercase tracking-widest">Compare AI Tools</h1>
         <p className="text-surface-muted font-mono text-sm md:text-base">
-          Side-by-side benchmark matrix. Freeze a baseline tool to compare against alternative models and agents.
+          Side-by-side editorial comparisons. Scores are not lab benchmarks or user ratings. Freeze a baseline tool to compare against alternative models and agents.
         </p>
       </div>
 
@@ -165,7 +165,7 @@ export const ComparisonPage: React.FC = () => {
                               <td className="px-6 py-4 font-black text-surface-text uppercase tracking-widest sticky left-0 z-10 bg-dark-800 border-r-2 border-dark-700">User Rating</td>
                               {orderedTools.map(t => (
                                 <td key={t.id} className={`px-6 py-4 ${t.id === pinnedToolId ? 'bg-dark-850 border-x-2 border-jenga-500' : 'border-r border-dark-700'}`}>
-                                  <span className="text-jenga-500 font-black">{t.rating}</span> / 5.0
+                                  <span className="text-jenga-500 font-black">{t.rating}</span> / 5.0 editorial
                                 </td>
                               ))}
                           </tr>

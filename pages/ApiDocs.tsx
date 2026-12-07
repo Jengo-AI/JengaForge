@@ -39,7 +39,6 @@ export const ApiDocs: React.FC = () => {
   const fallbackAvgRating = (
     TOOLS_REGISTRY.reduce((sum, t) => sum + t.rating, 0) / TOOLS_REGISTRY.length
   ).toFixed(2);
-  const fallbackReviewsCount = TOOLS_REGISTRY.reduce((sum, t) => sum + t.reviews, 0).toLocaleString();
 
   useEffect(() => {
     toolService.checkServerHealth().then(h => setHealthStatus(h));
@@ -82,7 +81,7 @@ export const ApiDocs: React.FC = () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            message: 'What are the top October 2026 AI coding agents?',
+            message: 'Which coding tools in this catalog could help a small team?',
             history: []
           })
         };
@@ -200,7 +199,7 @@ export const ApiDocs: React.FC = () => {
 
           <div className="p-4 bg-dark-900 border-2 border-dark-700">
             <span className="text-[10px] text-surface-muted uppercase tracking-widest block mb-1">
-              Average Rating
+              Average Editorial Score
             </span>
             <span className="text-2xl md:text-3xl font-black text-surface-text">
               {stats?.avgRating ? stats.avgRating.toFixed(2) : fallbackAvgRating} ★
@@ -209,10 +208,10 @@ export const ApiDocs: React.FC = () => {
 
           <div className="p-4 bg-dark-900 border-2 border-dark-700">
             <span className="text-[10px] text-surface-muted uppercase tracking-widest block mb-1">
-              Registry Review Count
+              Review Data
             </span>
             <span className="text-2xl md:text-3xl font-black text-surface-text">
-              {fallbackReviewsCount}
+              Not aggregated
             </span>
           </div>
 
@@ -338,8 +337,7 @@ export const ApiDocs: React.FC = () => {
                     className="w-full bg-dark-800 border border-dark-600 px-2 py-1.5 text-surface-text uppercase text-xs"
                   >
                     <option value="relevance">Relevance</option>
-                    <option value="rating">Top Rated</option>
-                    <option value="reviews">Most Reviews</option>
+                    <option value="rating">Editorial Score</option>
                     <option value="name">A-Z</option>
                   </select>
                 </div>

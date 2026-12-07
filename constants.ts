@@ -5,85 +5,73 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-5-5-sonnet",
     name: "Claude Sonnet 5.5",
-    description: "Anthropic's flagship coding and precision benchmark (released September 28, 2026). Features next-gen Computer Use, complex repository refactoring, and a 40% cost reduction over Opus 5.",
+    description: "An Anthropic Claude model for coding and general-purpose work. See the provider’s model documentation for limits and pricing.",
     category: ToolCategory.LLM,
     pricing: "Paid",
     rating: 5.0,
-    reviews: 62000,
     tags: ["Coding", "Computer Use", "Precision", "Multi-file"],
-    websiteUrl: "https://claude.ai",
+    websiteUrl: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 95, power: 100, community: 99, costEfficiency: 90, integration: 98 }
   },
   {
     id: "claude-5-5-opus",
     name: "Claude Opus 5.5",
-    description: "Anthropic's pinnacle reasoning model (released September 22, 2026). Unmatched at zero-shot complex logic, mathematical proofs, and senior software system architecture.",
+    description: "An Anthropic Claude model for complex reasoning and coding. See the current model table for availability and pricing.",
     category: ToolCategory.LLM,
     pricing: "Enterprise",
     rating: 5.0,
-    reviews: 28000,
     tags: ["Architect", "Reasoning", "Autonomous"],
-    websiteUrl: "https://claude.ai",
+    websiteUrl: "https://platform.claude.com/docs/en/models/overview",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 92, power: 100, community: 96, costEfficiency: 84, integration: 98 }
   },
   {
     id: "gpt-6-astra",
     name: "GPT-6 Astra",
-    description: "OpenAI's frontier flagship model (released September 22, 2026). Built with multi-agent orchestration, infinite collaborative canvas, and deep self-verification mechanisms.",
+    description: "An OpenAI GPT model entry. Consult the official model catalog for currently available models, capabilities, and pricing.",
     category: ToolCategory.LLM,
     pricing: "Paid",
     rating: 4.9,
-    reviews: 78000,
     tags: ["Agentic", "Canvas", "Verification", "Multimodal"],
-    websiteUrl: "https://chat.openai.com",
+    websiteUrl: "https://developers.openai.com/api/docs/models",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 99, power: 99, community: 100, costEfficiency: 76, integration: 100 }
   },
   {
     id: "gemini-4-argon",
     name: "Gemini 4 Argon",
-    description: "Google DeepMind's enterprise frontier model (unveiled October 1, 2026). Engineered for complex enterprise workloads, software engineering, cybersecurity, and financial analysis with a 1M token context.",
+    description: "A Google Gemini model entry. Check the provider’s model catalog for supported models, limits, and pricing.",
     category: ToolCategory.LLM,
     pricing: "Freemium",
     rating: 5.0,
-    reviews: 32000,
     tags: ["1M Context", "Cybersecurity", "Enterprise", "Reasoning"],
-    websiteUrl: "https://aistudio.google.com",
+    websiteUrl: "https://ai.google.dev/gemini-api/docs/models",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 94, power: 100, community: 96, costEfficiency: 94, integration: 100 }
   },
   {
     id: "gemini-3-1",
     name: "Gemini 3.1 Pro",
-    description: "Google's versatile flagship workhorse with 5M+ context window and native System 3 reasoning. Excels at massive multi-document analysis and cross-modal orchestration.",
+    description: "A Google Gemini model entry for multimodal work. See the provider’s model catalog for supported features and context limits.",
     category: ToolCategory.LLM,
     pricing: "Freemium",
     rating: 5.0,
-    reviews: 24500,
     tags: ["5M Context", "Multimodal", "Analysis"],
-    websiteUrl: "https://aistudio.google.com",
+    websiteUrl: "https://ai.google.dev/gemini-api/docs/models",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 95, power: 98, community: 96, costEfficiency: 95, integration: 100 }
   },
   {
     id: "grok-4-7",
     name: "Grok 4.7",
-    description: "xAI's flagship coding and verified knowledge model (released September 21, 2026). Features endurance self-verification for long-running workflows and real-time global telemetry.",
+    description: "An xAI Grok model entry. Check the provider for available versions and features.",
     category: ToolCategory.LLM,
     pricing: "Paid",
     rating: 4.9,
-    reviews: 44000,
     tags: ["Real-time", "Coding", "Self-Verification"],
-    websiteUrl: "https://grok.x.ai",
+    websiteUrl: "https://grok.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 94, power: 98, community: 93, costEfficiency: 88, integration: 88 }
   },
   {
@@ -93,11 +81,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.LLM,
     pricing: "Freemium",
     rating: 4.9,
-    reviews: 58000,
     tags: ["Open-Weight", "Vision", "Cost-Efficient", "Math"],
     websiteUrl: "https://deepseek.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 90, power: 97, community: 98, costEfficiency: 100, integration: 92 }
   },
   {
@@ -107,11 +93,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.PRODUCTIVITY,
     pricing: "Paid",
     rating: 4.9,
-    reviews: 34000,
     tags: ["Search", "Research", "Real-time"],
     websiteUrl: "https://perplexity.ai",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 98, power: 95, community: 94, costEfficiency: 90, integration: 88 }
   },
 
@@ -123,11 +107,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.IMAGE_GEN,
     pricing: "Freemium",
     rating: 5.0,
-    reviews: 31000,
     tags: ["Photorealism", "4K", "Bounding-Box", "Multimodal"],
     websiteUrl: "https://blackforestlabs.ai",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 88, power: 100, community: 98, costEfficiency: 95, integration: 88 }
   },
   {
@@ -137,11 +119,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.IMAGE_GEN,
     pricing: "Paid",
     rating: 5.0,
-    reviews: 58000,
     tags: ["Aesthetic", "Style", "Instruction-Edit", "4K"],
     websiteUrl: "https://midjourney.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 75, power: 99, community: 100, costEfficiency: 65, integration: 55 }
   },
 
@@ -153,11 +133,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.VIDEO_GEN,
     pricing: "Paid",
     rating: 4.9,
-    reviews: 19500,
     tags: ["Professional", "Physics", "Cinematic", "VFX"],
     websiteUrl: "https://runwayml.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 82, power: 99, community: 95, costEfficiency: 65, integration: 90 }
   },
   {
@@ -167,11 +145,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.VIDEO_GEN,
     pricing: "Freemium",
     rating: 4.8,
-    reviews: 14500,
     tags: ["Cinematic", "Audio-Sync", "Google"],
     websiteUrl: "https://deepmind.google/technologies/veo/",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 92, power: 96, community: 85, costEfficiency: 82, integration: 98 }
   },
   {
@@ -181,12 +157,10 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.VIDEO_GEN,
     pricing: "Paid",
     rating: 3.5,
-    reviews: 89000,
     tags: ["Deprecated", "Discontinued", "Historical"],
     websiteUrl: "https://openai.com",
     status: "Deprecated",
     deprecatedReason: "Discontinued by OpenAI on March 24, 2026. Video capabilities transitioned into multimodal ChatGPT models.",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 40, power: 40, community: 45, costEfficiency: 30, integration: 20 }
   },
   {
@@ -196,12 +170,10 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.VIDEO_GEN,
     pricing: "Paid",
     rating: 3.0,
-    reviews: 45000,
     tags: ["Deprecated", "Legacy", "Video"],
     websiteUrl: "https://runwayml.com",
     status: "Deprecated",
     deprecatedReason: "Superseded by Gen-4.5 World Engine.",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 50, power: 30, community: 40, costEfficiency: 35, integration: 25 }
   },
   {
@@ -211,12 +183,10 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.IMAGE_GEN,
     pricing: "Paid",
     rating: 3.2,
-    reviews: 145000,
     tags: ["Deprecated", "Legacy", "Image Generation"],
     websiteUrl: "https://openai.com",
     status: "Deprecated",
     deprecatedReason: "Subsumed into ChatGPT canvas; standalone API endpoint legacy.",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 60, power: 45, community: 50, costEfficiency: 40, integration: 30 }
   },
   {
@@ -226,12 +196,10 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.PRODUCTIVITY,
     pricing: "Freemium",
     rating: 3.4,
-    reviews: 62000,
     tags: ["Deprecated", "Legacy", "Copywriting"],
     websiteUrl: "https://copy.ai",
     status: "Deprecated",
     deprecatedReason: "Superseded by frontier reasoning LLMs and autonomous multi-agent pipelines.",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 70, power: 40, community: 55, costEfficiency: 45, integration: 40 }
   },
 
@@ -243,11 +211,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.DEV_TOOLS,
     pricing: "Freemium",
     rating: 5.0,
-    reviews: 36000,
     tags: ["IDE", "Auto-Coding", "Productivity"],
     websiteUrl: "https://cursor.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 95, power: 100, community: 100, costEfficiency: 88, integration: 100 }
   },
   {
@@ -257,11 +223,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.DEV_TOOLS,
     pricing: "Freemium",
     rating: 5.0,
-    reviews: 21500,
     tags: ["UI/UX", "Full-Stack", "React"],
     websiteUrl: "https://v0.dev",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 100, power: 96, community: 95, costEfficiency: 90, integration: 98 }
   },
 
@@ -273,11 +237,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.AUDIO,
     pricing: "Paid",
     rating: 5.0,
-    reviews: 21000,
     tags: ["Voice", "Emotion", "Accents"],
     websiteUrl: "https://elevenlabs.io",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 96, power: 99, community: 95, costEfficiency: 65, integration: 98 }
   },
   {
@@ -287,11 +249,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.AUDIO,
     pricing: "Freemium",
     rating: 4.9,
-    reviews: 32000,
     tags: ["Music", "Stems", "Radio-Ready"],
     websiteUrl: "https://suno.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 98, power: 95, community: 99, costEfficiency: 92, integration: 72 }
   },
 
@@ -303,11 +263,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.LLM,
     pricing: "Free",
     rating: 4.9,
-    reviews: 24000,
     tags: ["Open-Weights", "Logic", "Low-Cost"],
     websiteUrl: "https://deepseek.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 75, power: 98, community: 96, costEfficiency: 100, integration: 88 }
   },
   {
@@ -317,11 +275,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.AGENT,
     pricing: "Enterprise",
     rating: 4.9,
-    reviews: 28500,
     tags: ["Software Engineering", "Autonomous", "Multi-Repo"],
     websiteUrl: "https://cognition-labs.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 85, power: 100, community: 88, costEfficiency: 75, integration: 94 }
   },
   {
@@ -331,11 +287,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.AGENT,
     pricing: "Freemium",
     rating: 4.7,
-    reviews: 8400,
     tags: ["Orchestration", "Multi-Agent", "Framework"],
     websiteUrl: "https://crewai.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 75, power: 92, community: 98, costEfficiency: 85, integration: 95 }
   },
   {
@@ -345,11 +299,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: 4.6,
-    reviews: 5300,
     tags: ["Web Automation", "Browser", "RPA"],
     websiteUrl: "https://multion.ai",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 88, power: 85, community: 80, costEfficiency: 75, integration: 82 }
   },
   {
@@ -359,11 +311,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.AGENT,
     pricing: "Free",
     rating: 4.5,
-    reviews: 45000,
     tags: ["Open-Source", "Autonomous", "Experimental"],
     websiteUrl: "https://agpt.co",
     status: "Watch",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 60, power: 90, community: 100, costEfficiency: 95, integration: 70 }
   },
 
@@ -375,11 +325,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Paid",
     rating: 4.8,
-    reviews: 14200,
     tags: ["Tracing", "Evaluation", "Optimization"],
     websiteUrl: "https://smith.langchain.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 80, power: 98, community: 95, costEfficiency: 82, integration: 100 }
   },
   {
@@ -389,11 +337,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Freemium",
     rating: 4.7,
-    reviews: 9800,
     tags: ["A/B Testing", "Analytics", "Middleware"],
     websiteUrl: "https://promptlayer.com",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 92, power: 90, community: 85, costEfficiency: 88, integration: 96 }
   },
   {
@@ -403,11 +349,9 @@ export const TOOLS_REGISTRY: Tool[] = [
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Free",
     rating: 4.9,
-    reviews: 58000,
     tags: ["Playground", "Structured Output", "Gemini"],
     websiteUrl: "https://aistudio.google.com/app/prompts/new_chat",
     status: "Active",
-    lastVerified: "October 2026",
     specs: { easeOfUse: 95, power: 97, community: 90, costEfficiency: 100, integration: 92 }
   }
 ];
@@ -419,12 +363,11 @@ export const STARTER_STACKS: StarterStack[] = [
     author: "Jengo (AI Synthesized)",
     role: "Full-Stack Software Architecture",
     tagline: "From UI prompt to deployed, self-debugging production web app",
-    badge: "Most Cloned",
+    badge: "Featured",
     workflowPhase: "Software Development",
     targetObjective: "Ship full-stack web applications with autonomous agent code generation and testing",
     description: "Architectural pipeline leveraging v0 for frontend components, Cursor Agent & Claude Sonnet 5.5 for complex multi-file logic, and Devin v2 for autonomous bug fixing and background CI resolution.",
     tools: ["v0-dev", "cursor-agent", "claude-5-5-sonnet", "devin-ai"],
-    likes: 1820,
     suggestedByAI: true,
     steps: [
       { phase: "UI & Component Scaffolding", toolId: "v0-dev", action: "Rapid generation of responsive Tailwind React UI components" },
@@ -444,7 +387,6 @@ export const STARTER_STACKS: StarterStack[] = [
     targetObjective: "Build, automate, and reconcile mobile money commerce with sovereign local reasoning",
     description: "Specialized Pan-African commerce pipeline using CrewAI autonomous agents for M-Pesa transaction reconciliation, DeepSeek-V4.1-Flash for cost-effective local reasoning, and Gemini 4 Argon for financial fraud detection.",
     tools: ["crewai-enterprise", "deepseek-v4-1-flash", "gemini-4-argon"],
-    likes: 1490,
     suggestedByAI: true,
     steps: [
       { phase: "Agentic Reconciliation", toolId: "crewai-enterprise", action: "Multi-agent autonomous workers reconciling M-Pesa STK push and ledger settlement webhooks" },
@@ -463,7 +405,6 @@ export const STARTER_STACKS: StarterStack[] = [
     targetObjective: "Produce cinematic commercial videos and dynamic advertising assets without a physical studio",
     description: "Studio-grade creative toolchain utilizing FLUX 3 for photorealistic visual art and layout, Runway Gen-4.5 and Veo 3.1 for cinematic video synthesis, and ElevenLabs v3 for studio vocal performance.",
     tools: ["flux-3-image", "runway-gen-4-5", "veo-3-1", "elevenlabs-v3"],
-    likes: 1650,
     suggestedByAI: true,
     steps: [
       { phase: "Concept Art & Storyboarding", toolId: "flux-3-image", action: "High-fidelity 4K image generation with precise typography and composition" },
@@ -483,7 +424,6 @@ export const STARTER_STACKS: StarterStack[] = [
     targetObjective: "Exhaustive competitor intelligence, technical papers audit, and verifiable synthesis",
     description: "Deep research stack combining Perplexity Ultra for live web grounded queries, xAI Grok 4.7 for real-time validation and bias checking, and Gemini 4 Argon for 1M token cross-document analysis.",
     tools: ["perplexity-ultra", "grok-4-7", "gemini-4-argon"],
-    likes: 1120,
     suggestedByAI: true,
     steps: [
       { phase: "Real-Time Web Grounding", toolId: "perplexity-ultra", action: "Deep citations across live scientific journals, industry news, and technical docs" },
@@ -502,7 +442,6 @@ export const STARTER_STACKS: StarterStack[] = [
     targetObjective: "Test, benchmark, and deploy enterprise prompts with real-time tracing and telemetry",
     description: "Production prompt engineering workflow using Google AI Studio for rapid few-shot prototyping, PromptLayer v3 for version control and A/B testing, and LangSmith for latency and hallucination tracing.",
     tools: ["google-ai-studio", "promptlayer-v3", "langsmith-v2"],
-    likes: 890,
     suggestedByAI: true,
     steps: [
       { phase: "Prompt Prototyping", toolId: "google-ai-studio", action: "Interactive experimentation with system instructions, structured output schemas, and Gemini tuning" },
@@ -547,8 +486,6 @@ export function queryToolsRegistry(params: ToolRegistryQueryParams = {}) {
 
   if (sort === 'rating') {
     filtered = [...filtered].sort((a, b) => b.rating - a.rating);
-  } else if (sort === 'reviews') {
-    filtered = [...filtered].sort((a, b) => b.reviews - a.reviews);
   } else if (sort === 'name') {
     filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
   }

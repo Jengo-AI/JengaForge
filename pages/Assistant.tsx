@@ -44,7 +44,7 @@ export const Assistant: React.FC = () => {
       timestamp: new Date()
     };
 
-    const history = messages.map(m => ({
+    const history = messages.filter(m => m.id !== 'welcome').map(m => ({
       role: m.role,
       parts: [{ text: m.text }]
     }));
@@ -91,7 +91,7 @@ export const Assistant: React.FC = () => {
                 <Sparkles className="text-jenga-500" />
                 Jenga<span className="text-jenga-500">Agent</span>
             </h1>
-            <p className="text-surface-muted text-sm mt-2 font-mono">Powered by Gemini 4</p>
+            <p className="text-surface-muted text-sm mt-2 font-mono">Powered by Google Gemini</p>
        </div>
 
        {/* Chat Area */}

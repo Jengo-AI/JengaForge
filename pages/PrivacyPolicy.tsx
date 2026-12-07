@@ -26,7 +26,7 @@ export const PrivacyPolicy: React.FC = () => {
             <ul className="space-y-3 text-surface-muted mb-0 font-mono">
               <li><strong>Account Information:</strong> When you sign in with Google Authentication, we store your display name, email address, and profile avatar URL in Cloud Firestore.</li>
               <li><strong>Usage Data:</strong> Our app uses request information for security and rate limiting. App logs record the request method, path, response status, and timing. Vercel also processes requests to deliver the site.</li>
-              <li><strong>User Content:</strong> We store stacks, reviews, votes, and tool submissions when you use those features. Custom stacks are private by default; anyone with a link can open a stack only after you enable link sharing. Reviews are public and may show your display name and avatar. Ask AI is off for the catalog pilot. When enabled, prompts you submit to Ask AI are sent to Google Gemini. Do not include passwords, API keys, or personal information in prompts.</li>
+              <li><strong>User Content:</strong> We store stacks, reviews, votes, and tool submissions when you use those features. Custom stacks are private by default; anyone with a link can open a stack only after you enable link sharing. Reviews are public and may show your display name. Ask AI is off for the catalog pilot. When enabled, prompts you submit to Ask AI are sent to Google Gemini. Do not include passwords, API keys, or personal information in prompts.</li>
             </ul>
           </div>
 

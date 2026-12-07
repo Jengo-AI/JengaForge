@@ -2,7 +2,11 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { TOOLS_REGISTRY, FEATURED_STACKS } from "../../constants.js";
 import type { ChatHistoryEntry } from "./aiValidation.js";
 
-const GEMINI_MODEL = "gemini-4-hydrogen";
+function getGeminiModel(): string {
+  const model = process.env.GEMINI_MODEL?.trim();
+  if (!model) throw new Error("SERVER_API_KEY_NOT_CONFIGURED");
+  return model;
+}
 
 function createAiClient(apiKey: string): GoogleGenAI {
   return new GoogleGenAI({
@@ -35,7 +39,6 @@ export function buildSystemInstruction(): string {
       status: t.status,
       description: t.description,
       tags: t.tags,
-      lastVerified: t.lastVerified,
     }))
   );
 
@@ -43,9 +46,9 @@ export function buildSystemInstruction(): string {
 You are JengaForge AI, the intelligent assistant for the JengaForge AI Tools Repository.
 You represent the Bunifu Suite "Jengo" architectural ethos: direct, technical, and clear.
 
-Live Registry Overview:
+Catalog snapshot (descriptions may lag provider releases):
 - Curated Tools Total: ${TOOLS_REGISTRY.length} tools across categories: ${categories.join(', ')}.
-- Active Verified Tools: ${activeTools.length}
+- Active Catalog Entries: ${activeTools.length}
 - Deprecated Tools: ${deprecatedTools.map(t => `${t.name} (${t.deprecatedReason || 'superseded'})`).join('; ')}
 - Featured Stacks Available: ${FEATURED_STACKS.map(s => `"${s.name}" (${s.tools.join(', ')})`).join(' | ')}
 
@@ -56,7 +59,7 @@ Core Operating Rules:
 1. Ground all recommendations strictly in the structured tools catalog provided above.
 2. When a user asks about deprecated tools, advise them of their deprecated status and immediately recommend modern, active alternatives from the catalog.
 3. Recommend specific stacks, pairings, and workflows based on user use-cases.
-4. Keep answers concise, actionable, and free of vague hype.
+4. Keep answers concise and disclose that catalog scores are editorial, not benchmarks or customer ratings. Do not claim a model is current without evidence.
 `;
 }
 
@@ -103,7 +106,7 @@ export async function generateWorkflowSuggestion(userPrompt: string): Promise<an
   const aiClient = createAiClient(apiKey);
 
   const response = await aiClient.models.generateContent({
-    model: GEMINI_MODEL,
+    model: getGeminiModel(),
     contents: [
       {
         role: "user",
@@ -181,7 +184,7 @@ export async function generateChatResponse(message: string, history: ChatHistory
   const aiClient = createAiClient(apiKey);
 
   const response = await aiClient.models.generateContent({
-    model: GEMINI_MODEL,
+    model: getGeminiModel(),
     contents: [
       ...history,
       { role: "user", parts: [{ text: message.trim() }] },

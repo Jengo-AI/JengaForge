@@ -26,3 +26,12 @@ test("invalid roles, missing text and too many parts are rejected", () => {
   assert.equal(parseChatHistory([{ role: "user", parts: [{ text: " " }] }]), null);
   assert.equal(parseChatHistory([{ role: "user", parts: Array.from({ length: 5 }, () => ({ text: "Hi" })) }]), null);
 });
+
+test("a display-only greeting never becomes the first Gemini history turn", () => {
+  assert.deepEqual(parseChatHistory([{ role: "model", text: "Welcome to JengaForge" }]), []);
+  assert.deepEqual(parseChatHistory([
+    { role: "model", text: "Earlier response outside the retained window" },
+    { role: "user", text: "Find audio tools" },
+    { role: "model", text: "Here are two" },
+  ])?.map(turn => turn.role), ["user", "model"]);
+});
