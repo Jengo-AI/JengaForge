@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from './services/featureFlags';
 import React, { Suspense, useEffect } from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'motion/react';
@@ -44,7 +45,7 @@ const AppRoutes = () => {
           <Route path="/" element={<Home />} />
           <Route path="/tool/:id" element={<ToolDetails />} />
           <Route path="/compare" element={<ComparisonPage />} />
-          <Route path="/assistant" element={<Assistant />} />
+          <Route path="/assistant" element={isAiAssistantEnabled ? <Assistant /> : <Navigate to="/starter-stacks" replace />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/stacks" element={<Stacks />} />
           <Route path="/starter-stacks" element={<StarterStacks />} />

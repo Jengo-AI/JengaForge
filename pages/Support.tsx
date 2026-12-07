@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PageWrapper } from '../components/PageWrapper';
@@ -7,7 +8,7 @@ export const Support: React.FC = () => {
   const faqs = [
     {
       q: "How does the AI Assistant and Workflow Architect work?",
-      a: "JengaAgent and the AI Workflow Architect route requests securely through the backend Express proxy (/api/chat and /api/workflow/suggest) powered by Gemini 4. No manual browser API key setup is required."
+      a: isAiAssistantEnabled ? "JengaAgent sends requests to Gemini through the server. You do not need a browser API key." : "Ask AI is not part of this release. Browse the catalog or try a starter stack."
     },
     {
       q: "My app says 'Firebase Configuration Failed'. What do I do?",
@@ -44,12 +45,12 @@ export const Support: React.FC = () => {
             <a href="mailto:support@jengaforge.com" className="bg-jenga-500 text-dark-950 font-black px-6 py-3 uppercase tracking-widest font-mono text-sm inline-block hover:bg-jenga-400 transition-colors">Contact Us</a>
           </div>
 
-          <div className="bg-dark-800 border-2 border-dark-600 p-8 shadow-[8px_8px_0px_0px_rgba(255,140,0,1)] hover:border-jenga-500 transition-colors">
+          {isAiAssistantEnabled && <div className="bg-dark-800 border-2 border-dark-600 p-8 shadow-[8px_8px_0px_0px_rgba(255,140,0,1)] hover:border-jenga-500 transition-colors">
             <MessageSquare className="w-8 h-8 text-jenga-500 mb-6" />
             <h3 className="text-xl font-black text-surface-text uppercase tracking-widest mb-2">Interactive Assistant</h3>
             <p className="text-surface-muted font-mono mb-6 text-sm">Need stack advice or workflow architecture guidance right away? Ask JengaAgent directly.</p>
             <Link to="/assistant" className="bg-dark-700 border border-dark-600 text-jenga-500 font-black px-6 py-3 uppercase tracking-widest font-mono text-sm inline-block hover:border-jenga-500 transition-colors">Open JengaAgent</Link>
-          </div>
+          </div>}
         </section>
 
         {/* FAQ */}

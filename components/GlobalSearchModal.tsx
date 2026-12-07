@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
@@ -178,7 +179,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
         badge: 'UTILITY',
       });
     }
-    if ('assistant'.includes(q) || 'ask'.includes(q) || 'chat'.includes(q)) {
+    if (isAiAssistantEnabled && ('assistant'.includes(q) || 'ask'.includes(q) || 'chat'.includes(q))) {
       results.push({
         id: 'action-assistant',
         type: 'action',
@@ -500,7 +501,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                     >
                       Clear Search
                     </button>
-                    <button
+                    {isAiAssistantEnabled && <button
                       onClick={() => {
                         handleClose();
                         navigate(`/assistant?q=${encodeURIComponent(query)}`);
@@ -509,7 +510,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                     >
                       <span>Ask AI Architecture Assistant</span>
                       <ArrowRight className="w-3 h-3" />
-                    </button>
+                    </button>}
                   </div>
                 </div>
               )}
@@ -618,7 +619,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                       <Zap className="w-3.5 h-3.5 text-jenga-500" />
                       <span>Compare AI Tools</span>
                     </button>
-                    <button
+                    {isAiAssistantEnabled && <button
                       onClick={() => {
                         handleClose();
                         navigate('/assistant');
@@ -627,7 +628,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                     >
                       <Sparkles className="w-3.5 h-3.5 text-jenga-500" />
                       <span>Ask AI Assistant</span>
-                    </button>
+                    </button>}
                   </div>
                 </div>
               )}

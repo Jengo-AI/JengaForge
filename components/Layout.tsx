@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Briefcase, Layers, MessageSquare, User as UserIcon, LogOut, Share2, Search } from 'lucide-react';
@@ -81,12 +82,12 @@ const Header: React.FC<HeaderProps> = ({ onOpenShare, onOpenSearch }) => {
             <span>Share</span>
           </button>
 
-          <Link to="/assistant">
+          {isAiAssistantEnabled && <Link to="/assistant">
              <button className="flex items-center gap-2 px-3 py-2 bg-dark-700 hover:bg-dark-600 text-surface-text text-xs font-bold uppercase tracking-widest transition-all border border-dark-600 hover:border-jenga-500 cursor-pointer">
               <MessageSquare className="w-3.5 h-3.5 text-jenga-500" />
               <span>Ask AI</span>
             </button>
-          </Link>
+          </Link>}
           
           {user ? (
             <div className="relative">
