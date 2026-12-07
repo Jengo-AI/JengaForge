@@ -473,6 +473,14 @@ test('Firestore Security Rules: Behavioral Emulator Threat Matrix & Positive Ope
     );
   });
 
+  await t.test('Privacy: Cannot create a stack with link sharing already enabled', async () => {
+    const id = 'stack_alice_public_on_create';
+    await assertFails(setDoc(doc(aliceDb, 'stacks', id), {
+      id, userId: userAId, name: 'Private by default', toolIds: [canonicalTool],
+      shared: true, createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+    }));
+  });
+
   await t.test('Legitimate: Owner updates their own stack tools with serverTimestamp -> ALLOWED', async () => {
     await assertSucceeds(
       updateDoc(doc(aliceDb, 'stacks', 'stack_alice_legit'), {
@@ -519,8 +527,8 @@ test('Firestore Security Rules: Behavioral Emulator Threat Matrix & Positive Ope
     );
   });
 
-  await t.test('Legitimate: Unauthenticated user can read public stack and toolStats -> ALLOWED', async () => {
-    await assertSucceeds(
+  await t.test('Privacy: Legacy stack is private but toolStats remain public', async () => {
+    await assertFails(
       getDoc(doc(anonDb, 'stacks', 'stack_bob_existing'))
     );
     await assertSucceeds(

@@ -124,7 +124,9 @@ service cloud.firestore {
 
     function isValidStack(data, stackId) {
       return isValidId(stackId) &&
-             hasExactFields(['id', 'userId', 'name', 'toolIds', 'createdAt', 'updatedAt']) &&
+             data.keys().hasAll(['id', 'userId', 'name', 'toolIds', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['id', 'userId', 'name', 'toolIds', 'createdAt', 'updatedAt', 'shared']) &&
+             (!('shared' in data) || data.shared is bool) &&
              data.id == stackId &&
              data.userId == request.auth.uid &&
              data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
@@ -197,16 +199,19 @@ service cloud.firestore {
     }
 
     match /stacks/{stackId} {
-      // Shared stacks are intentionally public for link sharing
-      allow read: if true;
+      // Only explicit sharing grants link access; never allow a public collection query.
+      allow get: if isOwner(resource.data.userId) || resource.data.get('shared', false) == true;
+      allow list: if isOwner(resource.data.userId);
 
-      allow create: if isAuthenticated() && isValidStack(request.resource.data, stackId);
+      allow create: if isAuthenticated() &&
+                    isValidStack(request.resource.data, stackId) &&
+                    request.resource.data.get('shared', false) == false;
 
       // Owner can update allowed fields while preserving id, userId, and createdAt
       allow update: if isAuthenticated() &&
                     isOwner(resource.data.userId) &&
                     isValidStack(request.resource.data, stackId) &&
-                    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'toolIds', 'updatedAt']) &&
+                    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'toolIds', 'updatedAt', 'shared']) &&
                     request.resource.data.id == resource.data.id &&
                     request.resource.data.userId == resource.data.userId &&
                     request.resource.data.createdAt == resource.data.createdAt;

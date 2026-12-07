@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -347,7 +348,7 @@ export const StarterStacks: React.FC = () => {
         </div>
 
         {/* Embedded Interactive Synthesizer Section */}
-        <section className="mt-20">
+        {isAiAssistantEnabled && <section className="mt-20">
           <div className="mb-6">
             <span className="text-xs font-mono uppercase tracking-widest text-jenga-500 font-bold block">
               Custom Architectural Synthesis
@@ -361,7 +362,7 @@ export const StarterStacks: React.FC = () => {
           </div>
 
           <AIWorkflowSuggester />
-        </section>
+        </section>}
 
         {/* Customize Modal */}
         <AnimatePresence>

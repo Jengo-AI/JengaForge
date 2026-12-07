@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 import React from 'react';
 import { PageWrapper } from '../components/PageWrapper';
 import { BookOpen, Compass, ShieldCheck, Box } from 'lucide-react';
@@ -38,8 +39,8 @@ export const Documentation: React.FC = () => {
               <p>Individual tools achieve basic tasks; coordinated stacks power repeatable engineering workflows. Stacks combine canonical tools into shareable architectures.</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>Sign in with Google to save tools to your Arsenal and build custom stacks persisted to Cloud Firestore across sessions and devices.</li>
-                <li>Synthesize end-to-end toolchains using Jengo&apos;s AI Workflow Architect and save verified pipelines directly to your workspace.</li>
-                <li>Share custom stacks via public URLs, social cards, or one-click cloning.</li>
+                {isAiAssistantEnabled && <li>Use the AI Workflow Architect to suggest a toolchain you can save to your workspace.</li>}
+                <li>Custom stacks are private until you enable link sharing. You can turn sharing off at any time.</li>
               </ul>
             </div>
           </div>
@@ -50,7 +51,7 @@ export const Documentation: React.FC = () => {
               3. Server-Side AI Proxy &amp; Firestore Hardening
             </h2>
             <div className="font-mono text-surface-muted space-y-4 text-sm leading-relaxed">
-               <p>JengaForge isolates sensitive API credentials strictly on the Express backend. Assistant queries (<code className="text-jenga-500">/api/chat</code>) and workflow synthesis (<code className="text-jenga-500">/api/workflow/suggest</code>) are proxied server-side through Gemini 4 (<code className="text-jenga-500">gemini-4-hydrogen</code>) with rate limiting, Helmet CSP headers, and CORS origin enforcement.</p>
+               {isAiAssistantEnabled && <p>JengaForge isolates sensitive API credentials strictly on the Express backend. Assistant queries (<code className="text-jenga-500">/api/chat</code>) and workflow synthesis (<code className="text-jenga-500">/api/workflow/suggest</code>) are proxied server-side through Gemini 4 (<code className="text-jenga-500">gemini-4-hydrogen</code>) with rate limiting, Helmet CSP headers, and CORS origin enforcement.</p>}
                <p>Database writes for user profiles, stacks, reviews, tool submissions, and upvotes are validated by hardened Firestore Security Rules enforcing owner-only mutations, server timestamps, SSRF URL filtering, and canonical tool ID checks.</p>
             </div>
           </div>

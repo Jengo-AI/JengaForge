@@ -11,12 +11,14 @@ import { useAuth } from '../context/AuthContext';
 
 export const StackDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { user, openAuthModal } = useAuth();
+  const { user, isAuthReady, openAuthModal } = useAuth();
   
   const [stack, setStack] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isCopying, setIsCopying] = useState(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
+  const [sharingBusy, setSharingBusy] = useState(false);
+  const [sharingError, setSharingError] = useState<string | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   useEffect(() => {
@@ -29,24 +31,22 @@ export const StackDetails: React.FC = () => {
   }, [stack]);
 
   useEffect(() => {
+    let active = true;
     const fetchStack = async () => {
       setIsLoading(true);
-      // Check featured stacks first
+      setStack(null);
+      setIsShareModalOpen(false);
+      setSharingError(null);
       const featured = FEATURED_STACKS.find(s => s.id === id);
       if (featured) {
-        setStack({
-          ...featured,
-          isFeatured: true,
-          toolIds: featured.tools
-        });
+        setStack({ ...featured, isFeatured: true, toolIds: featured.tools });
         setIsLoading(false);
         return;
       }
-
-      // Check Firestore stacks
-      if (id) {
-        const firestoreStack = await stackService.getStackById(id);
-        if (firestoreStack) {
+      if (!isAuthReady) return;
+      try {
+        const firestoreStack = id ? await stackService.getStackById(id) : null;
+        if (active && firestoreStack) {
           const isOwner = user?.id === firestoreStack.userId;
           setStack({
             ...firestoreStack,
@@ -57,12 +57,28 @@ export const StackDetails: React.FC = () => {
             likes: 0
           });
         }
+      } finally {
+        if (active) setIsLoading(false);
       }
-      setIsLoading(false);
     };
+    void fetchStack().catch(() => {});
+    return () => { active = false; };
+  }, [id, user, isAuthReady]);
 
-    fetchStack();
-  }, [id, user]);
+  const setSharing = async (shared: boolean) => {
+    if (!stack || stack.id !== id || user?.id !== stack.userId || sharingBusy) return;
+    setSharingBusy(true);
+    setSharingError(null);
+    try {
+      await stackService.setStackSharing(stack.id, shared);
+      setStack((current: typeof stack) => current?.id === stack.id ? { ...current, shared } : current);
+      if (!shared) setIsShareModalOpen(false);
+    } catch {
+      setSharingError('Could not change sharing. Please try again.');
+    } finally {
+      setSharingBusy(false);
+    }
+  };
 
   const handleCopyStack = async () => {
     if (!stack || isCopying) return;
@@ -92,7 +108,7 @@ export const StackDetails: React.FC = () => {
     );
   }
 
-  if (!stack) {
+  if (!stack || stack.id !== id || (!stack.isFeatured && !stack.shared && user?.id !== stack.userId)) {
     return (
       <PageWrapper>
         <div className="container mx-auto px-4 py-24 text-center">
@@ -148,13 +164,30 @@ export const StackDetails: React.FC = () => {
                     <Share2 className="w-4 h-4 text-jenga-500" /> Share Card
                   </button>
                 </div>
-              ) : (
+              ) : stack.shared ? (
                 <button 
                   onClick={() => setIsShareModalOpen(true)}
                   className="w-full bg-dark-900 border-2 border-dark-600 hover:border-jenga-500 hover:text-jenga-500 text-surface-text py-2 flex items-center justify-center gap-2 transition-colors font-mono uppercase tracking-widest text-xs font-bold cursor-pointer"
                 >
                   <Share2 className="w-4 h-4 text-jenga-500" /> Share Stack Card
                 </button>
+              ) : null}
+
+              {isOwner && (
+                <div className="space-y-2">
+                  <p className="text-xs text-surface-muted">
+                    {stack.shared ? 'Anyone with the link can view this stack.' : 'Private. Only you can view this stack.'}
+                  </p>
+                  <button
+                    type="button"
+                    disabled={sharingBusy}
+                    onClick={() => void setSharing(!stack.shared)}
+                    className="w-full border-2 border-dark-600 bg-dark-900 p-2 text-xs font-bold text-surface-text hover:border-jenga-500 disabled:opacity-50"
+                  >
+                    {stack.shared ? 'Turn off link sharing' : 'Allow anyone with the link to view'}
+                  </button>
+                  {sharingError && <p role="alert" className="text-xs text-red-400">{sharingError}</p>}
+                </div>
               )}
 
               {/* Copy Feedback Notification */}
@@ -209,7 +242,7 @@ export const StackDetails: React.FC = () => {
         </div>
       </div>
 
-      {stack && (
+      {(stack.isFeatured || stack.shared) && (
         <SocialShareModal
           isOpen={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}

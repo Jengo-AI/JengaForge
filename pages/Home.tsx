@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 import React, { useRef, useState, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { FEATURED_STACKS, TOOLS_REGISTRY } from '../constants';
@@ -409,7 +410,7 @@ export const Home: React.FC = () => {
 
       {/* Jengo — AI Workflow Architect Section */}
       <section className="container mx-auto px-4" id="jengo">
-        <AIWorkflowSuggester />
+        {isAiAssistantEnabled && <AIWorkflowSuggester />}
       </section>
 
       {/* Featured Stacks Section */}

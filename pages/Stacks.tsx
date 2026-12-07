@@ -1,3 +1,4 @@
+import { isAiAssistantEnabled } from '../services/featureFlags';
 
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -165,9 +166,9 @@ export const Stacks: React.FC = () => {
             </Link>
           </div>
 
-          <div className="text-left max-w-4xl mx-auto">
+          {isAiAssistantEnabled && <div className="text-left max-w-4xl mx-auto">
             <AIWorkflowSuggester onStackCreated={refreshStacks} />
-          </div>
+          </div>}
         </div>
       ) : (
         <>
@@ -192,9 +193,9 @@ export const Stacks: React.FC = () => {
           </header>
 
           {/* Embedded AI Workflow Synthesizer */}
-          <div className="mb-14">
+          {isAiAssistantEnabled && <div className="mb-14">
             <AIWorkflowSuggester onStackCreated={refreshStacks} />
-          </div>
+          </div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         {stacks.map((stack, index) => (
