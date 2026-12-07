@@ -71,7 +71,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, onCompare, isCompared 
           >
             <Star className="w-4 h-4 fill-current" />
             <span className="text-surface-text font-mono text-sm">{tool.rating}</span>
-            <span className="text-surface-muted text-xs font-mono">({tool.reviews})</span>
+            <span className="text-surface-muted text-xs font-mono">editorial</span>
           </div>
         </div>
 

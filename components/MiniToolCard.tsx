@@ -45,7 +45,7 @@ export const MiniToolCard: React.FC<MiniToolCardProps> = ({ tool }) => {
             className="absolute bottom-2 left-3 z-20 flex items-center gap-1 drop-shadow-md"
           >
             <Star className="w-3 h-3 text-amber-500 fill-current" />
-            <span className="text-surface-text font-mono text-xs">{tool.rating}</span>
+            <span className="text-surface-text font-mono text-xs">{tool.rating} editorial</span>
           </div>
         </div>
 

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Copy, Check, Share2, Globe, ExternalLink } from 'lucide-react';
 
+import { buildShareSnippets, sameOriginShareUrl } from '../services/shareSnippets';
+
 export interface SocialShareModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -17,7 +19,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   isOpen,
   onClose,
   title,
-  description = 'Discover, stack, and automate with frontier 2026 AI tools on JengaForge.',
+  description = 'Discover AI tools and build reusable workflows on JengaForge.',
   url,
   category = 'AI TOOL',
   tags = [],
@@ -28,7 +30,9 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   const [activeTab, setActiveTab] = useState<'share' | 'preview' | 'embed'>('share');
 
   // Compute canonical share URL
-  const resolvedUrl = url || (typeof window !== 'undefined' ? window.location.href : 'https://jenga-forge.vercel.app');
+  const base = typeof window !== 'undefined' ? window.location.href : 'https://jenga-forge.vercel.app/';
+  const resolvedUrl = sameOriginShareUrl(url ?? base, base, '/');
+  const safeImageUrl = sameOriginShareUrl(imageUrl, base, '/social-card.png');
   const shareText = `${title} — on JengaForge (Jengo.AI Suite)`;
   const hashtagList = tags.length > 0
     ? tags.slice(0, 3).map(t => t.replace(/[^a-zA-Z0-9]/g, '')).filter(Boolean).join(',')
@@ -41,8 +45,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(resolvedUrl)}&text=${encodeURIComponent(shareText)}`;
   const redditShareUrl = `https://reddit.com/submit?url=${encodeURIComponent(resolvedUrl)}&title=${encodeURIComponent(shareText)}`;
 
-  const markdownSnippet = `[![${title} on JengaForge](https://img.shields.io/badge/JengaForge-${encodeURIComponent(title.replace(/-/g, '_'))}-FFD100?style=flat-square&logo=google)](${resolvedUrl})`;
-  const htmlEmbedSnippet = `<a href="${resolvedUrl}" target="_blank" rel="noopener noreferrer"><img src="${imageUrl}" alt="${title} on JengaForge" width="600" /></a>`;
+  const { markdownSnippet, htmlEmbedSnippet } = buildShareSnippets(title, resolvedUrl, safeImageUrl, base);
 
   // Close on Escape key
   useEffect(() => {
@@ -330,7 +333,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                     {/* Media card banner */}
                     <div className="relative aspect-[1.91/1] w-full bg-dark-900 border border-dark-700 overflow-hidden mb-3">
                       <img
-                        src={imageUrl}
+                        src={safeImageUrl}
                         alt="Social Card Visual"
                         className="w-full h-full object-cover"
                         onError={(e) => {
@@ -374,7 +377,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
                   <div className="flex items-center justify-between text-xs font-mono text-surface-muted pt-2 border-t border-dark-800">
                     <span>Includes: OpenGraph, Twitter Cards, Schema.org</span>
                     <a
-                      href={imageUrl}
+                      href={safeImageUrl}
                       download="jengaforge-social-card.png"
                       target="_blank"
                       rel="noopener noreferrer"

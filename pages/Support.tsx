@@ -11,8 +11,8 @@ export const Support: React.FC = () => {
       a: isAiAssistantEnabled ? "JengaAgent sends requests to Gemini through the server. You do not need a browser API key." : "Ask AI is not part of this release. Browse the catalog or try a starter stack."
     },
     {
-      q: "My app says 'Firebase Configuration Failed'. What do I do?",
-      a: "Strict privacy extensions or adblockers can block Firebase Auth or Firestore connections. Try allowing this application domain and reloading the page."
+      q: "Why is Google sign-in unavailable?",
+      a: "Open the production site or a configured preview. If Google sign-in still fails, contact support."
     },
     {
       q: "Can I submit a new AI tool to the registry?",
@@ -41,8 +41,8 @@ export const Support: React.FC = () => {
           <div className="bg-dark-800 border-2 border-dark-600 p-8 shadow-[8px_8px_0px_0px_rgba(255,140,0,1)] hover:border-jenga-500 transition-colors">
             <Mail className="w-8 h-8 text-jenga-500 mb-6" />
             <h3 className="text-xl font-black text-surface-text uppercase tracking-widest mb-2">Email Support</h3>
-            <p className="text-surface-muted font-mono mb-6 text-sm">Response roughly within 24 hours. Priority goes to verified bug reports.</p>
-            <a href="mailto:support@jengaforge.com" className="bg-jenga-500 text-dark-950 font-black px-6 py-3 uppercase tracking-widest font-mono text-sm inline-block hover:bg-jenga-400 transition-colors">Contact Us</a>
+            <p className="text-surface-muted font-mono mb-6 text-sm">Send the page name and what went wrong. Do not include passwords or API keys.</p>
+            <a href="mailto:aicreatorske@gmail.com" className="bg-jenga-500 text-dark-950 font-black px-6 py-3 uppercase tracking-widest font-mono text-sm inline-block hover:bg-jenga-400 transition-colors">Contact Us</a>
           </div>
 
           {isAiAssistantEnabled && <div className="bg-dark-800 border-2 border-dark-600 p-8 shadow-[8px_8px_0px_0px_rgba(255,140,0,1)] hover:border-jenga-500 transition-colors">

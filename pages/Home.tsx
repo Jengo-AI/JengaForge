@@ -226,8 +226,7 @@ export const Home: React.FC = () => {
                     className="appearance-none block w-full pl-10 pr-8 py-2 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text focus:outline-none focus:border-jenga-500 transition-colors text-xs font-mono uppercase tracking-widest font-bold"
                   >
                     <option value="relevance">Sort: Relevance</option>
-                    <option value="rating">Sort: Top Rated</option>
-                    <option value="reviews">Sort: Most Reviews</option>
+                    <option value="rating">Sort: Editorial Score</option>
                     <option value="name">Sort: A-Z</option>
                   </select>
                   <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">

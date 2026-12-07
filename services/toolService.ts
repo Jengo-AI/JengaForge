@@ -269,15 +269,18 @@ export const toolService = {
     }
 
     const newId = submission.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    const submissionId = `${newId}_${Date.now()}`;
-    const submissionRef = doc(db, 'toolSubmissions', submissionId);
+    if (submission.name.trim().length < 2 || !/[\p{L}\p{N}]/u.test(submission.name)) {
+      return { success: false, message: 'Enter a tool name containing at least one letter or number.' };
+    }
+    const submissionRef = doc(collection(db, 'toolSubmissions'));
+    const toolId = (newId.length >= 2 ? newId.slice(0, 79).replace(/-$/, '') : '') || `tool-${submissionRef.id.toLowerCase()}`;
 
     const cleanTags = Array.isArray(submission.tags)
       ? submission.tags.map(t => String(t).trim().slice(0, 50)).filter(Boolean).slice(0, 10)
       : [];
 
     const submissionPayload = {
-      id: newId,
+      id: toolId,
       name: submission.name.trim().slice(0, 80),
       category: submission.category,
       pricing: submission.pricing,

@@ -22,10 +22,10 @@ export const Documentation: React.FC = () => {
               1. Navigating the Forge
             </h2>
             <div className="font-mono text-surface-muted space-y-4 text-sm leading-relaxed">
-              <p>JengaForge tracks the shift from standalone chatbots to autonomous Agentic Systems. Updated for the October 2026 landscape, the directory indexes frontier LLMs, coding IDEs, image/video pipelines, and active deprecation notices.</p>
+              <p>JengaForge tracks the shift from standalone chatbots to autonomous Agentic Systems. The directory is an editorial starting point for researching LLMs, coding tools, and image and video workflows. Check the provider before relying on model or pricing details.</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li><strong className="text-surface-text font-bold">Search &amp; Filtering:</strong> Use the directory filters or press <code className="text-jenga-500">⌘K</code> / <code className="text-jenga-500">/</code> for the Global Command Palette. URL query parameters preserve exact category, search, sort, and page states for bookmarking and sharing.</li>
-                <li><strong className="text-surface-text font-bold">Compare Tools:</strong> Open the Comparison Matrix to benchmark up to 5 tools simultaneously across Power, Ease of Use, Community Adoption, Cost Efficiency, and Ecosystem Integration—or freeze a baseline tool in the sticky left column.</li>
+                <li><strong className="text-surface-text font-bold">Compare Tools:</strong> Open the Comparison Matrix to compare editorial scores for up to 5 tools simultaneously across Power, Ease of Use, Community Adoption, Cost Efficiency, and Ecosystem Integration—or freeze a baseline tool in the sticky left column.</li>
               </ul>
             </div>
           </div>
@@ -51,8 +51,8 @@ export const Documentation: React.FC = () => {
               3. Server-Side AI Proxy &amp; Firestore Hardening
             </h2>
             <div className="font-mono text-surface-muted space-y-4 text-sm leading-relaxed">
-               {isAiAssistantEnabled && <p>JengaForge isolates sensitive API credentials strictly on the Express backend. Assistant queries (<code className="text-jenga-500">/api/chat</code>) and workflow synthesis (<code className="text-jenga-500">/api/workflow/suggest</code>) are proxied server-side through Gemini 4 (<code className="text-jenga-500">gemini-4-hydrogen</code>) with rate limiting, Helmet CSP headers, and CORS origin enforcement.</p>}
-               <p>Database writes for user profiles, stacks, reviews, tool submissions, and upvotes are validated by hardened Firestore Security Rules enforcing owner-only mutations, server timestamps, SSRF URL filtering, and canonical tool ID checks.</p>
+               {isAiAssistantEnabled && <p>JengaForge isolates sensitive API credentials strictly on the Express backend. Assistant queries (<code className="text-jenga-500">/api/chat</code>) and workflow synthesis (<code className="text-jenga-500">/api/workflow/suggest</code>) are proxied server-side through the configured Google Gemini model with rate limiting, Helmet CSP headers, and CORS origin enforcement.</p>}
+               <p>Database writes for user profiles, stacks, reviews, tool submissions, and upvotes are validated by hardened Firestore Security Rules enforcing owner-only mutations, server timestamps, input validation, and canonical tool ID checks. Submissions are queued for review and do not publish automatically.</p>
             </div>
           </div>
         </section>

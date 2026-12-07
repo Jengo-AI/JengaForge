@@ -132,7 +132,7 @@ export const StarterStacks: React.FC = () => {
             </span>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-dark-900 border border-dark-700 text-surface-muted text-[11px] font-mono uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              100% Repository Verified
+              Editorial templates
             </span>
           </div>
 
@@ -142,7 +142,7 @@ export const StarterStacks: React.FC = () => {
                 Starter Stacks
               </h1>
               <p className="text-surface-muted mt-3 text-lg md:text-xl font-mono max-w-3xl leading-relaxed">
-                Pre-built, battle-tested AI workflows synthesized by <span className="text-jenga-400 font-bold">Jengo</span>. Clone in one click to deploy into your workspace or customize every toolchain component.
+                Example AI workflows curated by <span className="text-jenga-400 font-bold">Jengo</span>. Clone in one click to deploy into your workspace or customize every toolchain component.
               </p>
             </div>
 
@@ -236,7 +236,7 @@ export const StarterStacks: React.FC = () => {
                       </div>
 
                       <span className="text-[11px] font-mono text-jenga-400 font-bold uppercase">
-                        ★ {stack.likes} Clones
+                        Curated template
                       </span>
                     </div>
 

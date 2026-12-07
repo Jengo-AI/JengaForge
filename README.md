@@ -1,11 +1,10 @@
 # JengaForge 🏗️
 
-> **Curated AI tools and models registry with Gemini-powered recommendations, workflow stack builder, and side-by-side radar comparisons.**
+> **AI tool directory with workflow stacks and side-by-side editorial comparisons.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-jenga--forge.vercel.app-FFD100?style=for-the-badge&logo=vercel&logoColor=black)](https://jenga-forge.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg?style=for-the-badge)](./LICENSE)
 [![CI Status](https://img.shields.io/badge/CI-Passing-success?style=for-the-badge&logo=githubactions&logoColor=white)](./.github/workflows/ci.yml)
-[![Last Verified](https://img.shields.io/badge/Last%20Verified-October%202026-FF8C00?style=for-the-badge)](./constants.ts)
 
 ![JengaForge Architecture Banner](./public/social-card.png)
 
@@ -24,10 +23,10 @@ JengaForge is an open-source, living repository and workflow architect for creat
 
 ## ✨ Key Features
 
-- **Living AI Tools & Models Registry:** Curated directory of 26 verified tools and models across 8 key verticals (Frontier LLMs, AI Coding IDEs, Image Generation, Video Generation, Audio/Speech, Productivity, Autonomous Agents, and Prompt Engineering). Each entry includes pricing tiers, capability radars, and last-verified timestamps.
-- **Workflow Stacks Architect & AI Workflow Synthesizer:** Combine complementary tools into end-to-end pipelines, clone curated starter stacks, or synthesize bounded multi-step architectures via Gemini 4 (`POST /api/workflow/suggest`). Save to Cloud Firestore and share public `/stack/:id` links.
-- **Interactive Multi-Model Radar Comparisons:** Side-by-side parametric radar benchmarks comparing up to 5 tools simultaneously with sticky baseline locking across Ease of Use, Raw Power, Community Adoption, Cost Efficiency, and Ecosystem Integration.
-- **Server-Proxied Gemini Architecture Advisor (JengaAgent):** Conversational assistant (`POST /api/chat`) and workflow synthesizer powered by `@google/genai` (`gemini-4-hydrogen`) executing securely on the Express backend.
+- **Living AI Tools & Models Registry:** Editorial directory of tools and models across several categories (Frontier LLMs, AI Coding IDEs, Image Generation, Video Generation, Audio/Speech, Productivity, Autonomous Agents, and Prompt Engineering). Each entry includes pricing tiers, editorial capability scores, and provider links.
+- **Workflow Stacks Architect & AI Workflow Synthesizer:** Combine complementary tools into end-to-end pipelines, clone curated starter stacks, and save them to Cloud Firestore. Stacks are private unless you enable link sharing.
+- **Interactive Multi-Model Radar Comparisons:** Side-by-side editorial radar scores comparing up to 5 tools simultaneously with sticky baseline locking across Ease of Use, Raw Power, Community Adoption, Cost Efficiency, and Ecosystem Integration.
+- **Server-Proxied Gemini Architecture Advisor (JengaAgent):** Conversational assistant (`POST /api/chat`) and workflow synthesizer using the configured Google Gemini model on the Express backend. These routes are disabled for the catalog pilot.
 - **Community Upvotes, Reviews & Submissions:** Deterministic atomic tool upvoting (`toolUpvotes` + `toolStats`), verified 1-review-per-user ratings, and a moderated `PENDING_REVIEW` tool submission workflow visible in your Profile.
 - **Global Search & Command Palette (`⌘K` / `/`):** Fast multi-dimensional search indexing tools, stacks, categories, and tags with full keyboard arrow navigation.
 - **Active Deprecation Tracking:** Proactive labeling of discontinued, acquired, or legacy models (e.g., Sora Interactive, Runway Gen-2, DALL·E standalone) with recommended modern migration paths.
@@ -42,9 +41,9 @@ JengaForge is an open-source, living repository and workflow architect for creat
 | **Frontend Framework** | React 19, TypeScript, Vite |
 | **Styling & Design System** | Tailwind CSS v4, Jengo AI Design Language v1.0 |
 | **Animation & Visuals** | Framer Motion (`motion/react`), Three.js (`@react-three/fiber`, lazy-loaded), HTML5 Canvas |
-| **Data Visualization** | Recharts (Radar benchmarks, capability matrices) |
+| **Data Visualization** | Recharts (Editorial scores, capability matrices) |
 | **Backend & Storage** | Firebase Authentication, Cloud Firestore (hardened `firestore.rules`), Express 5 / Node.js server |
-| **AI Integration** | Server-side Google Gen AI SDK (`@google/genai`, `gemini-4-hydrogen`) |
+| **AI Integration** | Server-side Google Gen AI SDK (`@google/genai`) |
 | **Icons & Typography** | Lucide React, Space Grotesk, Inter, JetBrains Mono |
 
 ---
@@ -68,9 +67,12 @@ Copy the example environment file:
 cp .env.example .env
 ```
 
-To enable the server-side Gemini Assistant and Workflow Synthesizer routes (`/api/chat` and `/api/workflow/suggest`), set your API key in `.env`:
+To enable the server-side Gemini Assistant and Workflow Synthesizer routes (`/api/chat` and `/api/workflow/suggest`), use a staging project and configure these settings in `.env`:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=your_supported_google_model_id
+ENABLE_AI_ASSISTANT=true
+VITE_ENABLE_AI_ASSISTANT=true
 ```
 
 ### 3. Firebase Configuration
@@ -78,7 +80,7 @@ GEMINI_API_KEY=your_gemini_api_key_here
 - **Vercel Preview:** set `VITE_FIREBASE_PREVIEW_CONFIG` for **Preview only** (and each intended custom preview environment). Paste the JSON object for a dedicated, non-production Firebase Web App with its `projectId`, `authDomain`, `apiKey`, `messagingSenderId`, and `appId`. These are public client identifiers, not a service-account key. Use the stage project's default `<projectId>.firebaseapp.com` auth domain and default Firestore database. Ensure the Vercel system environment variables are exposed. If the config is missing, malformed, or identifies production, the catalog is available but the Firebase SDK is not started.
 - **Production:** the production build uses the existing `firebase-applet-config.json`. A build lacking both Vercel environment markers only enables production Firebase on the existing canonical host, `jenga-forge.vercel.app`; elsewhere it defaults to catalog-only. A preview-marked build never switches to production Firebase based on hostname. Use a fresh production build rather than promoting a preview artifact.
 
-Before hosted testing, confirm the preview Web App and browser key belong to the same separate Firebase project in its console. Enable the Google provider there, add the exact preview hostname to that project's Authorized Domains, and apply this repository's Firestore rules and indexes to **that project only**. If using App Check, scope its browser site key to the matching environment. As a smoke test: verify the intended project, sign in with a test account, save and reload a disposable stack, test the share URL from a signed-out window, and verify that a second test account cannot edit the first account's stack. Under the current rules, saved stacks are publicly readable; use dummy data only. Remove the disposable stack after testing. Do not enable or run real model calls as part of this Firebase check.
+Before hosted testing, confirm the preview Web App and browser key belong to the same separate Firebase project in its console. Enable the Google provider there, add the exact preview hostname to that project's Authorized Domains, and apply this repository's Firestore rules and indexes to **that project only**. If using App Check, scope its browser site key to the matching environment. As a smoke test: verify the intended project, sign in with a test account, save and reload a disposable stack, test the share URL from a signed-out window, and verify that a second test account cannot edit the first account's stack. Stacks are private by default. Explicitly enable link sharing for the test stack before checking shared access, then revoke it and verify access is withdrawn. Use dummy data only. Remove the disposable stack after testing. Do not enable or run real model calls as part of this Firebase check.
 
 ### 4. Run Development Server
 ```bash
@@ -96,28 +98,12 @@ npm run build
 
 ---
 
-## 📋 The Living AI Registry (Status: October 2026)
+## 📋 About the catalog
 
-JengaForge tracks the frontier shift toward reasoning models, deep research agents, and autonomous multimodal pipelines:
+Descriptions, categories, and scores are editorial aids, not independent measurements or aggregate community reviews. Check each provider's official page before relying on a model name, availability, capability, or price.
 
-| Model / Tool | Category | Status | Primary Focus |
-|---|---|---|---|
-| **Claude Sonnet 5.5** | LLM | `Active` | Coding precision benchmark, next-gen Computer Use, 40% cost reduction |
-| **Claude Opus 5.5** | LLM | `Active` | Autonomous architecture, zero-shot complex logic, senior reasoning |
-| **GPT-6 Astra** | LLM | `Active` | Multi-agent orchestration, infinite collaborative canvas, deep verification |
-| **Gemini 4 Argon** | LLM | `Active` | Enterprise frontier model with 1M context for software engineering & cyber |
-| **Gemini 3.1 Pro** | LLM | `Active` | Deep System 3 reasoning, 5M+ context window, cross-modal orchestration |
-| **Grok 4.7** | LLM | `Active` | Coding endurance self-verification and real-time global telemetry |
-| **DeepSeek-V4.1-Flash** | LLM | `Active` | Sovereign open-weight visual understanding, high math/logic efficiency |
-| **Cursor Agent (v3)** | Dev Tools | `Active` | Multi-file codebase synthesis and autonomous repository generation |
-| **v0.dev (V3)** | Dev Tools | `Active` | Instant full-stack UI and component generation |
-| **Runway Gen-4.5** | Video Gen | `Active` | Directing control, camera stabilization, physics rendering |
-| **Google Veo 3.1** | Video Gen | `Active` | 1080p cinematic generation with synchronized audio |
-| **FLUX 3 Image** | Image Gen | `Active` | 4K multimodal foundation, bounding-box composition, pixel layout control |
-| **Midjourney V8.2** | Image Gen | `Active` | Instruction-based edits, 2K/4K HD native outputs, aesthetic personalization |
-| **Sora Interactive** | Video Gen | `Deprecated` | Discontinued March 24, 2026. Superseded by Runway Gen-4.5 and Veo 3.1 |
-| **DALL·E Standalone** | Image Gen | `Deprecated` | Subsumed natively inside ChatGPT canvas |
-| **Runway Gen-2** | Video Gen | `Deprecated` | Superseded by Runway Gen-4.5 World Engine |
+To run the standalone backend after building, use `NODE_ENV=production npm start`.
+Vercel publishes the Vite `dist/` directory and packages the API separately; the standalone server bundle stays in `build-artifacts/`.
 
 ---
 

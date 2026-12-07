@@ -4,7 +4,7 @@ import { FEATURED_STACKS, getToolById } from '../constants';
 import { PageWrapper } from '../components/PageWrapper';
 import { ToolCard } from '../components/ToolCard';
 import { SocialShareModal } from '../components/SocialShareModal';
-import { Layers, ArrowLeft, Heart, Share2, Loader2, Copy, Check } from 'lucide-react';
+import { Layers, ArrowLeft, Share2, Loader2, Copy, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { stackService } from '../services/stackService';
 import { useAuth } from '../context/AuthContext';
@@ -54,7 +54,6 @@ export const StackDetails: React.FC = () => {
             author: isOwner ? 'You' : 'Community',
             role: isOwner ? 'Creator' : 'Member',
             description: isOwner ? 'A custom intelligence stack built by you.' : 'A community submitted stack.',
-            likes: 0
           });
         }
       } finally {
@@ -154,9 +153,6 @@ export const StackDetails: React.FC = () => {
               
               {stack.isFeatured ? (
                 <div className="flex gap-2">
-                  <div className="flex-1 bg-dark-900 border-2 border-dark-600 text-surface-text py-2 flex items-center justify-center gap-2 font-mono uppercase tracking-widest text-xs font-bold">
-                     <Heart className="w-4 h-4 text-jenga-500" /> {stack.likes}
-                  </div>
                   <button 
                     onClick={() => setIsShareModalOpen(true)}
                     className="flex-1 bg-dark-900 border-2 border-dark-600 hover:border-jenga-500 hover:text-jenga-500 text-surface-text py-2 flex items-center justify-center gap-2 transition-colors font-mono uppercase tracking-widest text-xs font-bold cursor-pointer"

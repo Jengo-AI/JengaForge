@@ -39,7 +39,7 @@ apiRouter.get("/v2/stats", (_req: Request, res: Response) => {
     totalScore += t.rating;
   });
 
-  const avgRating = TOOLS_REGISTRY.length > 0 ? Number((totalScore / TOOLS_REGISTRY.length).toFixed(2)) : 5.0;
+  const avgRating = TOOLS_REGISTRY.length > 0 ? Number((totalScore / TOOLS_REGISTRY.length).toFixed(2)) : 0;
 
   res.json({
     status: "success",
@@ -48,6 +48,7 @@ apiRouter.get("/v2/stats", (_req: Request, res: Response) => {
       totalCategories: Object.keys(categoryBreakdown).length,
       categoryBreakdown,
       avgRating,
+      ratingSource: "editorial",
       totalStacks: FEATURED_STACKS.length,
       uptime: Math.floor(process.uptime()),
       lastUpdated: new Date().toISOString(),
@@ -88,7 +89,7 @@ const getToolByIdHandler = (req: Request, res: Response) => {
     return;
   }
 
-  res.json({ status: "success", data: tool, related: getRelatedTools(tool) });
+  res.json({ status: "success", data: tool, related: getRelatedTools(tool), meta: { ratingSource: "editorial" } });
 };
 
 apiRouter.get("/v2/tools/:id", getToolByIdHandler);

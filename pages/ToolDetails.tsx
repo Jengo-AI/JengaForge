@@ -227,7 +227,7 @@ export const ToolDetails: React.FC = () => {
                             <span className="font-black text-surface-text text-2xl tracking-tighter">{tool.rating}</span>
                         </div>
                         <div className="h-4 w-px bg-dark-700"></div>
-                        <span className="text-sm font-bold uppercase tracking-widest text-surface-muted">{tool.reviews.toLocaleString()} Reviews</span>
+                        <span className="text-sm font-bold uppercase tracking-widest text-surface-muted">Editorial score, not a community rating</span>
                     </div>
                 </div>
 
@@ -347,7 +347,7 @@ export const ToolDetails: React.FC = () => {
             <section className="bg-dark-800 rounded-none p-10 border-2 border-dark-600 shadow-[8px_8px_0px_0px_rgba(255,140,0,1)]">
                  <div className="flex items-center justify-between mb-8">
                     <h2 className="text-2xl font-black text-surface-text uppercase tracking-widest">Spec Benchmark</h2>
-                    <span className="px-3 py-1 bg-dark-700 text-jenga-500 text-[10px] font-black rounded-none border border-dark-600 tracking-widest uppercase font-mono">Verified 2026</span>
+                    <span className="px-3 py-1 bg-dark-700 text-jenga-500 text-[10px] font-black rounded-none border border-dark-600 tracking-widest uppercase font-mono">Editorial listing</span>
                  </div>
                  <ComparisonChart tools={[tool]} />
             </section>
@@ -382,10 +382,10 @@ export const ToolDetails: React.FC = () => {
                 <div className="absolute top-0 left-0 w-full h-2 bg-jenga-500"></div>
                 <h3 className="font-black text-xl text-surface-text mb-4 flex items-center gap-3 uppercase tracking-widest">
                     <Shield className="text-green-500 w-6 h-6" />
-                    Agent's Choice
+                    About this listing
                 </h3>
                 <p className="text-surface-muted text-sm italic leading-relaxed font-mono">
-                    &ldquo;{tool.name} is a high-impact asset for {tool.category.toLowerCase()} workflows. Our {tool.lastVerified || 'October 2026'} benchmarks confirm its raw power stands out in the repository.&rdquo;
+                    Catalog descriptions and scores are editorial references, not independent benchmarks. Confirm availability and pricing with the provider.
                 </p>
             </div>
         </div>

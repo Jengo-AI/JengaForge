@@ -2,7 +2,7 @@ import { collection, doc, getDoc, setDoc, getDocs, query, where, orderBy, limit,
 import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { handleFirestoreError, OperationType } from './firebaseErrors';
 import { getToolById } from '../constants';
-import { isValidHttpUrl, sanitizeClientErrorMessage, normalizeIsoTimestamp } from './securityUtils';
+import { sanitizeClientErrorMessage, normalizeIsoTimestamp } from './securityUtils';
 
 export interface Review {
   id: string;
@@ -38,10 +38,7 @@ export const reviewService = {
         } as Review;
       });
     } catch (error) {
-      if (process.env.NODE_ENV !== 'production') {
-        console.warn(`[reviewService.getToolReviews] Error loading reviews for tool ${toolId}:`, error);
-      }
-      return [];
+      handleFirestoreError(error, OperationType.LIST);
     }
   },
 
@@ -69,9 +66,8 @@ export const reviewService = {
     }
 
     const userId = currentUser.uid;
-    const userName = (currentUser.displayName?.trim() || 'Verified Builder').slice(0, 99);
-    const rawAvatar = currentUser.photoURL?.trim() || '';
-    const userAvatar = rawAvatar && isValidHttpUrl(rawAvatar, true) ? rawAvatar : '';
+    const userName = (currentUser.displayName?.trim() || 'JengaForge member').slice(0, 99);
+    const userAvatar = ''; // Do not expose a profile image on a public review.
     const reviewId = `${userId}_${toolId}`;
     const reviewRef = doc(db, 'reviews', reviewId);
 

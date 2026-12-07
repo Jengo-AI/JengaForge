@@ -31,7 +31,7 @@ interface SearchResultItem {
 
 const RECENT_SEARCHES_KEY = 'jenga_recent_searches_v1';
 
-const TRENDING_SEARCHES = [
+const SUGGESTED_SEARCHES = [
   'Claude Sonnet 5.5',
   'Gemini 4 Argon',
   'GPT-6 Astra',
@@ -51,9 +51,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(RECENT_SEARCHES_KEY);
-      return saved ? JSON.parse(saved) : ['Gemini 4 Argon', 'Autonomous Developer', 'Cursor Agent'];
+      const parsed: unknown = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.filter((entry): entry is string =>
+        typeof entry === 'string' && entry.length > 0 && entry.length <= 120
+      ).slice(0, 8) : [];
     } catch {
-      return ['Gemini 4 Argon', 'Autonomous Developer'];
+      return [];
     }
   });
 
@@ -136,7 +139,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           subtitle: tool.description,
           category: tool.category,
           tags: tool.tags,
-          meta: `${tool.pricing} · ${tool.reviews.toLocaleString()} reviews`,
+          meta: tool.pricing,
           url: `/tool/${tool.id}`,
           badge: tool.pricing.toUpperCase(),
           rating: tool.rating,
@@ -160,7 +163,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           subtitle: stack.description,
           category: stack.role,
           tags: stack.tools,
-          meta: `Workflow · ${stack.tools.length} integrated tools · ${stack.likes} likes`,
+          meta: `Workflow · ${stack.tools.length} integrated tools`,
           url: `/stack/${stack.id}`,
           badge: 'WORKFLOW',
         });
@@ -173,7 +176,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
         id: 'action-compare',
         type: 'action',
         title: 'Compare AI Models & Tools',
-        subtitle: 'Side-by-side radar specs, benchmarks, and pricing matrices',
+        subtitle: 'Side-by-side editorial comparisons and pricing matrices',
         category: 'Action',
         url: '/compare',
         badge: 'UTILITY',
@@ -453,7 +456,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                                 {item.rating && (
                                   <span className="text-[10px] font-mono text-jenga-400 flex items-center gap-0.5 ml-auto">
                                     <Star className="w-2.5 h-2.5 fill-jenga-400 text-jenga-400" />
-                                    {item.rating.toFixed(1)}
+                                    {item.rating.toFixed(1)} editorial
                                   </span>
                                 )}
                               </div>
@@ -547,14 +550,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                     </div>
                   )}
 
-                  {/* Trending Searches */}
+                  {/* Suggested Searches */}
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-surface-muted mb-2">
                       <Flame className="w-3.5 h-3.5 text-jenga-500" />
                       Trending AI Searches
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {TRENDING_SEARCHES.map(term => (
+                      {SUGGESTED_SEARCHES.map(term => (
                         <button
                           key={term}
                           onClick={() => setQuery(term)}

@@ -12,6 +12,8 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ toolId }) => {
   const { user, openAuthModal } = useAuth();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   
   const [draftRating, setDraftRating] = useState<number | null>(null);
   const [draftText, setDraftText] = useState<string | null>(null);
@@ -31,12 +33,17 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ toolId }) => {
     reviewService.getToolReviews(toolId).then((fetchedReviews) => {
       if (!active) return;
       setReviews(fetchedReviews);
+      setLoadFailed(false);
+      setIsLoading(false);
+    }).catch(() => {
+      if (!active) return;
+      setLoadFailed(true);
       setIsLoading(false);
     });
     return () => {
       active = false;
     };
-  }, [toolId]);
+  }, [toolId, loadAttempt]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,23 +56,18 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ toolId }) => {
 
     setIsSubmitting(true);
     setErrorMsg(null);
-    const newReview = await reviewService.addReview(
-      toolId,
-      user.id,
-      user.name,
-      user.avatar,
-      rating,
-      text
-    );
+    try {
+      const newReview = await reviewService.addReview(toolId, user.id, user.name, user.avatar, rating, text);
     
-    if (newReview) {
+      if (!newReview) throw new Error('Review not saved');
       setReviews(prev => [newReview, ...prev.filter(r => r.id !== newReview.id)]);
       setDraftRating(null);
       setDraftText(null);
-    } else {
+    } catch {
       setErrorMsg('Unable to save your review right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (
@@ -151,6 +153,14 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ toolId }) => {
             <div className="flex justify-center items-center py-20">
               <Loader2 className="w-8 h-8 animate-spin text-jenga-500" />
             </div>
+          ) : loadFailed ? (
+            <div role="status" className="bg-dark-800 border-2 border-dark-700 p-6">
+              <p className="text-surface-muted">Reviews couldn’t load right now.</p>
+              <button type="button" className="text-jenga-400 underline mt-3" onClick={() => {
+                setIsLoading(true);
+                setLoadAttempt(previous => previous + 1);
+              }}>Retry reviews</button>
+            </div>
           ) : reviews.length === 0 ? (
             <div className="bg-dark-800 border-2 border-dark-700 border-dashed p-12 text-center flex flex-col items-center justify-center rounded-none">
               <MessageSquare className="w-12 h-12 text-dark-600 mb-4" />
@@ -170,11 +180,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ toolId }) => {
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-full bg-dark-700 border border-dark-500 overflow-hidden flex items-center justify-center flex-shrink-0">
-                        {review.userAvatar ? (
-                          <img src={review.userAvatar} alt={review.userName} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                        ) : (
-                          <UserIcon className="w-5 h-5 text-surface-muted" />
-                        )}
+                        <UserIcon className="w-5 h-5 text-surface-muted" aria-hidden="true" />
                       </div>
                       <div>
                         <p className="font-black text-surface-text tracking-widest uppercase text-sm">{review.userName}</p>
