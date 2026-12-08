@@ -4,7 +4,7 @@ import {
   Terminal, ShieldCheck, Check, Play, Copy, RefreshCw, Code2 
 } from 'lucide-react';
 import { toolService } from '../services/toolService';
-import { TOOLS_REGISTRY } from '../constants';
+import { TOOLS_REGISTRY, getAverageEditorialScore } from '../constants';
 import { PlatformStats, ToolCategory } from '../types';
 
 type EndpointId = 'tools' | 'tool' | 'stacks' | 'stats' | 'chat' | 'workflow' | 'health';
@@ -36,9 +36,7 @@ export const ApiDocs: React.FC = () => {
   const [sysInfo, setSysInfo] = useState<{ version: string; status: string; uptime: number; totalTools: number } | null>(null);
   const [healthStatus, setHealthStatus] = useState<{ ok: boolean; latencyMs: number } | null>(null);
 
-  const fallbackAvgRating = (
-    TOOLS_REGISTRY.reduce((sum, t) => sum + t.rating, 0) / TOOLS_REGISTRY.length
-  ).toFixed(2);
+  const displayedAverage = stats?.avgRating ?? getAverageEditorialScore();
 
   useEffect(() => {
     toolService.checkServerHealth().then(h => setHealthStatus(h));
@@ -202,7 +200,7 @@ export const ApiDocs: React.FC = () => {
               Average Editorial Score
             </span>
             <span className="text-2xl md:text-3xl font-black text-surface-text">
-              {stats?.avgRating ? stats.avgRating.toFixed(2) : fallbackAvgRating} ★
+              {displayedAverage ? `${displayedAverage.toFixed(2)} ★` : "Not yet rated"}
             </span>
           </div>
 

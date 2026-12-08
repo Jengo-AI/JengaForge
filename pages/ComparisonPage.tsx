@@ -2,13 +2,13 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { TOOLS_REGISTRY } from '../constants';
 import { ComparisonChart } from '../components/ComparisonChart';
-import { Tool, ToolCategory } from '../types';
+import { Tool, ToolCategory, ToolSpecs } from '../types';
 import { X, Pin, PinOff, Search, Check, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 import { PageWrapper } from '../components/PageWrapper';
 
-const SPEC_BENCHMARK_ROWS: { key: keyof Tool['specs']; label: string }[] = [
+const SPEC_BENCHMARK_ROWS: { key: keyof ToolSpecs; label: string }[] = [
   { key: 'power', label: 'Power / Reasoning' },
   { key: 'easeOfUse', label: 'Ease of Use' },
   { key: 'costEfficiency', label: 'Cost Efficiency' },
@@ -162,10 +162,10 @@ export const ComparisonPage: React.FC = () => {
                               ))}
                           </tr>
                           <tr>
-                              <td className="px-6 py-4 font-black text-surface-text uppercase tracking-widest sticky left-0 z-10 bg-dark-800 border-r-2 border-dark-700">User Rating</td>
+                              <td className="px-6 py-4 font-black text-surface-text uppercase tracking-widest sticky left-0 z-10 bg-dark-800 border-r-2 border-dark-700">Editorial Score</td>
                               {orderedTools.map(t => (
                                 <td key={t.id} className={`px-6 py-4 ${t.id === pinnedToolId ? 'bg-dark-850 border-x-2 border-jenga-500' : 'border-r border-dark-700'}`}>
-                                  <span className="text-jenga-500 font-black">{t.rating}</span> / 5.0 editorial
+                                  {t.rating === null ? "Not yet rated" : <><span className="text-jenga-500 font-black">{t.rating}</span> / 5.0</>}
                                 </td>
                               ))}
                           </tr>
@@ -182,12 +182,12 @@ export const ComparisonPage: React.FC = () => {
                               <td className="px-6 py-4 font-black text-surface-text uppercase tracking-widest sticky left-0 z-10 bg-dark-800 border-r-2 border-dark-700">{label}</td>
                               {orderedTools.map(t => (
                                 <td key={t.id} className={`px-6 py-4 ${t.id === pinnedToolId ? 'bg-dark-850 border-x-2 border-jenga-500 font-bold' : 'border-r border-dark-700'}`}>
-                                  <div className="flex items-center gap-2">
+                                  {t.specs ? <div className="flex items-center gap-2">
                                     <div className="w-16 bg-dark-950 h-2 border border-dark-600">
                                       <div className="bg-jenga-500 h-full" style={{ width: `${t.specs[key]}%` }} />
                                     </div>
                                     <span>{t.specs[key]}</span>
-                                  </div>
+                                  </div> : "Not yet rated"}
                                 </td>
                               ))}
                             </tr>

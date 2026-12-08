@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add the Whizi, ChatSequel, and Xquik community suggestions. Leave editorial ratings and charts blank until reviewed; unrated entries do not affect the score average.
+
 - Validate and bound assistant conversation history in both the client and API. Return consistent JSON errors for invalid or oversized requests without logging request-body or upstream error contents.
 - Keep unknown API routes out of the SPA fallback and respect the host-provided port in the standalone server.
 

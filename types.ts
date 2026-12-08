@@ -18,18 +18,20 @@ export interface Tool {
   description: string;
   category: ToolCategory;
   pricing: "Free" | "Freemium" | "Paid" | "Enterprise";
-  rating: number; // Editorial score, 0–5; not community data
+  rating: number | null; // Editorial score; null means not yet rated, not zero
   tags: string[];
   websiteUrl: string;
   status?: ToolStatus; // Active | Watch | Deprecated
   deprecatedReason?: string;
-  specs: {
-    easeOfUse: number; // 0-100
-    power: number; // 0-100
-    community: number; // 0-100
-    costEfficiency: number; // 0-100
-    integration: number; // 0-100
-  };
+  specs: ToolSpecs | null;
+}
+
+export interface ToolSpecs {
+  easeOfUse: number; // 0-100
+  power: number; // 0-100
+  community: number; // 0-100
+  costEfficiency: number; // 0-100
+  integration: number; // 0-100
 }
 
 export interface User {

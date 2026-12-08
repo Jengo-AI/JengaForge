@@ -69,9 +69,8 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, onCompare, isCompared 
             style={{ transform: "translateZ(40px)" }}
             className="absolute bottom-3 left-3 z-20 flex items-center space-x-1 text-jenga-500"
           >
-            <Star className="w-4 h-4 fill-current" />
-            <span className="text-surface-text font-mono text-sm">{tool.rating}</span>
-            <span className="text-surface-muted text-xs font-mono">editorial</span>
+            {tool.rating !== null && <Star className="w-4 h-4 fill-current" />}
+            <span className="text-surface-text font-mono text-sm">{tool.rating === null ? "Not yet rated" : `${tool.rating} editorial`}</span>
           </div>
         </div>
 
@@ -92,7 +91,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, onCompare, isCompared 
           </p>
 
           {/* Specs Mini Viz */}
-          <div 
+          {tool.specs && <div
             style={{ transform: "translateZ(15px)" }}
             className="flex items-center space-x-4 mb-4 text-xs text-surface-muted border-t-2 border-dark-700 pt-3 font-mono uppercase tracking-widest"
           >
@@ -104,7 +103,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, onCompare, isCompared 
                   <Users className="w-3 h-3 text-blue-500" />
                   <span>{tool.specs.community}</span>
               </div>
-          </div>
+          </div>}
 
           {/* Tags */}
           <div 
