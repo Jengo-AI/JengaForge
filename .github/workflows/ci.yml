@@ -70,7 +70,7 @@ jobs:
           mkdir -p build-artifacts
           npm list --json --all > build-artifacts/sbom.json
       - name: Upload dependency inventory
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dependency-inventory
           path: build-artifacts/sbom.json
