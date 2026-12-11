@@ -1,0 +1,18 @@
+{
+  "name": "jengaforge-catalog-preview",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": { "command": "node cloudflare/prepare-assets.mjs" },
+  "vars": { "NODE_ENV": "production" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "API_LIMITER", "class_name": "ApiRateCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApiRateCounter"] }]
+}
