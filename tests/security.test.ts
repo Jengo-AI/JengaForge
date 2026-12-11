@@ -159,7 +159,7 @@ test('Security: Profile Mutation Sanitization (Production Implementation)', asyn
 });
 
 test('Security: Rate Limiter Uses Express Trusted Proxy Resolution', async (t) => {
-  const { getRateLimitClientIp, configureSecurity, apiLimiter } = await import('../server/middleware/security');
+  const { getRateLimitClientIp, configureSecurity, createRateLimiters } = await import('../server/middleware/security');
   const expressModule = await import('express');
   const express = expressModule.default;
 
@@ -174,7 +174,7 @@ test('Security: Rate Limiter Uses Express Trusted Proxy Resolution', async (t) =
     configureSecurity(app);
     assert.equal(app.get('trust proxy'), 1);
 
-    app.use('/api', apiLimiter);
+    app.use('/api', createRateLimiters().apiLimiter);
     app.get('/api/ping', (_req, res) => {
       res.status(200).json({ ok: true });
     });

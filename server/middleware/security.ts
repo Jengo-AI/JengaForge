@@ -1,7 +1,7 @@
 import { Express, Request, Response, NextFunction } from "express";
 import helmet from "helmet";
 import cors from "cors";
-import rateLimit, { ipKeyGenerator } from "express-rate-limit";
+import rateLimit, { ipKeyGenerator, type Store } from "express-rate-limit";
 import hpp from "hpp";
 import express from "express";
 import path from "path";
@@ -14,13 +14,15 @@ export function getRateLimitClientIp(req: Pick<Request, 'ip' | 'socket'>): strin
   return isIP(ip) ? ip : req.socket.remoteAddress || '127.0.0.1';
 }
 
-export function configureSecurity(app: Express) {
+export function configureSecurity(app: Express, { workers = false } = {}) {
   // Configure trust proxy safely for Cloud Run / reverse-proxy deployments (dev preview & production):
   // - If TRUST_PROXY is explicitly set ("false", hop count like "1", or subnet name like "loopback"), honor it.
   // - Never set boolean `true` directly (avoid permissive bypass); map "true" to 1 hop.
   // - Default to 1 reverse proxy hop so the trusted X-Forwarded-For chain from Cloud Run are handled cleanly.
   const rawTrustProxy = process.env.TRUST_PROXY;
-  if (rawTrustProxy !== undefined) {
+  if (workers) {
+    app.set("trust proxy", false);
+  } else if (rawTrustProxy !== undefined) {
     if (rawTrustProxy === "false") {
       app.set("trust proxy", false);
     } else if (rawTrustProxy === "true") {
@@ -90,35 +92,33 @@ export function configureSecurity(app: Express) {
   app.use(hpp());
 
   // Static assets from public folder
-  app.use(express.static(path.join(process.cwd(), 'public')));
+  if (!workers) app.use(express.static(path.join(process.cwd(), 'public')));
 }
 
-export const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 200, // Limit each IP to 200 requests per 15 minutes
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req: Request) => ipKeyGenerator(getRateLimitClientIp(req)),
-  message: { error: "Too many requests from this IP, please try again after 15 minutes" },
-});
+export type RateScope = "api" | "chat" | "workflow";
+export const ratePolicies = {
+  api: { windowMs: 15 * 60_000, limit: 200, error: "Too many requests from this IP, please try again after 15 minutes" },
+  chat: { windowMs: 60_000, limit: 30, error: "Chat rate limit exceeded. Please wait a moment before sending another message." },
+  workflow: { windowMs: 60_000, limit: 10, error: "AI workflow synthesis rate limit reached. Please wait a moment before synthesizing another workflow." },
+} as const;
 
-export const chatLimiter = rateLimit({
-  windowMs: 1 * 60 * 1000, // 1 minute
-  max: 30, // 30 requests per minute
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req: Request) => ipKeyGenerator(getRateLimitClientIp(req)),
-  message: { error: "Chat rate limit exceeded. Please wait a moment before sending another message." }
-});
-
-export const workflowSynthesisLimiter = rateLimit({
-  windowMs: 1 * 60 * 1000, // 1 minute
-  max: 10, // 10 workflow generations per minute per IP to prevent Gemini cost amplification & abuse
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req: Request) => ipKeyGenerator(getRateLimitClientIp(req)),
-  message: { error: "AI workflow synthesis rate limit reached. Please wait a moment before synthesizing another workflow." }
-});
+export function createRateLimiters(options: {
+  store?: (scope: RateScope) => Store;
+  clientIp?: (req: Request) => string;
+} = {}) {
+  const limiter = (scope: RateScope) => {
+    const { windowMs, limit, error } = ratePolicies[scope];
+    return rateLimit({
+      windowMs, limit,
+      ...(options.store ? { store: options.store(scope) } : {}),
+      standardHeaders: true,
+      legacyHeaders: false,
+      keyGenerator: (req) => ipKeyGenerator(options.clientIp?.(req) ?? getRateLimitClientIp(req)),
+      message: { error },
+    });
+  };
+  return { apiLimiter: limiter("api"), chatLimiter: limiter("chat"), workflowSynthesisLimiter: limiter("workflow") };
+}
 
 export function requestLogger(req: Request, res: Response, next: NextFunction) {
   if (req.path.startsWith('/api')) {
@@ -134,6 +134,10 @@ export function requestLogger(req: Request, res: Response, next: NextFunction) {
 export function errorHandler(err: unknown, _req: Request, res: Response, next: NextFunction) {
   if (res.headersSent) {
     next(err);
+    return;
+  }
+  if (err instanceof Error && err.name === "RateLimitStorageUnavailable") {
+    res.status(503).json({ error: "Rate limiting is temporarily unavailable. Please try again later." });
     return;
   }
   const kind = err && typeof err === "object" && "type" in err ? err.type : undefined;

@@ -1,7 +1,7 @@
 import express from "express";
 import path from "path";
-import { configureSecurity, apiLimiter, requestLogger, errorHandler } from "./server/middleware/security";
-import { apiRouter } from "./server/routes/apiRoutes";
+import { configureSecurity, createRateLimiters, requestLogger, errorHandler } from "./server/middleware/security";
+import { createApiRouter } from "./server/routes/apiRoutes";
 
 async function startServer() {
   const app = express();
@@ -11,13 +11,15 @@ async function startServer() {
   }
 
   // 1. Configure security headers, CORS, body parsers, trust proxy, and static assets
+  const limiters = createRateLimiters();
+  const apiRouter = createApiRouter(limiters);
   configureSecurity(app);
 
   // 2. Request Telemetry & Observability Logging
   app.use(requestLogger);
 
   // 3. API Rate Limiting & Routes
-  app.use("/api", apiLimiter);
+  app.use("/api", limiters.apiLimiter);
   app.use("/api", apiRouter);
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "API route not found." });
