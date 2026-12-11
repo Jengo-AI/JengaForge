@@ -10,11 +10,14 @@ import { useAuth } from '../context/AuthContext';
 import { stackService, UserStack } from '../services/stackService';
 
 import { AIWorkflowSuggester } from '../components/AIWorkflowSuggester';
+import { BrowserStackImport } from '../components/BrowserStackImport';
+import { isProductionFirebase } from '../firebase';
 
 export const Stacks: React.FC = () => {
   const { user, isAuthReady, openAuthModal } = useAuth();
   const [stacks, setStacks] = useState<UserStack[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadedUid, setLoadedUid] = useState<string | null>(null);
   
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [newStackName, setNewStackName] = useState('');
@@ -26,16 +29,25 @@ export const Stacks: React.FC = () => {
   useEffect(() => {
     if (!isAuthReady) return;
     
+    let current = true;
     if (user) {
       setIsLoading(true);
       stackService.getUserStacks(user.id).then(fetchedStacks => {
-        setStacks(fetchedStacks);
-        setIsLoading(false);
+        if (current) setStacks(fetchedStacks);
+      }).catch(() => {
+        if (current) setActionError('Could not load your stacks. Reload to try again.');
+      }).finally(() => {
+        if (current) {
+          setLoadedUid(user.id);
+          setIsLoading(false);
+        }
       });
     } else {
       setStacks([]);
+      setLoadedUid(null);
       setIsLoading(false);
     }
+    return () => { current = false; };
   }, [user, isAuthReady]);
 
   const confirmDeleteStack = async () => {
@@ -85,7 +97,7 @@ export const Stacks: React.FC = () => {
     }
   };
 
-  if (!isAuthReady || isLoading) {
+  if (!isAuthReady || isLoading || (user !== null && loadedUid !== user.id)) {
     return (
       <PageWrapper>
         <div className="container mx-auto px-4 py-24 flex justify-center">
@@ -138,6 +150,15 @@ export const Stacks: React.FC = () => {
             <X className="w-4 h-4" />
           </button>
         </div>
+      )}
+      {isProductionFirebase && user.email && (
+        <BrowserStackImport key={user.id} uid={user.id} email={user.email} onImported={isCurrent => {
+          stackService.getUserStacks(user.id).then(rows => {
+            if (isCurrent()) setStacks(rows);
+          }).catch(() => {
+            if (isCurrent()) setActionError('Copied stacks could not be listed yet. Reload to try again.');
+          });
+        }} />
       )}
       {stacks.length === 0 ? (
         <div className="py-12 text-center">
