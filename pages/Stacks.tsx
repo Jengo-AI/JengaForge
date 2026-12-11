@@ -11,10 +11,9 @@ import { stackService, UserStack } from '../services/stackService';
 
 import { AIWorkflowSuggester } from '../components/AIWorkflowSuggester';
 import { BrowserStackImport } from '../components/BrowserStackImport';
-import { isProductionFirebase } from '../firebase';
 
 export const Stacks: React.FC = () => {
-  const { user, isAuthReady, openAuthModal } = useAuth();
+  const { user, isAuthReady, isSignInAvailable, openAuthModal } = useAuth();
   const [stacks, setStacks] = useState<UserStack[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadedUid, setLoadedUid] = useState<string | null>(null);
@@ -151,7 +150,7 @@ export const Stacks: React.FC = () => {
           </button>
         </div>
       )}
-      {isProductionFirebase && user.email && (
+      {isSignInAvailable && user.email && (
         <BrowserStackImport key={user.id} uid={user.id} email={user.email} onImported={isCurrent => {
           stackService.getUserStacks(user.id).then(rows => {
             if (isCurrent()) setStacks(rows);
