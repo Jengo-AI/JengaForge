@@ -1,9 +1,9 @@
 import { isAiAssistantEnabled } from '../services/featureFlags';
-import React, { useRef, useState, useEffect, useCallback, Suspense } from 'react';
+import React, { useRef, useState, useEffect, Suspense } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { FEATURED_STACKS, TOOLS_REGISTRY } from '../constants';
 import { ToolCard } from '../components/ToolCard';
-import { Tool, ToolCategory } from '../types';
+import { ToolCategory, ToolsApiResponse } from '../types';
 import { toolService } from '../services/toolService';
 import { SubmitToolModal } from '../components/SubmitToolModal';
 import { 
@@ -14,6 +14,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 
 import { AIWorkflowSuggester } from '../components/AIWorkflowSuggester';
 import { PageWrapper } from '../components/PageWrapper';
+import { CatalogFeedback } from '../components/CatalogFeedback';
 
 const HeroCanvas = React.lazy(() => import('../components/HeroCanvas').then(m => ({ default: m.HeroCanvas })));
 
@@ -24,20 +25,31 @@ export const Home: React.FC = () => {
   const searchTerm = searchParams.get('q') || '';
   const selectedCategory = (searchParams.get('category') as ToolCategory | 'All') || 'All';
   const sortBy = (searchParams.get('sort') as 'relevance' | 'rating' | 'reviews' | 'name') || 'relevance';
-  const currentPage = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
+  const currentPage = Math.max(1, Number.parseInt(searchParams.get('page') || '1', 10) || 1);
+  const hasCatalogRefinement = Boolean(searchTerm || selectedCategory !== 'All' || sortBy !== 'relevance' || currentPage !== 1);
 
   // Full-Stack Server State
-  const [tools, setTools] = useState<Tool[]>([]);
-  const [totalTools, setTotalTools] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
-  const [isLoading, setIsLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
+  const [catalog, setCatalog] = useState<
+    | { requestKey: string; response: ToolsApiResponse }
+    | { requestKey: string; response: null }
+    | null
+  >(null);
+  const requestKey = JSON.stringify([searchTerm, selectedCategory, sortBy, currentPage, retryCount]);
+  const currentCatalog = catalog?.requestKey === requestKey ? catalog : null;
+  const isLoading = currentCatalog === null;
+  const hasError = currentCatalog?.response === null;
+  const tools = currentCatalog?.response?.data ?? [];
+  const totalTools = currentCatalog?.response?.meta?.total ?? 0;
+  const totalPages = currentCatalog?.response?.meta?.totalPages ?? 1;
+  const directorySearchRef = useRef<HTMLInputElement>(null);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [submissionNotice, setSubmissionNotice] = useState(false);
 
   const updateFilters = (updates: Record<string, string>) => {
     const newParams = new URLSearchParams(searchParams);
     Object.entries(updates).forEach(([key, value]) => {
-      if (value && value !== 'All' && value !== 'relevance') {
+      if (value && !(key === 'category' && value === 'All') && !(key === 'sort' && value === 'relevance')) {
         newParams.set(key, value);
       } else {
         newParams.delete(key);
@@ -59,30 +71,33 @@ export const Home: React.FC = () => {
   const opacityText = useTransform(scrollYProgress, [0, 1], [1, 0]);
   const scaleText = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
 
-  const loadTools = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const response = await toolService.fetchTools({
-        q: searchTerm,
-        category: selectedCategory,
-        sort: sortBy,
-        page: currentPage,
-        limit: 9,
-      });
+  const clearSearch = () => {
+    updateFilters({ q: '' });
+    directorySearchRef.current?.focus({ preventScroll: true });
+  };
 
-      setTools(response.data);
-      setTotalTools(response.meta.total);
-      setTotalPages(response.meta.totalPages);
-    } catch (err) {
-      console.error('Failed to load tools from API:', err instanceof Error ? err.message : 'Unknown error');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [searchTerm, selectedCategory, sortBy, currentPage]);
+  const resetCatalog = () => {
+    updateFilters({ q: '', category: 'All', sort: 'relevance' });
+    directorySearchRef.current?.focus({ preventScroll: true });
+  };
 
   useEffect(() => {
-    loadTools();
-  }, [loadTools]);
+    let active = true;
+    // Do not let a slow previous search replace results for the current URL.
+    void toolService.fetchTools({
+      q: searchTerm,
+      category: selectedCategory,
+      sort: sortBy,
+      page: currentPage,
+      limit: 9,
+    }).then((response) => {
+      if (active) setCatalog({ requestKey, response });
+    }).catch(() => {
+      if (active) setCatalog({ requestKey, response: null });
+    });
+
+    return () => { active = false; };
+  }, [requestKey, searchTerm, selectedCategory, sortBy, currentPage]);
 
   const handlePageChange = (newPage: number) => {
     updateFilters({ page: newPage.toString() });
@@ -148,6 +163,7 @@ export const Home: React.FC = () => {
               </div>
               <input
                 type="text"
+                aria-label="Search the AI tool directory"
                 className="block w-full pl-12 pr-4 py-4 md:py-5 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text placeholder-surface-muted focus:outline-none focus:ring-0 focus:border-jenga-500 transition-all text-sm md:text-lg font-mono uppercase tracking-widest"
                 placeholder="Search 'Claude Sonnet 5.5', 'DeepSeek', or 'Video Agents'..."
                 value={searchTerm}
@@ -200,18 +216,22 @@ export const Home: React.FC = () => {
                     <Search className="h-4 w-4 text-surface-muted" />
                   </div>
                   <input
+                    ref={directorySearchRef}
                     type="text"
-                    className="block w-full pl-10 pr-10 py-2 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text placeholder-surface-muted focus:outline-none focus:border-jenga-500 transition-colors text-sm font-mono uppercase tracking-widest"
+                    aria-label="Filter tools by search text"
+                    className="block w-full min-h-11 pl-10 pr-12 py-2 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text placeholder-surface-muted focus:outline-none focus:border-jenga-500 transition-colors text-sm font-mono uppercase tracking-widest"
                     placeholder="Search tools..."
                     value={searchTerm}
                     onChange={(e) => updateFilters({ q: e.target.value })}
                   />
                   {searchTerm && (
                     <button 
-                      onClick={() => updateFilters({ q: '' })}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-surface-muted hover:text-jenga-500"
+                      type="button"
+                      aria-label="Clear tool search"
+                      onClick={clearSearch}
+                      className="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-surface-muted hover:text-jenga-500 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-jenga-500"
                     >
-                      <X className="h-4 w-4" />
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   )}
                 </div>
@@ -221,6 +241,7 @@ export const Home: React.FC = () => {
                     <Filter className="h-4 w-4 text-surface-muted" />
                   </div>
                   <select
+                    aria-label="Sort tools"
                     value={sortBy}
                     onChange={(e) => updateFilters({ sort: e.target.value })}
                     className="appearance-none block w-full pl-10 pr-8 py-2 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text focus:outline-none focus:border-jenga-500 transition-colors text-xs font-mono uppercase tracking-widest font-bold"
@@ -240,6 +261,7 @@ export const Home: React.FC = () => {
               {['All', ...Object.values(ToolCategory)].map((cat) => (
                 <button
                   key={cat}
+                  aria-pressed={selectedCategory === cat}
                   onClick={() => updateFilters({ category: cat })}
                   className={`whitespace-nowrap px-4 py-2 text-xs font-mono uppercase tracking-widest transition-colors border-2 ${
                     selectedCategory === cat
@@ -254,9 +276,14 @@ export const Home: React.FC = () => {
           </div>
         </div>
 
+        <p role="status" className="sr-only">
+          {isLoading ? 'Loading tools' : hasError ? 'Could not load the tool directory' : tools.length === 0
+            ? 'No tools to display' : `${totalTools} ${totalTools === 1 ? 'tool' : 'tools'} found, page ${currentPage} of ${totalPages}`}
+        </p>
+
         {/* Loading Skeletons */}
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-6">
+          <div aria-hidden="true" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-6">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="h-80 bg-dark-850 border-2 border-dark-700 animate-pulse p-6 flex flex-col justify-between">
                 <div className="space-y-3">
@@ -269,6 +296,8 @@ export const Home: React.FC = () => {
               </div>
             ))}
           </div>
+        ) : hasError ? (
+          <CatalogFeedback state="error" onRecover={() => setRetryCount((value) => value + 1)} />
         ) : tools.length > 0 ? (
           <>
             <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-surface-muted mb-4 px-1">
@@ -331,10 +360,10 @@ export const Home: React.FC = () => {
             )}
           </>
         ) : (
-          <div className="text-center py-20 bg-dark-800 border-2 border-dashed border-dark-600 rounded-none">
-             <p className="text-surface-muted text-lg font-mono uppercase tracking-widest">No tools found matching your criteria.</p>
-             <button onClick={() => updateFilters({ q: '', category: 'All' })} className="mt-4 px-4 py-2 bg-dark-700 border border-dark-600 rounded-none text-jenga-500 hover:bg-jenga-500 hover:text-dark-950 hover:border-jenga-500 transition-colors font-mono uppercase tracking-widest text-xs font-black">Clear filters</button>
-          </div>
+          <CatalogFeedback
+            state={hasCatalogRefinement ? 'empty-filtered' : 'empty-unfiltered'}
+            onRecover={resetCatalog}
+          />
         )}
       </section>
 
@@ -367,7 +396,7 @@ export const Home: React.FC = () => {
         onClose={() => setIsSubmitModalOpen(false)}
         onSubmitted={() => {
           setSubmissionNotice(true);
-          loadTools();
+          setRetryCount((value) => value + 1);
         }}
       />
 
