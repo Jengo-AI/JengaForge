@@ -353,7 +353,45 @@ export const TOOLS_REGISTRY: Tool[] = [
     websiteUrl: "https://aistudio.google.com/app/prompts/new_chat",
     status: "Active",
     specs: { easeOfUse: 95, power: 97, community: 90, costEfficiency: 100, integration: 92 }
-  }
+  },
+
+  // Community suggestions #22, #19 and #18. Descriptions sourced from the providers.
+  {
+    id: "whizi",
+    name: "Whizi",
+    description: "An AI workspace for switching among models in one conversation. A limited free tier is available; file uploads and media generation depend on the paid plan.",
+    category: ToolCategory.PRODUCTIVITY,
+    pricing: "Freemium",
+    rating: null,
+    tags: ["Multi-model", "Research", "Chat"],
+    websiteUrl: "https://whizi.io/",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "chatsequel",
+    name: "ChatSequel",
+    description: "A free, independent Chrome and Edge extension for timed ChatGPT follow-ups in selected tabs. It can draft an editable handoff using conversation content available on the page.",
+    category: ToolCategory.PRODUCTIVITY,
+    pricing: "Free",
+    rating: null,
+    tags: ["Browser Extension", "ChatGPT", "Handoff"],
+    websiteUrl: "https://vertexforth.com/en/prax9/chatsequel/",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "xquik",
+    name: "Xquik",
+    description: "An independent paid service for researching public X posts, replies, and profiles, with monitoring and webhook options. It is not affiliated with X.",
+    category: ToolCategory.PRODUCTIVITY,
+    pricing: "Paid",
+    rating: null,
+    tags: ["Social Research", "Monitoring", "API"],
+    websiteUrl: "https://xquik.com/",
+    status: "Active",
+    specs: null
+  },
 ];
 
 export const STARTER_STACKS: StarterStack[] = [
@@ -456,6 +494,11 @@ export const FEATURED_STACKS: ToolStack[] = STARTER_STACKS;
 
 export const getToolById = (id: string): Tool | undefined => TOOLS_REGISTRY.find(t => t.id === id);
 
+export function getAverageEditorialScore(): number {
+  const rated = TOOLS_REGISTRY.flatMap(({ rating }) => rating === null ? [] : [rating]);
+  return rated.length ? Number((rated.reduce((sum, rating) => sum + rating, 0) / rated.length).toFixed(2)) : 0;
+}
+
 export interface ToolRegistryQueryParams {
   q?: string;
   category?: string;
@@ -485,7 +528,7 @@ export function queryToolsRegistry(params: ToolRegistryQueryParams = {}) {
   });
 
   if (sort === 'rating') {
-    filtered = [...filtered].sort((a, b) => b.rating - a.rating);
+    filtered = [...filtered].sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1));
   } else if (sort === 'name') {
     filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
   }

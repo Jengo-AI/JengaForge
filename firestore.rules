@@ -71,7 +71,10 @@ service cloud.firestore {
         'auto-gpt-v2',
         'langsmith-v2',
         'promptlayer-v3',
-        'google-ai-studio'
+        'google-ai-studio',
+        'whizi',
+        'chatsequel',
+        'xquik'
       ];
     }
     // CANONICAL_TOOL_IDS_END

@@ -142,7 +142,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
           meta: tool.pricing,
           url: `/tool/${tool.id}`,
           badge: tool.pricing.toUpperCase(),
-          rating: tool.rating,
+          rating: tool.rating ?? undefined,
         });
       }
     }

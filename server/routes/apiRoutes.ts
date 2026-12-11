@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { TOOLS_REGISTRY, FEATURED_STACKS, getToolById, queryToolsRegistry, getRelatedTools } from "../../constants.js";
+import { TOOLS_REGISTRY, FEATURED_STACKS, getToolById, queryToolsRegistry, getRelatedTools, getAverageEditorialScore } from "../../constants.js";
 import { chatLimiter, workflowSynthesisLimiter } from "../middleware/security.js";
 import { generateChatResponse, generateWorkflowSuggestion } from "../services/aiService.js";
 import { parseChatHistory, readJsonObject } from "../services/aiValidation.js";
@@ -32,14 +32,12 @@ apiRouter.get("/sysinfo", (_req: Request, res: Response) => {
 // Platform Ecosystem Stats
 apiRouter.get("/v2/stats", (_req: Request, res: Response) => {
   const categoryBreakdown: Record<string, number> = {};
-  let totalScore = 0;
 
   TOOLS_REGISTRY.forEach((t) => {
     categoryBreakdown[t.category] = (categoryBreakdown[t.category] || 0) + 1;
-    totalScore += t.rating;
   });
 
-  const avgRating = TOOLS_REGISTRY.length > 0 ? Number((totalScore / TOOLS_REGISTRY.length).toFixed(2)) : 0;
+  const avgRating = getAverageEditorialScore();
 
   res.json({
     status: "success",

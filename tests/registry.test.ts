@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TOOLS_REGISTRY, FEATURED_STACKS } from '../constants';
+import { TOOLS_REGISTRY, FEATURED_STACKS, getToolById, queryToolsRegistry, getAverageEditorialScore } from '../constants';
+import { ToolCategory } from '../types';
 
 test('Registry: editorial catalog integrity', async (t) => {
   await t.test('all tools have required schema properties', () => {
@@ -11,12 +12,14 @@ test('Registry: editorial catalog integrity', async (t) => {
       assert.ok(tool.name && typeof tool.name === 'string', `Tool name missing for ${tool.id}`);
       assert.ok(tool.category, `Category missing for ${tool.id}`);
       assert.ok(['Free', 'Freemium', 'Paid', 'Enterprise'].includes(tool.pricing), `Invalid pricing for ${tool.id}`);
-      assert.ok(typeof tool.rating === 'number' && tool.rating >= 1 && tool.rating <= 5, `Invalid rating for ${tool.id}`);
+      assert.ok(tool.rating === null || (tool.rating >= 1 && tool.rating <= 5), `Invalid rating for ${tool.id}`);
       assert.ok(tool.status === 'Active' || tool.status === 'Watch' || tool.status === 'Deprecated', `Invalid status for ${tool.id}`);
       assert.equal('reviews' in tool, false, 'Do not ship placeholder community counts');
-      assert.ok(tool.specs, `Specs missing for ${tool.id}`);
-      assert.ok(typeof tool.specs.power === 'number');
-      assert.ok(typeof tool.specs.easeOfUse === 'number');
+      assert.equal(tool.specs === null, tool.rating === null, `Rating/specs mismatch for ${tool.id}`);
+      if (tool.specs) {
+        assert.ok(typeof tool.specs.power === 'number');
+        assert.ok(typeof tool.specs.easeOfUse === 'number');
+      }
     }
   });
 
@@ -52,4 +55,27 @@ test('Registry: editorial catalog integrity', async (t) => {
       );
     }
   });
+});
+
+test('community suggestions are discoverable without inventing editorial scores', () => {
+  const entries = [
+    ['whizi', 'Whizi', 'Freemium'],
+    ['chatsequel', 'ChatSequel', 'Free'],
+    ['xquik', 'Xquik', 'Paid'],
+  ] as const;
+  for (const [id, name, pricing] of entries) {
+    const tool = getToolById(id);
+    assert.ok(tool, `Missing community listing: ${id}`);
+    assert.equal(tool.name, name);
+    assert.equal(tool.pricing, pricing);
+    assert.equal(tool.category, ToolCategory.PRODUCTIVITY);
+    assert.equal(tool.rating, null);
+    assert.equal(tool.specs, null);
+    assert.ok(queryToolsRegistry({ q: name }).data.some((result) => result.id === id));
+  }
+  const sorted = queryToolsRegistry({ sort: 'rating', limit: 100 }).data;
+  assert.equal(sorted.slice(-3).every((tool) => tool.rating === null), true);
+  const scored = TOOLS_REGISTRY.flatMap((tool) => tool.rating === null ? [] : [tool.rating]);
+  assert.equal(getAverageEditorialScore(), Number((scored.reduce((a, b) => a + b, 0) / scored.length).toFixed(2)));
+  assert.equal(new Set(TOOLS_REGISTRY.map((tool) => tool.id)).size, TOOLS_REGISTRY.length);
 });

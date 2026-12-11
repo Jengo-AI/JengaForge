@@ -222,12 +222,14 @@ export const ToolDetails: React.FC = () => {
                     </div>
                     <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-jenga-500 mb-4 tracking-tighter leading-[0.9] lg:leading-[0.85] uppercase">{tool.name}</h1>
                     <div className="flex items-center space-x-4 md:space-x-6 text-surface-muted">
+                        {tool.rating === null ? <span className="text-sm font-bold uppercase tracking-widest">Not yet rated</span> : <>
                         <div className="flex items-center space-x-1.5 text-amber-500">
                             <Star className="w-6 h-6 fill-current" />
                             <span className="font-black text-surface-text text-2xl tracking-tighter">{tool.rating}</span>
                         </div>
                         <div className="h-4 w-px bg-dark-700"></div>
                         <span className="text-sm font-bold uppercase tracking-widest text-surface-muted">Editorial score, not a community rating</span>
+                        </>}
                     </div>
                 </div>
 
@@ -364,7 +366,8 @@ export const ToolDetails: React.FC = () => {
                     Forge Metrics
                 </h3>
                 <div className="space-y-6">
-                    {Object.entries(tool.specs).map(([key, value]) => (
+                    {!tool.specs && <p className="text-surface-muted text-sm">No editorial metrics yet.</p>}
+                    {Object.entries(tool.specs ?? {}).map(([key, value]) => (
                         <div key={key} className="space-y-2">
                             <div className="flex items-center justify-between text-xs">
                                 <span className="text-surface-muted font-bold uppercase tracking-widest font-mono">{key.replace(/([A-Z])/g, ' $1').trim()}</span>

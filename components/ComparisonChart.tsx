@@ -1,6 +1,6 @@
 import React from 'react';
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Legend, Tooltip } from 'recharts';
-import { Tool } from '../types';
+import { Tool, ToolSpecs } from '../types';
 import { motion } from 'motion/react';
 import { useTilt3D } from '../hooks/useTilt3D';
 
@@ -17,6 +17,11 @@ export const ComparisonChart: React.FC<ComparisonChartProps> = ({ tools }) => {
     </div>
   );
 
+  const scoredTools = tools.filter((tool): tool is Tool & { specs: ToolSpecs } => tool.specs !== null);
+  if (scoredTools.length === 0) return (
+    <p className="border-2 border-dark-600 bg-dark-900 p-4 text-surface-muted">No editorial metrics yet.</p>
+  );
+
   // Dynamically map tool specs to chart data keys
   // Note: For simplicity in this demo, strictly handling up to 2 tools visual override, 
   // but logically extending to N tools.
@@ -28,7 +33,7 @@ export const ComparisonChart: React.FC<ComparisonChartProps> = ({ tools }) => {
     { subject: 'Integration', fullMark: 100 },
   ].map(dim => {
     const entry: any = { subject: dim.subject, fullMark: 100 };
-    tools.forEach((tool) => {
+    scoredTools.forEach((tool) => {
         let val = 0;
         if(dim.subject === 'Ease of Use') val = tool.specs.easeOfUse;
         if(dim.subject === 'Power') val = tool.specs.power;
@@ -61,7 +66,7 @@ export const ComparisonChart: React.FC<ComparisonChartProps> = ({ tools }) => {
             <PolarAngleAxis dataKey="subject" tick={{ fill: '#A48C7A', fontSize: 12, fontFamily: 'monospace', fontWeight: 'bold' }} />
             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
             
-            {tools.map((tool, index) => (
+            {scoredTools.map((tool, index) => (
               <Radar
                 key={tool.id}
                 name={tool.name}

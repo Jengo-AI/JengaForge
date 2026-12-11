@@ -144,14 +144,15 @@ test('Integration & Production Flows Verification', async (t) => {
           id: stackId,
           userId: 'user_creator_01',
           name: 'Creator 1 Full-Stack Arsenal',
-          toolIds: [canonicalTool, canonicalTool2],
+          toolIds: [canonicalTool, canonicalTool2, 'whizi', 'chatsequel', 'xquik'],
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         })
       );
 
       // New and legacy stacks are private until their owner enables link sharing.
-      await assertSucceeds(getDoc(doc(user1, 'stacks', stackId)));
+      const savedStack = await assertSucceeds(getDoc(doc(user1, 'stacks', stackId)));
+      assert.deepEqual(savedStack.data()?.toolIds, [canonicalTool, canonicalTool2, 'whizi', 'chatsequel', 'xquik']);
       const ownStacks = await assertSucceeds(getDocs(query(collection(user1, 'stacks'), where('userId', '==', 'user_creator_01'))));
       assert.equal(ownStacks.size, 1);
       await assertFails(getDoc(doc(anon, 'stacks', stackId)));
