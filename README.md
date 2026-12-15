@@ -122,3 +122,14 @@ We welcome community contributions, tool submissions, and dataset updates!
 This project is licensed under the [MIT License](./LICENSE) — free for community and commercial use.
 
 Built with pride by the **Jengo AI** engineering collective · Nairobi, Kenya 🇰🇪
+
+### Catalog release verification
+
+Last verified **2026-12-15** against provider release notes:
+
+- [OpenAI GPT-6.3 Astra](https://help.openai.com/en/articles/9624314-model-release-notes)
+- [xAI Grok Build 2.0 and the Cursor transition](https://grok.com/news/cursor-is-now-grok-build)
+- [ElevenLabs Eleven v4](https://elevenlabs.io/blog/eleven-v4)
+- [Suno v6](https://help.suno.com/en/articles/13924481)
+
+Catalog IDs are stable so existing favorites, stacks, and links keep working. A catalog label update does not change JengaForge's inference backend.
