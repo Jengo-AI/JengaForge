@@ -133,5 +133,9 @@ Last verified **2026-12-15** against provider release notes:
 - [Suno v6](https://help.suno.com/en/articles/13924481)
 - [Black Forest Labs FLUX 3.1 Image](https://bfl.ai/blog/flux-3-1)
 - [Midjourney V9 default and compatibility](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version)
+- [Runway Gen-4.5](https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5)
+- [DeepSeek Flash December 14 update](https://api-docs.deepseek.com/news/news261214/)
+- [Perplexity Max](https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max) and [Ultra effort mode](https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace)
+- [OpenAI Sora discontinuation dates](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation)
 
 Catalog IDs are stable so existing favorites, stacks, and links keep working. A catalog label update does not change JengaForge's inference backend.
