@@ -28,8 +28,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     id: "gpt-6-astra",
-    name: "GPT-6 Astra",
-    description: "An OpenAI GPT model entry. Consult the official model catalog for currently available models, capabilities, and pricing.",
+    name: "GPT-6.3 Astra",
+    description: "OpenAI released GPT-6.3 Astra in the API on December 11, 2026 for coding, analysis, and research. Supported inputs and availability depend on the product and endpoint.",
     category: ToolCategory.LLM,
     pricing: "Paid",
     rating: 4.9,
@@ -206,13 +206,13 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Developer Tools ---
   {
     id: "cursor-agent",
-    name: "Cursor Agent (v3)",
-    description: "The AI-first IDE that builds entire features from single prompts. Integrates Claude Sonnet 5.5 for precise, multi-file edits and deep codebase comprehension.",
+    name: "Grok Build 2.0 (formerly Cursor Agent)",
+    description: "xAI unified the Grok Build terminal interface with Cursor’s agent software in Grok Build 2.0. The product includes desktop and terminal coding workflows.",
     category: ToolCategory.DEV_TOOLS,
     pricing: "Freemium",
     rating: 5.0,
     tags: ["IDE", "Auto-Coding", "Productivity"],
-    websiteUrl: "https://cursor.com",
+    websiteUrl: "https://grok.com/product/build",
     status: "Active",
     specs: { easeOfUse: 95, power: 100, community: 100, costEfficiency: 88, integration: 100 }
   },
@@ -232,8 +232,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Audio ---
   {
     id: "elevenlabs-v3",
-    name: "ElevenLabs v3",
-    description: "The undisputed leader in text-to-speech. v3 introduces 'TrueEmotion' for whispering, shouting, and distinct regional accents.",
+    name: "Eleven v4",
+    description: "ElevenLabs text-to-speech model for expressive narration, character performances, and dubbing. Eleven v4 Turbo is a separate low-latency variant.",
     category: ToolCategory.AUDIO,
     pricing: "Paid",
     rating: 5.0,
@@ -244,12 +244,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     id: "suno-v4",
-    name: "Suno v4",
-    description: "Generates full radio-ready songs. v4 adds 'Stems' support, allowing creators to export separate vocals, drums, and bass.",
+    name: "Suno v6",
+    description: "Suno’s v6 music generation model creates complete songs from a prompt. See Suno’s v6 FAQ for current features and plan availability.",
     category: ToolCategory.AUDIO,
     pricing: "Freemium",
     rating: 4.9,
-    tags: ["Music", "Stems", "Radio-Ready"],
+    tags: ["Music", "Stems", "Song Generation"],
     websiteUrl: "https://suno.com",
     status: "Active",
     specs: { easeOfUse: 98, power: 95, community: 99, costEfficiency: 92, integration: 72 }
@@ -259,7 +259,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "deepseek-v4",
     name: "DeepSeek-V4 (R2)",
-    description: "The 'Efficiency King'. Open-weights reasoning model that rivals GPT-6 Astra for a fraction of the inference cost, featuring native code execution.",
+    description: "A DeepSeek reasoning model entry. See DeepSeek’s documentation for availability, capabilities, and pricing.",
     category: ToolCategory.LLM,
     pricing: "Free",
     rating: 4.9,
@@ -441,7 +441,7 @@ export const STARTER_STACKS: StarterStack[] = [
     badge: "Creative Powerhouse",
     workflowPhase: "Multimedia & Design",
     targetObjective: "Produce cinematic commercial videos and dynamic advertising assets without a physical studio",
-    description: "Studio-grade creative toolchain utilizing FLUX 3 for photorealistic visual art and layout, Runway Gen-4.5 and Veo 3.1 for cinematic video synthesis, and ElevenLabs v3 for studio vocal performance.",
+    description: "Studio-grade creative toolchain utilizing FLUX 3 for photorealistic visual art and layout, Runway Gen-4.5 and Veo 3.1 for cinematic video synthesis, and Eleven v4 for expressive voiceover.",
     tools: ["flux-3-image", "runway-gen-4-5", "veo-3-1", "elevenlabs-v3"],
     suggestedByAI: true,
     steps: [
