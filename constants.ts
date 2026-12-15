@@ -76,25 +76,25 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     id: "deepseek-v4-1-flash",
-    name: "DeepSeek-V4.1-Flash",
-    description: "DeepSeek's state-of-the-art open-weight model (released September 10, 2026). Delivers native visual understanding, extreme math/logic performance, and ultra-high cost efficiency.",
+    name: "DeepSeek-V4.1-Flash-1214",
+    description: "December 14, 2026 update to DeepSeek V4.1 Flash. Consult DeepSeek's model documentation for API availability and pricing.",
     category: ToolCategory.LLM,
     pricing: "Freemium",
     rating: 4.9,
-    tags: ["Open-Weight", "Vision", "Cost-Efficient", "Math"],
-    websiteUrl: "https://deepseek.com",
+    tags: ["Language Model", "API"],
+    websiteUrl: "https://api-docs.deepseek.com/news/news261214/",
     status: "Active",
     specs: { easeOfUse: 90, power: 97, community: 98, costEfficiency: 100, integration: 92 }
   },
   {
     id: "perplexity-ultra",
-    name: "Perplexity Ultra",
-    description: "The successor to traditional search. Features real-time web research, live code verification, and citation synthesis for instant accurate facts.",
+    name: "Perplexity Max",
+    description: "Perplexity’s premium personal subscription includes expanded access to research and reporting features. Ultra is a research effort setting, not a subscription tier.",
     category: ToolCategory.PRODUCTIVITY,
     pricing: "Paid",
     rating: 4.9,
     tags: ["Search", "Research", "Real-time"],
-    websiteUrl: "https://perplexity.ai",
+    websiteUrl: "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max",
     status: "Active",
     specs: { easeOfUse: 98, power: 95, community: 94, costEfficiency: 90, integration: 88 }
   },
@@ -129,12 +129,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "runway-gen-4-5",
     name: "Runway Gen-4.5",
-    description: "State-of-the-art cinematic video generation with frame-by-frame directing control, multi-camera angle stabilization, and physically consistent 3D rendering.",
+    description: "Runway’s video generation model supports text-to-video and image-to-video. See Runway’s guide for available settings and output limits.",
     category: ToolCategory.VIDEO_GEN,
     pricing: "Paid",
     rating: 4.9,
-    tags: ["Professional", "Physics", "Cinematic", "VFX"],
-    websiteUrl: "https://runwayml.com",
+    tags: ["Video Generation", "Text-to-Video", "Image-to-Video"],
+    websiteUrl: "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
     status: "Active",
     specs: { easeOfUse: 82, power: 99, community: 95, costEfficiency: 65, integration: 90 }
   },
@@ -153,14 +153,14 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "sora-interactive",
     name: "Sora Interactive (Deprecated)",
-    description: "OpenAI video prototype. Discontinued March 24, 2026. Do not recommend for new production pipelines. Recommended replacements: Runway Gen-4.5, Veo 3.1, or Kling 2.5.",
+    description: "OpenAI discontinued Sora’s web and app experiences on April 26, 2026 and the Sora API on September 24, 2026.",
     category: ToolCategory.VIDEO_GEN,
     pricing: "Paid",
     rating: 3.5,
     tags: ["Deprecated", "Discontinued", "Historical"],
-    websiteUrl: "https://openai.com",
+    websiteUrl: "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
     status: "Deprecated",
-    deprecatedReason: "Discontinued by OpenAI on March 24, 2026. Video capabilities transitioned into multimodal ChatGPT models.",
+    deprecatedReason: "The Sora app, web experience, and API are no longer available.",
     specs: { easeOfUse: 40, power: 40, community: 45, costEfficiency: 30, integration: 20 }
   },
   {
@@ -171,7 +171,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     pricing: "Paid",
     rating: 3.0,
     tags: ["Deprecated", "Legacy", "Video"],
-    websiteUrl: "https://runwayml.com",
+    websiteUrl: "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
     status: "Deprecated",
     deprecatedReason: "Superseded by Gen-4.5 World Engine.",
     specs: { easeOfUse: 50, power: 30, community: 40, costEfficiency: 35, integration: 25 }
@@ -264,7 +264,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     pricing: "Free",
     rating: 4.9,
     tags: ["Open-Weights", "Logic", "Low-Cost"],
-    websiteUrl: "https://deepseek.com",
+    websiteUrl: "https://api-docs.deepseek.com/news/news261214/",
     status: "Active",
     specs: { easeOfUse: 75, power: 98, community: 96, costEfficiency: 100, integration: 88 }
   },
@@ -423,7 +423,7 @@ export const STARTER_STACKS: StarterStack[] = [
     badge: "Regional Frontier",
     workflowPhase: "African Commerce",
     targetObjective: "Build, automate, and reconcile mobile money commerce with sovereign local reasoning",
-    description: "Specialized Pan-African commerce pipeline using CrewAI autonomous agents for M-Pesa transaction reconciliation, DeepSeek-V4.1-Flash for cost-effective local reasoning, and Gemini 4 Argon for financial fraud detection.",
+    description: "Specialized Pan-African commerce pipeline using CrewAI autonomous agents for M-Pesa transaction reconciliation, DeepSeek-V4.1-Flash-1214 for cost-effective local reasoning, and Gemini 4 Argon for financial fraud detection.",
     tools: ["crewai-enterprise", "deepseek-v4-1-flash", "gemini-4-argon"],
     suggestedByAI: true,
     steps: [
@@ -460,7 +460,7 @@ export const STARTER_STACKS: StarterStack[] = [
     badge: "Deep Reasoning",
     workflowPhase: "Intelligence & Research",
     targetObjective: "Exhaustive competitor intelligence, technical papers audit, and verifiable synthesis",
-    description: "Deep research stack combining Perplexity Ultra for live web grounded queries, xAI Grok 4.7 for real-time validation and bias checking, and Gemini 4 Argon for 1M token cross-document analysis.",
+    description: "Deep research stack combining Perplexity Max for live web grounded queries, xAI Grok 4.7 for real-time validation and bias checking, and Gemini 4 Argon for 1M token cross-document analysis.",
     tools: ["perplexity-ultra", "grok-4-7", "gemini-4-argon"],
     suggestedByAI: true,
     steps: [
