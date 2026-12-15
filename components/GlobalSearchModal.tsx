@@ -34,7 +34,7 @@ const RECENT_SEARCHES_KEY = 'jenga_recent_searches_v1';
 const SUGGESTED_SEARCHES = [
   'Claude Sonnet 5.5',
   'Gemini 4 Argon',
-  'GPT-6 Astra',
+  'GPT-6.3 Astra',
   'Autonomous Developer',
   'FLUX 3 Image',
   'DeepSeek-V4.1',
