@@ -160,7 +160,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     tags: ["Deprecated", "Discontinued", "Historical"],
     websiteUrl: "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
     status: "Deprecated",
-    deprecatedReason: "The Sora app, web experience, and API are no longer available.",
+    deprecatedReason: "Discontinued: the Sora app, web experience, and API are no longer available.",
     specs: { easeOfUse: 40, power: 40, community: 45, costEfficiency: 30, integration: 20 }
   },
   {
