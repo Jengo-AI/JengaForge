@@ -131,5 +131,7 @@ Last verified **2026-12-15** against provider release notes:
 - [xAI Grok Build 2.0 and the Cursor transition](https://grok.com/news/cursor-is-now-grok-build)
 - [ElevenLabs Eleven v4](https://elevenlabs.io/blog/eleven-v4)
 - [Suno v6](https://help.suno.com/en/articles/13924481)
+- [Black Forest Labs FLUX 3.1 Image](https://bfl.ai/blog/flux-3-1)
+- [Midjourney V9 default and compatibility](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version)
 
 Catalog IDs are stable so existing favorites, stacks, and links keep working. A catalog label update does not change JengaForge's inference backend.
