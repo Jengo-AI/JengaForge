@@ -171,7 +171,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     pricing: "Paid",
     rating: 3.0,
     tags: ["Deprecated", "Legacy", "Video"],
-    websiteUrl: "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
+    websiteUrl: "https://runwayml.com",
     status: "Deprecated",
     deprecatedReason: "Superseded by Gen-4.5 World Engine.",
     specs: { easeOfUse: 50, power: 30, community: 40, costEfficiency: 35, integration: 25 }
@@ -264,7 +264,7 @@ export const TOOLS_REGISTRY: Tool[] = [
     pricing: "Free",
     rating: 4.9,
     tags: ["Open-Weights", "Logic", "Low-Cost"],
-    websiteUrl: "https://api-docs.deepseek.com/news/news261214/",
+    websiteUrl: "https://deepseek.com",
     status: "Active",
     specs: { easeOfUse: 75, power: 98, community: 96, costEfficiency: 100, integration: 88 }
   },
@@ -423,7 +423,7 @@ export const STARTER_STACKS: StarterStack[] = [
     badge: "Regional Frontier",
     workflowPhase: "African Commerce",
     targetObjective: "Build, automate, and reconcile mobile money commerce with sovereign local reasoning",
-    description: "Specialized Pan-African commerce pipeline using CrewAI autonomous agents for M-Pesa transaction reconciliation, DeepSeek-V4.1-Flash-1214 for cost-effective local reasoning, and Gemini 4 Argon for financial fraud detection.",
+    description: "Specialized Pan-African commerce pipeline using CrewAI autonomous agents for M-Pesa transaction reconciliation, DeepSeek-V4.1-Flash-1214 for cost-effective reasoning, and Gemini 4 Argon for financial fraud detection.",
     tools: ["crewai-enterprise", "deepseek-v4-1-flash", "gemini-4-argon"],
     suggestedByAI: true,
     steps: [
