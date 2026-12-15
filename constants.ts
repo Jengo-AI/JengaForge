@@ -102,25 +102,25 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Image Generation ---
   {
     id: "flux-3-image",
-    name: "FLUX 3 Image",
-    description: "Black Forest Labs' latest multimodal foundation model (released October 2026). Generates photorealistic 4K imagery with pixel-level layout control and bounding-box composition.",
+    name: "FLUX 3.1 Image",
+    description: "Black Forest Labs released FLUX 3.1 Image on December 3, 2026. It supports image generation, mask-based edits, multiple references, and up to 4K output.",
     category: ToolCategory.IMAGE_GEN,
     pricing: "Freemium",
     rating: 5.0,
-    tags: ["Photorealism", "4K", "Bounding-Box", "Multimodal"],
-    websiteUrl: "https://blackforestlabs.ai",
+    tags: ["Photorealism", "4K", "Mask Editing", "Image References"],
+    websiteUrl: "https://bfl.ai/blog/flux-3-1",
     status: "Active",
     specs: { easeOfUse: 88, power: 100, community: 98, costEfficiency: 95, integration: 88 }
   },
   {
     id: "midjourney-v8-2",
-    name: "Midjourney V8.2",
-    description: "Midjourney's state-of-the-art visual engine (released July/August 2026). Features instruction-based editing, 2K/4K HD native outputs, and advanced aesthetic personalization profiles.",
+    name: "Midjourney V9",
+    description: "Midjourney V9 became the default on December 9, 2026. It supports longer prompts, optional Thinking mode, and a 4K upscaler. Image edits use the updated V8.2 Edit Model.",
     category: ToolCategory.IMAGE_GEN,
     pricing: "Paid",
     rating: 5.0,
-    tags: ["Aesthetic", "Style", "Instruction-Edit", "4K"],
-    websiteUrl: "https://midjourney.com",
+    tags: ["Aesthetic", "Style", "Thinking Mode", "4K Upscaling"],
+    websiteUrl: "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
     status: "Active",
     specs: { easeOfUse: 75, power: 99, community: 100, costEfficiency: 65, integration: 55 }
   },
@@ -441,7 +441,7 @@ export const STARTER_STACKS: StarterStack[] = [
     badge: "Creative Powerhouse",
     workflowPhase: "Multimedia & Design",
     targetObjective: "Produce cinematic commercial videos and dynamic advertising assets without a physical studio",
-    description: "Studio-grade creative toolchain utilizing FLUX 3 for photorealistic visual art and layout, Runway Gen-4.5 and Veo 3.1 for cinematic video synthesis, and Eleven v4 for expressive voiceover.",
+    description: "Studio-grade creative toolchain utilizing FLUX 3.1 Image for photorealistic visual art and layout, Runway Gen-4.5 and Veo 3.1 for cinematic video synthesis, and Eleven v4 for expressive voiceover.",
     tools: ["flux-3-image", "runway-gen-4-5", "veo-3-1", "elevenlabs-v3"],
     suggestedByAI: true,
     steps: [
