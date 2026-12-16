@@ -257,6 +257,78 @@ export const TOOLS_REGISTRY: Tool[] = [
 
   // --- Specialized Agents ---
   {
+    id: "meta-muse",
+    name: "Meta Muse",
+    description: "Meta’s personal AI agent for research, planning, and everyday tasks. Access is rolling out by region. Muse Charm is separate hardware.",
+    category: ToolCategory.AGENT,
+    pricing: "Free",
+    rating: null,
+    tags: ["Personal Agent","Planning","Research"],
+    websiteUrl: "https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "grok-bot",
+    name: "Grok Bot",
+    description: "A persistent AI teammate for delegated tasks, scheduled routines, and connected apps. It is separate from the Grok chat app and requires an eligible plan for ongoing use.",
+    category: ToolCategory.AGENT,
+    pricing: "Paid",
+    rating: null,
+    tags: ["Proactive Agent","Scheduled Tasks","Connectors"],
+    websiteUrl: "https://docs.grok.com/grok-bot/overview",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "chatgpt-dots",
+    name: "ChatGPT dots",
+    description: "OpenAI’s personal AI assistants can follow through on work and run recurring checks. OpenAI lists worldwide access for ChatGPT Plus, Pro and Business plans.",
+    category: ToolCategory.AGENT,
+    pricing: "Paid",
+    rating: null,
+    tags: ["Personal Agent","Scheduled Checks","Connectors"],
+    websiteUrl: "https://openai.com/index/introducing-dots/",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "claude-duet",
+    name: "Claude Duet",
+    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Out of research preview on eligible paid plans in supported regions.",
+    category: ToolCategory.AGENT,
+    pricing: "Paid",
+    rating: null,
+    tags: ["Proactive Agent","Work Apps","Connectors"],
+    websiteUrl: "https://claude.com/product/claude-duet",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "chatgpt-skydive",
+    name: "ChatGPT Skydive",
+    description: "A ChatGPT feature for guiding your Mac by voice or text while it works on screen. The launch rollout is on macOS for eligible Pro and Business Premium users, not Windows.",
+    category: ToolCategory.AGENT,
+    pricing: "Paid",
+    rating: null,
+    tags: ["Computer Use","macOS","Voice"],
+    websiteUrl: "https://openai.com/index/meet-skydive/",
+    status: "Active",
+    specs: null
+  },
+  {
+    id: "gemini-agent",
+    name: "Gemini agent",
+    description: "Google’s personal agent for handing off tasks in one ongoing conversation. The free Agent tab began rolling out in the US, Canada, Australia and South Korea; this is separate from Gemini Live.",
+    category: ToolCategory.AGENT,
+    pricing: "Free",
+    rating: null,
+    tags: ["Personal Agent","Background Tasks","Regional Rollout"],
+    websiteUrl: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    status: "Active",
+    specs: null
+  },
+  {
     id: "deepseek-v4",
     name: "DeepSeek-V4-Pro-0813",
     description: "DeepSeek lists V4-Pro-0813 under the paid deepseek-v4-pro API model name, separate from its V4.1 Flash offering.",
