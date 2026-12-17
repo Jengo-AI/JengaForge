@@ -244,8 +244,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     id: "suno-v4",
-    name: "Suno v6",
-    description: "Suno’s v6 music generation model creates complete songs from a prompt. See Suno’s v6 FAQ for current features and plan availability.",
+    name: "Suno v6.1",
+    description: "Suno’s v6.1 generates songs from prompts with improved clarity and prompt adherence. Paid plans can also use v6.1-wild for more varied takes; free accounts use v6-mini. Earlier v6 models remain available.",
     category: ToolCategory.AUDIO,
     pricing: "Freemium",
     rating: 4.9,
@@ -295,7 +295,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-duet",
     name: "Claude Duet",
-    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Out of research preview on eligible paid plans in supported regions.",
+    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Available in supported countries on Pro, Max, Ultra, and Team when enabled by the organization. Enterprise access is in private beta.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
