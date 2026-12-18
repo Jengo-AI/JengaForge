@@ -89,7 +89,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "perplexity-ultra",
     name: "Perplexity Max",
-    description: "Perplexity’s premium personal subscription includes expanded access to research and reporting features. Ultra is a research effort setting, not a subscription tier.",
+    description: "Perplexity’s premium personal subscription includes expanded research features. Max subscribers can select GPT-6.3 Astra in Search and Computer, where it replaced GPT-6.2 Astra. Ultra is an effort setting, not a subscription tier.",
     category: ToolCategory.PRODUCTIVITY,
     pricing: "Paid",
     rating: 4.9,
