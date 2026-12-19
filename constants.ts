@@ -233,7 +233,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "elevenlabs-v3",
     name: "Eleven v4",
-    description: "ElevenLabs text-to-speech model for expressive narration, character performances, and dubbing. Eleven v4 Turbo is a separate low-latency variant.",
+    description: "ElevenLabs text-to-speech model for expressive narration and character performances. Eleven v4 Turbo is the low-latency variant; Eleven Dubbing v2.5 is a separate model for translating recorded audio and video.",
     category: ToolCategory.AUDIO,
     pricing: "Paid",
     rating: 5.0,
@@ -392,8 +392,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Prompt Engineering ---
   {
     id: "langsmith-v2",
-    name: "LangSmith v2",
-    description: "The premier platform for tracing, evaluating, and refining LLM apps. v2 introduces autonomous prompt optimization flows.",
+    name: "LangSmith",
+    description: "LangChain’s platform for tracing and evaluating AI applications. LangSmith Managed Agents is a separate capability for running persistent agents and is available on Plus and Enterprise plans.",
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Paid",
     rating: 4.8,
