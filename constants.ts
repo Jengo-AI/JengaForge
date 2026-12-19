@@ -89,7 +89,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "perplexity-ultra",
     name: "Perplexity Max",
-    description: "Perplexity’s premium personal subscription includes expanded access to research and reporting features. Ultra is a research effort setting, not a subscription tier.",
+    description: "Perplexity’s premium personal subscription includes expanded research features. Max subscribers can select GPT-6.3 Astra in Search and Computer, where it replaced GPT-6.2 Astra. Ultra is an effort setting, not a subscription tier.",
     category: ToolCategory.PRODUCTIVITY,
     pricing: "Paid",
     rating: 4.9,
@@ -233,7 +233,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "elevenlabs-v3",
     name: "Eleven v4",
-    description: "ElevenLabs text-to-speech model for expressive narration, character performances, and dubbing. Eleven v4 Turbo is a separate low-latency variant.",
+    description: "ElevenLabs text-to-speech model for expressive narration and character performances. Eleven v4 Turbo is the low-latency variant; Eleven Dubbing v2.5 is a separate model for translating recorded audio and video.",
     category: ToolCategory.AUDIO,
     pricing: "Paid",
     rating: 5.0,
@@ -244,8 +244,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     id: "suno-v4",
-    name: "Suno v6",
-    description: "Suno’s v6 music generation model creates complete songs from a prompt. See Suno’s v6 FAQ for current features and plan availability.",
+    name: "Suno v6.1",
+    description: "Suno’s v6.1 generates songs from prompts with improved clarity and prompt adherence. Paid plans can also use v6.1-wild for more varied takes; free accounts use v6-mini. Earlier v6 models remain available.",
     category: ToolCategory.AUDIO,
     pricing: "Freemium",
     rating: 4.9,
@@ -295,7 +295,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-duet",
     name: "Claude Duet",
-    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Out of research preview on eligible paid plans in supported regions.",
+    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Available in supported countries on Pro, Max, Ultra, and Team when enabled by the organization. Enterprise access is in private beta.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
@@ -392,8 +392,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Prompt Engineering ---
   {
     id: "langsmith-v2",
-    name: "LangSmith v2",
-    description: "The premier platform for tracing, evaluating, and refining LLM apps. v2 introduces autonomous prompt optimization flows.",
+    name: "LangSmith",
+    description: "LangChain’s platform for tracing and evaluating AI applications. LangSmith Managed Agents is a separate capability for running persistent agents and is available on Plus and Enterprise plans.",
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Paid",
     rating: 4.8,
