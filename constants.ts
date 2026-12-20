@@ -417,7 +417,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "google-ai-studio",
     name: "Google AI Studio",
-    description: "The fastest way to experiment with Gemini. Features advanced structured prompting, few-shot templating, and native code generation.",
+    description: "Google’s browser playground for testing Gemini prompts and structured outputs. Google added Gemini Helium on December 18, 2026 for high-volume and multi-step tasks; Helium is also available through the Gemini API.",
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Free",
     rating: 4.9,
