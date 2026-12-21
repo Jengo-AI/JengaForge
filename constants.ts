@@ -259,12 +259,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "meta-muse",
     name: "Meta Muse",
-    description: "Meta’s personal AI agent for research, planning, and everyday tasks. Access is rolling out by region. Muse Charm is separate hardware.",
+    description: "Meta’s personal AI agent for research, planning, and everyday tasks. Access varies by region; Meta announced Muse in India for adults on iOS and WhatsApp, with Android to follow. Muse Charm is separate hardware.",
     category: ToolCategory.AGENT,
-    pricing: "Free",
+    pricing: "Freemium",
     rating: null,
     tags: ["Personal Agent","Planning","Research"],
-    websiteUrl: "https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/",
+    websiteUrl: "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
     status: "Active",
     specs: null
   },
@@ -307,12 +307,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "chatgpt-skydive",
     name: "ChatGPT Skydive",
-    description: "A ChatGPT feature for guiding your Mac by voice or text while it works on screen. The launch rollout is on macOS for eligible Pro and Business Premium users, not Windows.",
+    description: "A ChatGPT desktop feature that can guide you through on-screen tasks or do them with permission. Supports Mac (macOS 26 or newer) and Windows. Plan and regional eligibility apply; a limited holiday trial for eligible Plus and Business Standard users ends January 2, 2027.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
-    tags: ["Computer Use","macOS","Voice"],
-    websiteUrl: "https://openai.com/index/meet-skydive/",
+    tags: ["Computer Use","macOS","Windows","Voice"],
+    websiteUrl: "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
     status: "Active",
     specs: null
   },
