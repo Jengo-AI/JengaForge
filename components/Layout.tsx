@@ -1,12 +1,13 @@
 import { isAiAssistantEnabled } from '../services/featureFlags';
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Briefcase, Layers, MessageSquare, User as UserIcon, LogOut, Share2, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { AuthModal } from './AuthModal';
 import { SocialShareModal } from './SocialShareModal';
-import { AmbientBackground } from './AmbientBackground';
+import { useDeferredDecorations } from '../hooks/useDeferredDecorations';
+const AmbientBackground = React.lazy(() => import('./AmbientBackground').then(m => ({default: m.AmbientBackground})));
 import { GlobalSearchModal } from './GlobalSearchModal';
 
 const NAV_LINKS = [
@@ -260,6 +261,7 @@ const Footer: React.FC<FooterProps> = ({ onOpenShare }) => (
         <p className="font-mono text-[10px] text-surface-muted uppercase tracking-widest">&copy; 2026 JengaForge Precision Tools</p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-[12px] uppercase tracking-widest">
+        <a href="/discover/ai-tools-kenya.html" referrerPolicy="no-referrer" className="text-surface-muted hover:text-jenga-400 transition-colors">AI tool guides</a>
         <Link to="/support" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Support</Link>
         <Link to="/documentation" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Documentation</Link>
         <Link to="/api" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">API</Link>
@@ -276,6 +278,7 @@ const Footer: React.FC<FooterProps> = ({ onOpenShare }) => (
 );
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const showDecorations = useDeferredDecorations();
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
 
@@ -304,7 +307,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-950 text-surface-text font-sans relative">
-      <AmbientBackground />
+      {showDecorations && <Suspense fallback={null}><AmbientBackground /></Suspense>}
       <Header 
         onOpenShare={() => setIsShareModalOpen(true)} 
         onOpenSearch={() => setIsSearchModalOpen(true)}

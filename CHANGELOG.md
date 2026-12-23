@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add crawlable public AI-tool discovery, comparison and workflow-stack guides, canonical XML sitemap, robots.txt, search ownership tags, and optional consent-gated guide-only analytics (disabled by default). Defer nonessential hero and ambient canvas loading to capable, idle desktops and keep hero text immediately visible. Keep app routes and private workspaces unchanged.
+
 - Add the Whizi, ChatSequel, and Xquik community suggestions. Leave editorial ratings and charts blank until reviewed; unrated entries do not affect the score average.
 
 - Validate and bound assistant conversation history in both the client and API. Return consistent JSON errors for invalid or oversized requests without logging request-body or upstream error contents.

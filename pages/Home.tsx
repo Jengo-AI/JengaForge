@@ -15,6 +15,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { AIWorkflowSuggester } from '../components/AIWorkflowSuggester';
 import { PageWrapper } from '../components/PageWrapper';
 import { CatalogFeedback } from '../components/CatalogFeedback';
+import { useDeferredDecorations } from '../hooks/useDeferredDecorations';
 
 const HeroCanvas = React.lazy(() => import('../components/HeroCanvas').then(m => ({ default: m.HeroCanvas })));
 
@@ -61,6 +62,7 @@ export const Home: React.FC = () => {
     setSearchParams(newParams);
   };
   
+  const showDecorations = useDeferredDecorations();
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -121,10 +123,10 @@ export const Home: React.FC = () => {
         />
         
         {/* Floating 3D Architectural Forge & Blueprint Grid */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <Suspense fallback={null}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-diagonal-stripes" aria-hidden="true">
+          {showDecorations && <Suspense fallback={null}>
             <HeroCanvas />
-          </Suspense>
+          </Suspense>}
         </div>
 
         <motion.div 
@@ -132,7 +134,7 @@ export const Home: React.FC = () => {
           className="container mx-auto max-w-4xl relative z-10 text-center"
         >
           <motion.h1 
-            initial={{ opacity: 0, y: 30, rotateX: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0, rotateX: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
             className="text-5xl sm:text-6xl md:text-8xl font-black text-jenga-500 uppercase tracking-tighter mb-6 leading-[0.9] md:leading-[0.85]"
@@ -142,7 +144,7 @@ export const Home: React.FC = () => {
           </motion.h1>
           
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-base md:text-xl font-mono text-surface-muted mb-12 max-w-2xl mx-auto uppercase tracking-widest leading-relaxed"
@@ -151,7 +153,7 @@ export const Home: React.FC = () => {
           </motion.p>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={false}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             className="relative max-w-2xl mx-auto group"
