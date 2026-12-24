@@ -98,6 +98,10 @@ npm run build
 
 ---
 
+## Discovery and launch operations
+
+Use the [post-launch discovery and measurement runbook](./docs/post-launch-discovery.md) for sitemap, ownership verification, public guides, privacy-controlled analytics and performance checks.
+
 ## 📋 About the catalog
 
 Descriptions, categories, and scores are editorial aids, not independent measurements or aggregate community reviews. Check each provider's official page before relying on a model name, availability, capability, or price.

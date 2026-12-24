@@ -1,0 +1,27 @@
+# Post-launch discovery and measurement
+
+Production property: **https://jenga-forge.vercel.app/** (original v1, not JengaForge 2.0). JengaForge is an online, Kenyan-rooted tool directory, not an in-person local business. The current Vercel Hobby deployment is for non-commercial discovery and evaluation; a suitable hosting plan and product access must be confirmed before commercial campaigns or paid-customer acquisition. Do not create fictitious local business addresses, location-doorway pages, ratings or reviews.
+
+## What this change provides
+
+- Google and Bing URL-prefix verification tags on the homepage; they are public ownership values, not credentials.
+- Real robots.txt and sitemap.xml, with public pages crawlable by default and API paths excluded. robots.txt is not access control; Firestore rules/auth remain authoritative.
+- Three unique static, directly linkable guides, live without client-side rendering:
+  - /discover/ai-tools-kenya.html
+  - /discover/compare-ai-tools.html
+  - /discover/ai-workflow-stacks.html
+- Distinct titles/descriptions, canonical URLs, social cards, meaningful cross-links, links into the existing catalog and guides exposed from the homepage. Keep HashRouter app routes for backwards compatibility; do not claim hash fragments are separately indexable.
+- A non-commercial discovery-first user path and GitHub feedback link. No paid promises, manufactured reviews or lead-capture claims.
+- Less competition for initial load: no decorative Three.js or ambient canvas on narrow/touch/reduced-motion screens, idle-load on capable desktops, and immediately visible hero text.
+
+## After an approved production release
+
+1. Check canonical HTTPS homepage and each sitemap URL returns status 200 with expected HTML/head and distinct title; robots.txt must be plain text and sitemap.xml valid XML. Confirm public resource URLs return real assets rather than the HTML fallback. Verify /discover/not-a-real-guide.html and /api/unknown do not return 200. Confirm original /#/ paths, catalog, privacy, support and no production/staging identity crossover.
+2. In [Google Search Console](https://search.google.com/search-console), use the actual URL-prefix property to verify the exact homepage meta tag. Submit https://jenga-forge.vercel.app/sitemap.xml after the release; examine indexing and URL Inspection for the canonical homepage and the three guides. Do not report indexing merely because the sitemap is accepted.
+3. In [Bing Webmaster Tools](https://www.bing.com/webmasters/), verify the same exact URL-prefix property using its meta tag and submit the sitemap. Check crawl status.
+4. Google Business Profile is not eligible for an entirely online entity. See [Google's eligibility guidance](https://support.google.com/business/answer/13763036). Use actual brand/community channels instead. Review-site listings must be claimed on the verified business identity, if eligible and with no surprise fees or duplicate profiles. Invite only real users for honest feedback; don't promise reviews or make them a condition of support.
+5. [PageSpeed Insights](https://pagespeed.web.dev/) baseline mobile: performance 59, accessibility 94, best practices 100, SEO 92; FCP 1.7s, LCP 8.0s, TBT 580ms (Dec 23, 2026). Desktop performance 69, FCP 0.5s, LCP 1.3s, TBT 380ms. [Baseline report](https://pagespeed.web.dev/analysis/https-jenga-forge-vercel-app/ls2fi1vsf1u9j2rx8dxs2z?form_factor=mobile). For the approved deployed SHA, run mobile/desktop again on the homepage and at least one guide, record LCP, TBT, CLS, FCP, transfer/unused JS, and retain the report link. A local build is not proof of improved hosted scores.
+6. Optional Microsoft Clarity (currently off). Create a production-only project for the canonical origin, select Strict masking, require consent and disable advertising cookies/personalization. Use the project's public ID in production VITE_CLARITY_PROJECT_ID after privacy and consent QA. Never set it in preview. The guide scripts only load Clarity on the three exact public guide URLs after explicit consent, excluding any query/fragment and unsafe referrer. The app, login, account, shared links and private screens do not load the tracker. All guide DOM is explicitly masked. Declining never loads the tag; revoking sends denied consent and reloads to stop tracking. Verify Strict mode and recording privacy using a synthetic session (no customer data), and verify in browser network inspector that Clarity has no requests before consent, after rejection, revocation/reload, on app or preview and with any query/fragment; check that allowable requests work only after opt-in. Keep disabled if this fails. No customer-data sharing, Clarity project setup or consent changes have been performed by this PR.
+7. Track only useful discovery measures: indexed public pages, non-branded impressions and clicks, guide-to-catalog activity if lawful/opted in, and genuine voluntary feedback; avoid artificial traffic or search-engine stuffing.
+
+Official references: [Search Central's crawlable links guide](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [Clarity mask settings](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking), [Clarity consent v2](https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-consent-api-v2).

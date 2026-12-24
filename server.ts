@@ -34,6 +34,12 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
+    app.get('/discover/*path', (_req, res) => {
+      res.status(404).type('text/plain').send('Guide not found.');
+    });
+    app.get('/discover', (_req, res) => {
+      res.status(404).type('text/plain').send('Guide not found.');
+    });
     app.get('*all', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });

@@ -23,6 +23,12 @@ export default defineConfig(() => {
       build: {
         chunkSizeWarningLimit: 1200,
         rollupOptions: {
+          input: {
+            app: path.resolve(__dirname, 'index.html'),
+            tools: path.resolve(__dirname, 'discover/ai-tools-kenya.html'),
+            compare: path.resolve(__dirname, 'discover/compare-ai-tools.html'),
+            stacks: path.resolve(__dirname, 'discover/ai-workflow-stacks.html'),
+          },
           output: {
             manualChunks: {
               'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
