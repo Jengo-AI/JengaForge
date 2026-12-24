@@ -14,6 +14,8 @@ jobs:
     name: Lint, Test, Security & Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      FIREBASE_TOOLS_VERSION: '16.0.1'
 
     steps:
       - name: Checkout Repository
@@ -34,17 +36,35 @@ jobs:
       - name: Typecheck TypeScript
         run: npm run typecheck
 
-      - name: Synchronize Firestore Rules from Canonical Registry
-        run: npm run sync:rules
+      - name: Verify Firestore Rules Match the Canonical Registry
+        run: |
+          npm run sync:rules
+          git diff --exit-code -- firestore.rules
 
       - name: Set up Java for Firebase Emulator
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '25'
+
+      - name: Log Emulator Toolchain Versions
+        run: |
+          node --version
+          npm --version
+          java -version
+          npx --yes "firebase-tools@${FIREBASE_TOOLS_VERSION}" --version
 
       - name: Automated Security, Rules & Emulator Behavioral Tests
-        run: npx --yes firebase-tools emulators:exec --only firestore "npm test"
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="${RUNNER_TEMP}/firestore-emulator-tests.log"
+          npx --yes "firebase-tools@${FIREBASE_TOOLS_VERSION}" emulators:exec --only firestore \
+            'node --import tsx --test tests/*.test.ts' 2>&1 | tee "$log"
+          if grep -Eq 'Skipping behavioral test assertions|Skipping live emulator assertion block|Failed to initialize test environment with emulator' "$log"; then
+            echo '::error::Firestore emulator behavioral assertions did not run.'
+            exit 1
+          fi
 
       - name: Secret Scanning (Gitleaks / Token Detection)
         run: |
