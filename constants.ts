@@ -4,25 +4,25 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Frontier LLMs ---
   {
     id: "claude-5-5-sonnet",
-    name: "Claude Sonnet 5.5",
-    description: "An Anthropic Claude model for coding and general-purpose work. See the provider’s model documentation for limits and pricing.",
+    name: "Claude Sonnet 5.6",
+    description: "Anthropic’s everyday coding and professional-work model, generally available since December 21, 2026. Sonnet 5.6 is available in the Claude apps on Free; paid plans can also use it in Claude Code. API model: claude-sonnet-5-6.",
     category: ToolCategory.LLM,
-    pricing: "Paid",
+    pricing: "Freemium",
     rating: 5.0,
     tags: ["Coding", "Computer Use", "Precision", "Multi-file"],
-    websiteUrl: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    websiteUrl: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
     status: "Active",
     specs: { easeOfUse: 95, power: 100, community: 99, costEfficiency: 90, integration: 98 }
   },
   {
     id: "claude-5-5-opus",
-    name: "Claude Opus 5.5",
-    description: "An Anthropic Claude model for complex reasoning and coding. See the current model table for availability and pricing.",
+    name: "Claude Opus 5.6",
+    description: "Anthropic’s model for complex coding, reasoning and professional work, generally available since December 21, 2026. Available on paid Claude plans; Enterprise activation depends on organization settings. API model: claude-opus-5-6.",
     category: ToolCategory.LLM,
-    pricing: "Enterprise",
+    pricing: "Paid",
     rating: 5.0,
     tags: ["Architect", "Reasoning", "Autonomous"],
-    websiteUrl: "https://platform.claude.com/docs/en/models/overview",
+    websiteUrl: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
     status: "Active",
     specs: { easeOfUse: 92, power: 100, community: 96, costEfficiency: 84, integration: 98 }
   },
@@ -141,12 +141,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "veo-3-1",
     name: "Google Veo 3.1",
-    description: "Google's cinematic video model. Excels at character consistency and high-resolution 1080p outputs with synchronized audio.",
+    description: "Google’s video generation model remains generally available on Google Cloud. The Gemini Developer API preview endpoints shut down October 22, 2026; Google recommends Gemini Omni 1.2 Flash there. Cloud availability and pricing differ.",
     category: ToolCategory.VIDEO_GEN,
     pricing: "Freemium",
     rating: 4.8,
     tags: ["Cinematic", "Audio-Sync", "Google"],
-    websiteUrl: "https://deepmind.google/technologies/veo/",
+    websiteUrl: "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate",
     status: "Active",
     specs: { easeOfUse: 92, power: 96, community: 85, costEfficiency: 82, integration: 98 }
   },
@@ -233,7 +233,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "elevenlabs-v3",
     name: "Eleven v4",
-    description: "ElevenLabs text-to-speech model for expressive narration and character performances. Eleven v4 Turbo is the low-latency variant; Eleven Dubbing v2.5 is a separate model for translating recorded audio and video.",
+    description: "ElevenLabs text-to-speech model for expressive narration. Eleven v4 Turbo is the low-latency variant; Eleven Dubbing v2.5 handles translation separately. Voice Design v4 is a separate voice-design and remix model, now available through the API.",
     category: ToolCategory.AUDIO,
     pricing: "Paid",
     rating: 5.0,
@@ -283,7 +283,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "chatgpt-dots",
     name: "ChatGPT dots",
-    description: "OpenAI’s personal AI assistants can follow through on work and run recurring checks. OpenAI lists worldwide access for ChatGPT Plus, Pro and Business plans.",
+    description: "OpenAI’s personal AI assistants can follow through on work and run recurring checks on eligible plans. Meeting transcription and action-item support is rolling out on macOS to eligible Business and Enterprise users, with participant consent and Enterprise admin enablement.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
@@ -295,7 +295,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-duet",
     name: "Claude Duet",
-    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Available in supported countries on Pro, Max, Ultra, and Team when enabled by the organization. Enterprise access is in private beta.",
+    description: "Anthropic’s proactive work agent uses connected apps. Model and effort selection is available on Pro, Max, Ultra and eligible Team plans; Enterprise access is in private beta. Availability varies by country and organization settings.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
