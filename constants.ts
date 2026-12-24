@@ -4,25 +4,25 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Frontier LLMs ---
   {
     id: "claude-5-5-sonnet",
-    name: "Claude Sonnet 5.5",
-    description: "An Anthropic Claude model for coding and general-purpose work. See the provider’s model documentation for limits and pricing.",
+    name: "Claude Sonnet 5.6",
+    description: "Anthropic’s everyday coding and professional-work model, generally available since December 21, 2026. Sonnet 5.6 is available in the Claude apps on Free; paid plans can also use it in Claude Code. API model: claude-sonnet-5-6.",
     category: ToolCategory.LLM,
-    pricing: "Paid",
+    pricing: "Freemium",
     rating: 5.0,
     tags: ["Coding", "Computer Use", "Precision", "Multi-file"],
-    websiteUrl: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    websiteUrl: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
     status: "Active",
     specs: { easeOfUse: 95, power: 100, community: 99, costEfficiency: 90, integration: 98 }
   },
   {
     id: "claude-5-5-opus",
-    name: "Claude Opus 5.5",
-    description: "An Anthropic Claude model for complex reasoning and coding. See the current model table for availability and pricing.",
+    name: "Claude Opus 5.6",
+    description: "Anthropic’s model for complex coding, reasoning and professional work, generally available since December 21, 2026. Available on paid Claude plans; Enterprise activation depends on organization settings. API model: claude-opus-5-6.",
     category: ToolCategory.LLM,
-    pricing: "Enterprise",
+    pricing: "Paid",
     rating: 5.0,
     tags: ["Architect", "Reasoning", "Autonomous"],
-    websiteUrl: "https://platform.claude.com/docs/en/models/overview",
+    websiteUrl: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
     status: "Active",
     specs: { easeOfUse: 92, power: 100, community: 96, costEfficiency: 84, integration: 98 }
   },
@@ -89,7 +89,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "perplexity-ultra",
     name: "Perplexity Max",
-    description: "Perplexity’s premium personal subscription includes expanded access to research and reporting features. Ultra is a research effort setting, not a subscription tier.",
+    description: "Perplexity’s premium personal subscription includes expanded research features. Max subscribers can select GPT-6.3 Astra in Search and Computer, where it replaced GPT-6.2 Astra. Ultra is an effort setting, not a subscription tier.",
     category: ToolCategory.PRODUCTIVITY,
     pricing: "Paid",
     rating: 4.9,
@@ -141,12 +141,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "veo-3-1",
     name: "Google Veo 3.1",
-    description: "Google's cinematic video model. Excels at character consistency and high-resolution 1080p outputs with synchronized audio.",
+    description: "Google’s video generation model remains generally available on Google Cloud. The Gemini Developer API preview endpoints shut down October 22, 2026; Google recommends Gemini Omni 1.2 Flash there. Cloud availability and pricing differ.",
     category: ToolCategory.VIDEO_GEN,
     pricing: "Freemium",
     rating: 4.8,
     tags: ["Cinematic", "Audio-Sync", "Google"],
-    websiteUrl: "https://deepmind.google/technologies/veo/",
+    websiteUrl: "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate",
     status: "Active",
     specs: { easeOfUse: 92, power: 96, community: 85, costEfficiency: 82, integration: 98 }
   },
@@ -233,7 +233,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "elevenlabs-v3",
     name: "Eleven v4",
-    description: "ElevenLabs text-to-speech model for expressive narration, character performances, and dubbing. Eleven v4 Turbo is a separate low-latency variant.",
+    description: "ElevenLabs text-to-speech model for expressive narration. Eleven v4 Turbo is the low-latency variant; Eleven Dubbing v2.5 handles translation separately. Voice Design v4 is a separate voice-design and remix model, now available through the API.",
     category: ToolCategory.AUDIO,
     pricing: "Paid",
     rating: 5.0,
@@ -244,8 +244,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   },
   {
     id: "suno-v4",
-    name: "Suno v6",
-    description: "Suno’s v6 music generation model creates complete songs from a prompt. See Suno’s v6 FAQ for current features and plan availability.",
+    name: "Suno v6.1",
+    description: "Suno’s v6.1 generates songs from prompts with improved clarity and prompt adherence. Paid plans can also use v6.1-wild for more varied takes; free accounts use v6-mini. Earlier v6 models remain available.",
     category: ToolCategory.AUDIO,
     pricing: "Freemium",
     rating: 4.9,
@@ -259,12 +259,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "meta-muse",
     name: "Meta Muse",
-    description: "Meta’s personal AI agent for research, planning, and everyday tasks. Access is rolling out by region. Muse Charm is separate hardware.",
+    description: "Meta’s personal AI agent for research, planning, and everyday tasks. Access varies by region; Meta announced Muse in India for adults on iOS and WhatsApp, with Android to follow. Muse Charm is separate hardware.",
     category: ToolCategory.AGENT,
-    pricing: "Free",
+    pricing: "Freemium",
     rating: null,
     tags: ["Personal Agent","Planning","Research"],
-    websiteUrl: "https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/",
+    websiteUrl: "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
     status: "Active",
     specs: null
   },
@@ -283,7 +283,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "chatgpt-dots",
     name: "ChatGPT dots",
-    description: "OpenAI’s personal AI assistants can follow through on work and run recurring checks. OpenAI lists worldwide access for ChatGPT Plus, Pro and Business plans.",
+    description: "OpenAI’s personal AI assistants can follow through on work and run recurring checks on eligible plans. Meeting transcription and action-item support is rolling out on macOS to eligible Business and Enterprise users, with participant consent and Enterprise admin enablement.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
@@ -295,7 +295,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-duet",
     name: "Claude Duet",
-    description: "Anthropic’s standalone proactive work agent can use connected tools such as email and calendars. Out of research preview on eligible paid plans in supported regions.",
+    description: "Anthropic’s proactive work agent uses connected apps. Model and effort selection is available on Pro, Max, Ultra and eligible Team plans; Enterprise access is in private beta. Availability varies by country and organization settings.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
@@ -307,12 +307,12 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "chatgpt-skydive",
     name: "ChatGPT Skydive",
-    description: "A ChatGPT feature for guiding your Mac by voice or text while it works on screen. The launch rollout is on macOS for eligible Pro and Business Premium users, not Windows.",
+    description: "A ChatGPT desktop feature that can guide you through on-screen tasks or do them with permission. Supports Mac (macOS 26 or newer) and Windows. Plan and regional eligibility apply; a limited holiday trial for eligible Plus and Business Standard users ends January 2, 2027.",
     category: ToolCategory.AGENT,
     pricing: "Paid",
     rating: null,
-    tags: ["Computer Use","macOS","Voice"],
-    websiteUrl: "https://openai.com/index/meet-skydive/",
+    tags: ["Computer Use","macOS","Windows","Voice"],
+    websiteUrl: "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
     status: "Active",
     specs: null
   },
@@ -392,8 +392,8 @@ export const TOOLS_REGISTRY: Tool[] = [
   // --- Prompt Engineering ---
   {
     id: "langsmith-v2",
-    name: "LangSmith v2",
-    description: "The premier platform for tracing, evaluating, and refining LLM apps. v2 introduces autonomous prompt optimization flows.",
+    name: "LangSmith",
+    description: "LangChain’s platform for tracing and evaluating AI applications. LangSmith Managed Agents is a separate capability for running persistent agents and is available on Plus and Enterprise plans.",
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Paid",
     rating: 4.8,
@@ -417,7 +417,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "google-ai-studio",
     name: "Google AI Studio",
-    description: "The fastest way to experiment with Gemini. Features advanced structured prompting, few-shot templating, and native code generation.",
+    description: "Google’s browser playground for testing Gemini prompts and structured outputs. Google added Gemini Helium on December 18, 2026 for high-volume and multi-step tasks; Helium is also available through the Gemini API.",
     category: ToolCategory.PROMPT_ENGINEERING,
     pricing: "Free",
     rating: 4.9,
