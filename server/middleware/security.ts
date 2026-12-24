@@ -73,6 +73,7 @@ export function configureSecurity(app: Express) {
 
   // Only the dedicated static guide URLs may load optional, consent-gated Clarity.
   app.use('/discover', (_req, res, next) => {
+    res.setHeader("Referrer-Policy", "no-referrer");
     if (process.env.NODE_ENV === "production") {
       res.setHeader("Content-Security-Policy", "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://www.clarity.ms https://*.clarity.ms; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com; frame-src 'none'; worker-src 'self' blob:");
     }

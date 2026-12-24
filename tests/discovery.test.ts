@@ -44,51 +44,54 @@ test('Clarity origins are limited to marketing page headers and existing API rew
   assert.doesNotMatch(discoveryCsp.split(';').find((value:string) => value.includes('script-src ')), /unsafe-inline|unsafe-eval/);
 });
 
-test('the guide analytics script requests nothing without an explicit allowed-site consent', async () => {
+test('guide tracking requires per-visit adult consent, safe referrer, storage, and stops cross-tab', async () => {
   const { transformSync } = await import('esbuild');
   const { runInNewContext } = await import('node:vm');
   const script = transformSync(read('discover/clarity.ts'), {
-    loader: 'ts',
-    define: { 'import.meta.env.VITE_CLARITY_PROJECT_ID': '"abcdefghij"' },
+    loader: 'ts', define: { 'import.meta.env.VITE_CLARITY_PROJECT_ID': '"abcdefghij"' },
   }).code;
-  type Listener = () => void;
-  const simulate = (origin: string, pathname: string, search = '', stored: string | null = null) => {
+  type Listener = (event?: {key?: string | null; data?: string}) => void;
+  const simulate = (options: {origin?: string; path?: string; search?: string; referrer?: string; deniedStorage?: boolean} = {}) => {
     const listeners: Record<string, Listener> = {};
-    const append: { src?: string }[] = [];
-    const controls = new Map<string, { hidden: boolean; textContent: string; addEventListener: (name: string, callback: Listener) => void }>();
-    let reloaded = false;
-    let choice = stored;
-    for (const id of ['analytics-preferences', 'enable-analytics', 'decline-analytics', 'analytics-status']) {
-      controls.set(id, { hidden: true, textContent: '', addEventListener: (_name, callback) => { listeners[id] = callback; } });
+    const append: {src?: string}[] = [];
+    const controls = new Map<string, {hidden: boolean; checked: boolean; textContent: string; addEventListener: (name: string, callback: Listener) => void}>();
+    const data = new Map<string, string>();
+    let reload = false;
+    for (const id of ['analytics-preferences', 'enable-analytics', 'decline-analytics', 'analytics-status', 'analytics-adult']) {
+      controls.set(id, {hidden: true, checked: false, textContent: '', addEventListener: (_name, callback) => { listeners[id] = callback; }});
     }
     const window = {
-      location: { origin, pathname, search, hash: '', reload: () => { reloaded = true; }, replace: () => { reloaded = true; } },
-      localStorage: { getItem: () => choice, setItem: (_key: string, value: string) => { choice = value; } },
-      clarity: undefined as undefined | (((...args: unknown[]) => void) & { q?: unknown[][] }),
+      location: {origin: options.origin ?? root, pathname: options.path ?? '/discover/ai-tools-kenya.html', search: options.search ?? '', hash: '', reload: () => {reload = true;}},
+      localStorage: {getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => {if (options.deniedStorage) throw Error('blocked'); data.set(key,value);}, removeItem: (key: string) => data.delete(key)},
+      addEventListener: (name: string, cb: Listener) => {listeners[name] = cb;},
+      clarity: undefined as undefined | (((...args: unknown[]) => void) & {q?: unknown[][]}),
     };
-    const document = {
-      referrer: '',
-      getElementById: (id: string) => controls.get(id),
-      createElement: () => ({ addEventListener: () => undefined }),
-      head: { appendChild: (element: { src?: string }) => append.push(element) },
-    };
-    runInNewContext(script, { window, document, URL, Set, RegExp });
-    return { listeners, append, controls, window, reloaded: () => reloaded, choice: () => choice };
+    class BroadcastChannel {
+      addEventListener(_name: string, cb: Listener) {listeners.broadcast = cb;}
+      postMessage() {}
+    }
+    const document = {referrer: options.referrer ?? '', getElementById: (id: string) => controls.get(id),
+      createElement: () => ({addEventListener: () => undefined, remove: () => undefined}),
+      addEventListener: (name: string, cb: Listener) => {listeners[name] = cb;},
+      head: {appendChild: (element: {src?: string}) => append.push(element)}};
+    runInNewContext(script, {window, document, URL, Set, RegExp, BroadcastChannel, crypto: {randomUUID: () => 'test'}});
+    const optIn = () => {controls.get('analytics-adult')!.checked = true; listeners['enable-analytics']?.();};
+    return {listeners, append, controls, window, optIn, reloaded: () => reload, data};
   };
-  const page = '/discover/ai-tools-kenya.html';
-  assert.equal(simulate('https://preview.invalid', page, '', 'granted').append.length, 0);
-  assert.equal(simulate(root, '/', '', 'granted').append.length, 0);
-  assert.equal(simulate(root, page, '?email=x', 'granted').append.length, 0);
-  assert.equal(simulate(root, page, '', 'denied').append.length, 0);
-  const visitor = simulate(root, page);
-  assert.equal(visitor.append.length, 0);
-  assert.equal(visitor.controls.get('analytics-preferences')?.hidden, false);
+  for (const options of [{origin:'https://preview.invalid'}, {path:'/'}, {search:'?email=x'}, {referrer:'https://evil.invalid/'}, {referrer:root+'/private'}, {deniedStorage:true}]) {
+    const visitor=simulate(options); visitor.optIn(); assert.equal(visitor.append.length,0);
+  }
+  const visitor=simulate();
+  assert.equal(visitor.append.length,0);
   visitor.listeners['enable-analytics']();
-  assert.equal(visitor.append[0].src, 'https://www.clarity.ms/tag/abcdefghij');
-  assert.equal(visitor.choice(), 'granted');
-  assert.match(JSON.stringify(visitor.window.clarity?.q), /"ad_Storage":"denied","analytics_Storage":"granted"/);
+  assert.equal(visitor.append.length,0);
+  visitor.optIn();
+  assert.equal(visitor.append[0].src,'https://www.clarity.ms/tag/abcdefghij');
+  assert.equal(visitor.data.size,0);
   visitor.listeners['decline-analytics']();
-  assert.equal(visitor.reloaded(), true);
-  assert.equal(visitor.choice(), 'denied');
+  assert.equal(visitor.reloaded(),true);
   assert.match(JSON.stringify(visitor.window.clarity?.q), /"ad_Storage":"denied","analytics_Storage":"denied"/);
+  const second=simulate(); second.optIn(); second.listeners.broadcast({data:'revoke'}); assert.equal(second.reloaded(),true);
+  const third=simulate(); third.optIn(); third.data.set('jf-discovery-analytics-v2','revoked'); third.listeners.storage({key:'jf-discovery-analytics-v2'}); assert.equal(third.reloaded(),true);
+  const fourth=simulate(); fourth.optIn(); fourth.window.location.hash='#private'; fourth.listeners.hashchange(); assert.equal(fourth.reloaded(),true);
 });
