@@ -5,7 +5,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-5-5-sonnet",
     name: "Claude Sonnet 5.6",
-    description: "Anthropic’s everyday coding and professional-work model, generally available since December 21, 2026. Sonnet 5.6 is available in the Claude apps on Free; paid plans can also use it in Claude Code. API model: claude-sonnet-5-6.",
+    description: "Anthropic’s everyday coding and professional-work model, generally available since December 21, 2026. Sonnet 5.6 is available in the Claude apps on Free; paid plans can also use it in Claude Code. API model: claude-sonnet-5-6. Structured outputs can occasionally fail schema validation; API clients should handle schema_enforcement_failed and validate responses.",
     category: ToolCategory.LLM,
     pricing: "Freemium",
     rating: 5.0,
@@ -17,7 +17,7 @@ export const TOOLS_REGISTRY: Tool[] = [
   {
     id: "claude-5-5-opus",
     name: "Claude Opus 5.6",
-    description: "Anthropic’s model for complex coding, reasoning and professional work, generally available since December 21, 2026. Available on paid Claude plans; Enterprise activation depends on organization settings. API model: claude-opus-5-6.",
+    description: "Anthropic’s model for complex coding, reasoning and professional work, generally available since December 21, 2026. Available on paid Claude plans; Enterprise activation depends on organization settings. API model: claude-opus-5-6. API use requires 30-day retention unless eligible for zero data retention; structured outputs can occasionally fail schema validation.",
     category: ToolCategory.LLM,
     pricing: "Paid",
     rating: 5.0,
@@ -476,7 +476,7 @@ export const STARTER_STACKS: StarterStack[] = [
     badge: "Featured",
     workflowPhase: "Software Development",
     targetObjective: "Ship full-stack web applications with autonomous agent code generation and testing",
-    description: "Architectural pipeline leveraging v0 for frontend components, Cursor Agent & Claude Sonnet 5.5 for complex multi-file logic, and Devin v2 for autonomous bug fixing and background CI resolution.",
+    description: "Architectural pipeline leveraging v0 for frontend components, Grok Build 2.0 and Claude Sonnet 5.6 for complex multi-file logic, and Devin v2 for autonomous bug fixing and background CI resolution.",
     tools: ["v0-dev", "cursor-agent", "claude-5-5-sonnet", "devin-ai"],
     suggestedByAI: true,
     steps: [
