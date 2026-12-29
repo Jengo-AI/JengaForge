@@ -515,7 +515,7 @@ export const ToolDetails: React.FC = () => {
         <SocialShareModal
           isOpen={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
-          title={`${tool.name} — AI Tool Review & Specs`}
+          title={`${tool.name}: AI Tool Review and Specs`}
           description={tool.description}
           category={tool.category}
           tags={tool.tags}

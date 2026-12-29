@@ -9,7 +9,7 @@ import {
   assertSucceeds,
   RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp } from 'firebase/firestore';
+import { doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, collection, query, where } from 'firebase/firestore';
 import { TOOLS_REGISTRY } from '../constants';
 
 const rulesPath = path.resolve(process.cwd(), 'firestore.rules');
@@ -403,6 +403,11 @@ test('Firestore Security Rules: Behavioral Emulator Threat Matrix & Positive Ope
     );
   });
 
+  await t.test('Stack Security: User A cannot read or list User B private stack -> DENIED', async () => {
+    await assertFails(getDoc(doc(aliceDb, 'stacks', 'stack_bob_existing')));
+    await assertFails(getDocs(query(collection(aliceDb, 'stacks'), where('userId', '==', userBId))));
+  });
+
   await t.test('Stack Security: User A modifies User B stack -> DENIED', async () => {
     await assertFails(
       updateDoc(doc(aliceDb, 'stacks', 'stack_bob_existing'), {
@@ -525,6 +530,54 @@ test('Firestore Security Rules: Behavioral Emulator Threat Matrix & Positive Ope
         createdAt: serverTimestamp(),
       })
     );
+  });
+
+  await t.test('Leads: anonymous newsletter signup is write-only', async () => {
+    const email = 'weekly@example.com';
+    await assertSucceeds(setDoc(doc(anonDb, 'newsletterSignups', email), {
+      email,
+      consent: true,
+      source: 'home',
+      website: '',
+      createdAt: serverTimestamp(),
+    }));
+    await assertFails(getDoc(doc(anonDb, 'newsletterSignups', email)));
+    await assertFails(getDoc(doc(aliceDb, 'newsletterSignups', email)));
+    await assertFails(setDoc(doc(anonDb, 'newsletterSignups', 'no-consent@example.com'), {
+      email: 'no-consent@example.com',
+      consent: false,
+      source: 'home',
+      website: '',
+      createdAt: serverTimestamp(),
+    }));
+  });
+
+  await t.test('Leads: partner notes are write-only and reject missing consent', async () => {
+    await assertSucceeds(setDoc(doc(anonDb, 'partnerLeads', 'lead-maker-01'), {
+      id: 'lead-maker-01',
+      kind: 'submit-tool',
+      name: 'Ada Maker',
+      email: 'ada@example.com',
+      organization: 'Ada Labs',
+      websiteUrl: 'https://example.com/tool',
+      message: 'Please review this catalog candidate.',
+      consent: true,
+      website: '',
+      createdAt: serverTimestamp(),
+    }));
+    await assertFails(getDoc(doc(anonDb, 'partnerLeads', 'lead-maker-01')));
+    await assertFails(setDoc(doc(anonDb, 'partnerLeads', 'lead-maker-02'), {
+      id: 'lead-maker-02',
+      kind: 'partner',
+      name: 'Ada Maker',
+      email: 'ada@example.com',
+      organization: '',
+      websiteUrl: '',
+      message: 'Please review this catalog candidate.',
+      consent: false,
+      website: '',
+      createdAt: serverTimestamp(),
+    }));
   });
 
   await t.test('Privacy: Legacy stack is private but toolStats remain public', async () => {

@@ -25,7 +25,7 @@ export const Documentation: React.FC = () => {
               <p>JengaForge tracks the shift from standalone chatbots to autonomous Agentic Systems. The directory is an editorial starting point for researching LLMs, coding tools, and image and video workflows. Check the provider before relying on model or pricing details.</p>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li><strong className="text-surface-text font-bold">Search &amp; Filtering:</strong> Use the directory filters or press <code className="text-jenga-500">⌘K</code> / <code className="text-jenga-500">/</code> for the Global Command Palette. URL query parameters preserve exact category, search, sort, and page states for bookmarking and sharing.</li>
-                <li><strong className="text-surface-text font-bold">Compare Tools:</strong> Open the Comparison Matrix to compare editorial scores for up to 5 tools simultaneously across Power, Ease of Use, Community Adoption, Cost Efficiency, and Ecosystem Integration—or freeze a baseline tool in the sticky left column.</li>
+                <li><strong className="text-surface-text font-bold">Compare Tools:</strong> Open the Comparison Matrix to compare editorial scores for up to 5 tools simultaneously across Power, Ease of Use, Community Adoption, Cost Efficiency, and Ecosystem Integration, or freeze a baseline tool in the sticky left column.</li>
               </ul>
             </div>
           </div>

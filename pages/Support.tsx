@@ -16,7 +16,7 @@ export const Support: React.FC = () => {
     },
     {
       q: "Can I submit a new AI tool to the registry?",
-      a: "Yes. Click the 'Submit Tool' button in the directory header on the homepage to queue a model, agent, or developer tool for review. You can track your submissions inside your Profile."
+      a: "Yes. Use Submit a tool on the partner page, or sign in and click Submit Tool on the homepage to queue a listing for review. Signed-in submissions appear in your Profile."
     },
     {
       q: "Where are my custom stacks and saved tools stored?",

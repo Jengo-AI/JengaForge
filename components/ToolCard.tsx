@@ -159,7 +159,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, onCompare, isCompared 
       <SocialShareModal
         isOpen={isShareOpen}
         onClose={() => setIsShareOpen(false)}
-        title={`${tool.name} — AI Tool Specs`}
+        title={`${tool.name}: AI Tool Specs`}
         description={tool.description}
         url={`${window.location.origin}/#/tool/${tool.id}`}
         category={tool.category}

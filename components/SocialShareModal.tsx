@@ -33,7 +33,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   const base = typeof window !== 'undefined' ? window.location.href : 'https://jenga-forge.vercel.app/';
   const resolvedUrl = sameOriginShareUrl(url ?? base, base, '/');
   const safeImageUrl = sameOriginShareUrl(imageUrl, base, '/social-card.png');
-  const shareText = `${title} — on JengaForge (Jengo.AI Suite)`;
+  const shareText = `${title} on JengaForge (Jengo.AI Suite)`;
   const hashtagList = tags.length > 0
     ? tags.slice(0, 3).map(t => t.replace(/[^a-zA-Z0-9]/g, '')).filter(Boolean).join(',')
     : 'AI,JengaForge,AgenticAI';

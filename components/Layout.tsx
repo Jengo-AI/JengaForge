@@ -2,6 +2,7 @@ import { isAiAssistantEnabled } from '../services/featureFlags';
 import React, { Suspense, useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Briefcase, Layers, MessageSquare, User as UserIcon, LogOut, Share2, Search } from 'lucide-react';
+import { NewsletterSignup } from './NewsletterSignup';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { AuthModal } from './AuthModal';
@@ -255,23 +256,31 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ onOpenShare }) => (
   <footer className="w-full py-8 md:py-12 bg-dark-900 border-t-4 border-dark-700 mt-auto">
-    <div className="flex flex-col md:flex-row justify-between items-center px-4 md:px-8 gap-6 max-w-7xl mx-auto w-full">
-      <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
-        <span className="text-jenga-500 font-bold font-mono uppercase tracking-widest text-sm md:text-base">JengaForge Precision Tools</span>
-        <p className="font-mono text-[10px] text-surface-muted uppercase tracking-widest">&copy; 2026 JengaForge Precision Tools</p>
+    <div className="max-w-7xl mx-auto w-full px-4 md:px-8 space-y-8">
+      <div className="bg-dark-800 border-2 border-dark-600 p-5 md:p-6">
+        <NewsletterSignup source="footer" compact />
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-[12px] uppercase tracking-widest">
-        <a href="/discover/ai-tools-kenya.html" referrerPolicy="no-referrer" className="text-surface-muted hover:text-jenga-400 transition-colors">AI tool guides</a>
-        <Link to="/support" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Support</Link>
-        <Link to="/documentation" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Documentation</Link>
-        <Link to="/api" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">API</Link>
-        <button
-          onClick={onOpenShare}
-          className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100 cursor-pointer flex items-center gap-1.5"
-        >
-          <Share2 className="w-3.5 h-3.5 text-jenga-500" />
-          <span>Share Card</span>
-        </button>
+      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
+          <span className="text-jenga-500 font-bold font-mono uppercase tracking-widest text-sm md:text-base">JengaForge Precision Tools</span>
+          <p className="font-mono text-[10px] text-surface-muted uppercase tracking-widest">&copy; 2026 JengaForge Precision Tools</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-[12px] uppercase tracking-widest">
+          <a href="/discover/ai-tools-kenya.html" referrerPolicy="no-referrer" className="text-surface-muted hover:text-jenga-400 transition-colors">AI tool guides</a>
+          <Link to="/partner" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Submit a tool</Link>
+          <Link to="/support" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Support</Link>
+          <Link to="/documentation" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Documentation</Link>
+          <Link to="/privacy" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Privacy</Link>
+          <Link to="/terms" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Terms</Link>
+          <Link to="/api" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">API</Link>
+          <button
+            onClick={onOpenShare}
+            className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100 cursor-pointer flex items-center gap-1.5"
+          >
+            <Share2 className="w-3.5 h-3.5 text-jenga-500" />
+            <span>Share Card</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -307,12 +316,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-950 text-surface-text font-sans relative">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-jenga-500 focus:text-dark-950 focus:px-4 focus:py-2 focus:font-black">
+        Skip to content
+      </a>
       {showDecorations && <Suspense fallback={null}><AmbientBackground /></Suspense>}
       <Header 
         onOpenShare={() => setIsShareModalOpen(true)} 
         onOpenSearch={() => setIsSearchModalOpen(true)}
       />
-      <main className="flex-grow relative z-10">
+      <main id="main-content" className="flex-grow relative z-10">
         {children}
       </main>
       <Footer onOpenShare={() => setIsShareModalOpen(true)} />
@@ -327,7 +339,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <SocialShareModal
         isOpen={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
-        title="JengaForge — AI Tools Directory & Agentic Stacks"
+        title="JengaForge: AI Tools Directory and Workflow Stacks"
         description="Discover, stack, and automate with frontier 2026 AI tools and agentic workflows. Built for creators, scaled for the world."
         category="DIRECTORY"
         imageUrl="/social-card.png"

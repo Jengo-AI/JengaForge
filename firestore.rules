@@ -32,6 +32,10 @@ service cloud.firestore {
       return email is string && email.size() <= 254 && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
     }
 
+    function isNewsletterEmailId(email) {
+      return isValidEmail(email) && email.size() >= 6 && !email.matches('.*[/].*');
+    }
+
     function isSafePublicHttpsUrl(url) {
       return url is string &&
              url.size() >= 10 &&
@@ -175,6 +179,31 @@ service cloud.firestore {
              isServerTimestamp(data.createdAt);
     }
 
+    function isValidNewsletterSignup(data, email) {
+      return hasExactFields(['email', 'consent', 'source', 'website', 'createdAt']) &&
+             data.email == email &&
+             isNewsletterEmailId(email) &&
+             data.consent == true &&
+             data.source in ['home', 'footer', 'partner'] &&
+             data.website == '' &&
+             isServerTimestamp(data.createdAt);
+    }
+
+    function isValidPartnerLead(data, leadId) {
+      return isValidId(leadId) &&
+             hasExactFields(['id', 'kind', 'name', 'email', 'organization', 'websiteUrl', 'message', 'consent', 'website', 'createdAt']) &&
+             data.id == leadId &&
+             data.kind in ['submit-tool', 'partner'] &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+             isValidEmail(data.email) &&
+             data.organization is string && data.organization.size() <= 80 &&
+             data.websiteUrl is string && (data.websiteUrl == '' || isSafePublicHttpsUrl(data.websiteUrl)) &&
+             data.message is string && data.message.size() >= 10 && data.message.size() <= 2000 &&
+             data.consent == true &&
+             data.website == '' &&
+             isServerTimestamp(data.createdAt);
+    }
+
     function isVoteOwnedByCaller(voteId) {
       return voteId.size() > request.auth.uid.size() + 1 &&
              voteId[voteId.size() - request.auth.uid.size() - 1 : voteId.size()] == '_' + request.auth.uid;
@@ -313,6 +342,18 @@ service cloud.firestore {
                       !existsAfter(/databases/$(database)/documents/toolUpvotes/$(toolId + '_' + request.auth.uid))));
 
       allow delete: if false;
+    }
+
+    match /newsletterSignups/{email} {
+      // Write-only lead capture. Clients cannot list or read stored emails.
+      allow get, list, update, delete: if false;
+      allow create: if isValidNewsletterSignup(request.resource.data, email);
+    }
+
+    match /partnerLeads/{leadId} {
+      // Write-only maker and partnership notes. Clients cannot read stored leads.
+      allow get, list, update, delete: if false;
+      allow create: if isValidPartnerLead(request.resource.data, leadId);
     }
   }
 }
