@@ -32,11 +32,11 @@ interface SearchResultItem {
 const RECENT_SEARCHES_KEY = 'jenga_recent_searches_v1';
 
 const SUGGESTED_SEARCHES = [
-  'Claude Sonnet 5.5',
-  'Gemini 4 Argon',
+  'Claude Sonnet 5.6',
+  'Gemini 4 Carbon',
   'GPT-6.3 Astra',
   'Autonomous Developer',
-  'FLUX 3 Image',
+  'FLUX 3.1 Image',
   'DeepSeek-V4.1',
 ];
 
@@ -250,14 +250,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
   }, [safeSelectedIndex]);
 
   // Quick categories list for empty state
-  const quickCategories = [
-    ToolCategory.LLM,
-    ToolCategory.DEV_TOOLS,
-    ToolCategory.IMAGE_GEN,
-    ToolCategory.VIDEO_GEN,
-    ToolCategory.PRODUCTIVITY,
-    ToolCategory.PROMPT_ENGINEERING,
-  ];
+  const quickCategories = Object.values(ToolCategory);
 
   return (
     <AnimatePresence>
@@ -302,6 +295,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder="Search AI tools, workflows, categories, or tags (e.g., 'Gemini', 'Coding', 'Autonomous')..."
+                aria-label="Search AI tools, workflows, categories, or tags"
                 className="w-full bg-transparent text-surface-text placeholder-surface-muted focus:outline-none text-base md:text-lg font-sans"
               />
               {query && (
@@ -540,7 +534,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                         {recentSearches.map(term => (
                           <button
                             key={term}
-                            onClick={() => setQuery(term)}
+                            onClick={() => {
+                              setQuery(term);
+                              inputRef.current?.focus();
+                            }}
                             className="px-2.5 py-1 bg-dark-800 hover:bg-dark-700 hover:border-jenga-500/60 border border-dark-700 text-xs font-mono text-surface-text transition-all cursor-pointer flex items-center gap-1.5"
                           >
                             <span>{term}</span>
@@ -560,7 +557,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                       {SUGGESTED_SEARCHES.map(term => (
                         <button
                           key={term}
-                          onClick={() => setQuery(term)}
+                          onClick={() => {
+                            setQuery(term);
+                            inputRef.current?.focus();
+                          }}
                           className="px-3 py-1.5 bg-dark-800 hover:bg-dark-700 hover:border-jenga-500 border border-dark-700 text-xs text-surface-text transition-all cursor-pointer flex items-center gap-2 group"
                         >
                           <Search className="w-3 h-3 text-jenga-500 group-hover:scale-110 transition-transform" />
@@ -655,7 +655,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                 </span>
               </div>
               <div className="text-[10px] text-jenga-500 uppercase tracking-widest hidden md:inline">
-                JengaForge Global Index · October 2026
+                JengaForge Global Index · December 2026
               </div>
             </div>
           </motion.div>

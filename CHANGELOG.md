@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Make the catalog first-run copy honest, add Privacy and Terms footer links, and stop auto-importing leftover browser stack drafts on sign-in. Signed-in users can import those drafts only after an explicit choice.
+- Add a weekly AI tools email signup and a public Submit a tool / Partner form. Leads are stored write-only in Cloud Firestore after consent. Deploy the updated `firestore.rules` before relying on hosted signup.
+- Bump `lucide-react` from 1.88.0 to 1.91.0.
+
 - Add crawlable public AI-tool discovery, comparison and workflow-stack guides, canonical XML sitemap, robots.txt, search ownership tags, and optional consent-gated guide-only analytics (disabled by default). Defer nonessential hero and ambient canvas loading to capable, idle desktops and keep hero text immediately visible. Keep app routes and private workspaces unchanged.
 
 - Add the Whizi, ChatSequel, and Xquik community suggestions. Leave editorial ratings and charts blank until reviewed; unrated entries do not affect the score average.

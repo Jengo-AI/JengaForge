@@ -15,6 +15,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { AIWorkflowSuggester } from '../components/AIWorkflowSuggester';
 import { PageWrapper } from '../components/PageWrapper';
 import { CatalogFeedback } from '../components/CatalogFeedback';
+import { NewsletterSignup } from '../components/NewsletterSignup';
 import { useDeferredDecorations } from '../hooks/useDeferredDecorations';
 
 const HeroCanvas = React.lazy(() => import('../components/HeroCanvas').then(m => ({ default: m.HeroCanvas })));
@@ -139,8 +140,8 @@ export const Home: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
             className="text-5xl sm:text-6xl md:text-8xl font-black text-jenga-500 uppercase tracking-tighter mb-6 leading-[0.9] md:leading-[0.85]"
           >
-            The Ultimate <br />
-            <span className="text-surface-text">AI Toolbox</span>
+            Find AI tools.<br />
+            <span className="text-surface-text">Save a private stack.</span>
           </motion.h1>
           
           <motion.p 
@@ -149,7 +150,7 @@ export const Home: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="text-base md:text-xl font-mono text-surface-muted mb-12 max-w-2xl mx-auto uppercase tracking-widest leading-relaxed"
           >
-            Stop guessing. Start building. The definitive map of the 2026 AI landscape, from Agentic LLMs to Sovereign AI.
+            A curated AI tool registry from Jengo AI. Search by name or category, compare editorial notes, and keep your own stacks private.
           </motion.p>
 
           <motion.div 
@@ -167,7 +168,7 @@ export const Home: React.FC = () => {
                 type="text"
                 aria-label="Search the AI tool directory"
                 className="block w-full pl-12 pr-4 py-4 md:py-5 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text placeholder-surface-muted focus:outline-none focus:ring-0 focus:border-jenga-500 transition-all text-sm md:text-lg font-mono uppercase tracking-widest"
-                placeholder="Search 'Claude Sonnet 5.5', 'DeepSeek', or 'Video Agents'..."
+                placeholder="Search tools..."
                 value={searchTerm}
                 onChange={(e) => {
                   updateFilters({ q: e.target.value });
@@ -185,11 +186,6 @@ export const Home: React.FC = () => {
                   }
                 }}
               />
-              <div className="absolute inset-y-0 right-2 flex items-center">
-                <div className="hidden sm:flex items-center gap-1 px-2 py-1 bg-dark-700 rounded-none text-xs text-surface-muted font-mono border border-dark-600 uppercase">
-                  <kbd>⌘</kbd> <kbd>K</kbd>
-                </div>
-              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -417,7 +413,7 @@ export const Home: React.FC = () => {
               updateFilters({ category: ToolCategory.AGENT });
               window.scrollTo({ top: 500, behavior: 'smooth' });
             }} 
-            className="text-jenga-500 hover:text-jenga-400 flex items-center gap-1 font-mono font-bold uppercase tracking-widest whitespace-nowrap text-sm"
+            className="text-jenga-500 hover:text-jenga-400 flex items-center gap-1 font-mono font-bold uppercase tracking-widest whitespace-nowrap text-sm min-h-11"
           >
             View all agents <ArrowRight className="w-4 h-4" />
           </button>
@@ -438,7 +434,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Jengo — AI Workflow Architect Section */}
+      {/* Jengo AI Workflow Architect Section */}
       <section className="container mx-auto px-4" id="jengo">
         {isAiAssistantEnabled && <AIWorkflowSuggester />}
       </section>
@@ -449,8 +445,8 @@ export const Home: React.FC = () => {
           <div className="container mx-auto px-4">
             <div className="flex items-end justify-between mb-10 border-b-2 border-dark-700 pb-4">
             <div>
-                <h2 className="text-3xl font-black uppercase tracking-widest text-surface-text mb-2">Community Stacks</h2>
-                <p className="text-surface-muted font-mono uppercase tracking-widest text-sm">Battle-tested workflows curated by top creators.</p>
+                <h2 className="text-3xl font-black uppercase tracking-widest text-surface-text mb-2">Starter stacks</h2>
+                <p className="text-surface-muted font-mono uppercase tracking-widest text-sm">Editorial workflow blueprints from Jengo AI. Sign in to clone one into a private stack.</p>
             </div>
             <div className="flex items-center gap-4">
               <Link to="/starter-stacks" className="text-jenga-400 hover:text-jenga-300 flex items-center gap-1 font-mono font-bold uppercase tracking-widest text-sm bg-dark-800 px-3 py-1.5 border border-dark-600 hover:border-jenga-500">
@@ -506,6 +502,25 @@ export const Home: React.FC = () => {
         </div>
       </section>
       )}
+
+      <section className="container mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-dark-800 border-2 border-dark-600 p-6 md:p-8">
+            <NewsletterSignup source="home" />
+          </div>
+          <div className="bg-dark-900 border-2 border-dark-600 p-6 md:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h2 className="text-2xl font-black uppercase tracking-widest text-surface-text">For tool makers</h2>
+              <p className="mt-3 text-sm font-mono text-surface-muted leading-relaxed">
+                Submit a tool for catalog review, or send a partnership note. Nothing is published until the Jengo AI team reviews it.
+              </p>
+            </div>
+            <Link to="/partner" className="inline-flex items-center justify-center min-h-11 px-5 py-3 bg-jenga-500 text-dark-950 font-black uppercase tracking-widest text-xs hover:bg-jenga-400">
+              Submit a tool or partner
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
     </PageWrapper>
   );

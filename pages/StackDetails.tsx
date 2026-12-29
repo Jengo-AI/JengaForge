@@ -51,9 +51,9 @@ export const StackDetails: React.FC = () => {
           setStack({
             ...firestoreStack,
             isFeatured: false,
-            author: isOwner ? 'You' : 'Community',
-            role: isOwner ? 'Creator' : 'Member',
-            description: isOwner ? 'A custom intelligence stack built by you.' : 'A community submitted stack.',
+            author: isOwner ? 'You' : 'Shared stack',
+            role: isOwner ? 'Creator' : 'Link sharing on',
+            description: isOwner ? 'A custom stack saved to your account.' : 'A stack the owner chose to share by link.',
           });
         }
       } finally {
@@ -242,7 +242,7 @@ export const StackDetails: React.FC = () => {
         <SocialShareModal
           isOpen={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
-          title={`${stack.name} — AI Workflow Stack`}
+          title={`${stack.name}: AI Workflow Stack`}
           description={stack.description}
           category={stack.isFeatured ? 'FEATURED STACK' : 'COMMUNITY STACK'}
         />

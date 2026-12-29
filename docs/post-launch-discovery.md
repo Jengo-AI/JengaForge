@@ -11,7 +11,7 @@ Production property: **https://jenga-forge.vercel.app/** (original v1, not Jenga
   - /discover/compare-ai-tools.html
   - /discover/ai-workflow-stacks.html
 - Distinct titles/descriptions, canonical URLs, social cards, meaningful cross-links, links into the existing catalog and guides exposed from the homepage. Keep HashRouter app routes for backwards compatibility; do not claim hash fragments are separately indexable.
-- A non-commercial discovery-first user path and GitHub feedback link. No paid promises, manufactured reviews or lead-capture claims.
+- A non-commercial discovery-first user path and GitHub feedback link. No paid promises or manufactured reviews. Optional weekly-email signup and maker notes require consent and are stored write-only in Firestore.
 - Less competition for initial load: no decorative Three.js or ambient canvas on narrow/touch/reduced-motion screens, idle-load on capable desktops, and immediately visible hero text.
 
 ## After an approved production release

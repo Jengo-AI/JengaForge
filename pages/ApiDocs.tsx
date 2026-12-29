@@ -455,7 +455,7 @@ export const ApiDocs: React.FC = () => {
             </p>
             <ul className="list-disc pl-5 space-y-2 text-surface-text">
               <li>
-                <strong>Server-Side Gemini Proxy:</strong> Assistant conversations (<code className="text-jenga-500">POST /api/chat</code>) and workflow synthesis (<code className="text-jenga-500">POST /api/workflow/suggest</code>) authenticate using the server&apos;s provisioned <code className="text-jenga-500">GEMINI_API_KEY</code> environment credential—never exposed to browser clients.
+                <strong>Server-Side Gemini Proxy:</strong> Assistant conversations (<code className="text-jenga-500">POST /api/chat</code>) and workflow synthesis (<code className="text-jenga-500">POST /api/workflow/suggest</code>) authenticate using the server&apos;s provisioned <code className="text-jenga-500">GEMINI_API_KEY</code> environment credential. The key is never exposed to browser clients.
               </li>
               <li>
                 <strong>Strict Canonical Whitelist:</strong> Synthesized workflows validate every returned tool ID against the active <code className="text-jenga-500">TOOLS_REGISTRY</code> catalog before responding to clients.

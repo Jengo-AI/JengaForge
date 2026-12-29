@@ -104,7 +104,7 @@ export const SubmitToolModal: React.FC<SubmitToolModalProps> = ({ isOpen, onClos
           </div>
 
           <p className="text-xs font-mono text-surface-muted mb-4 uppercase tracking-widest">
-            Publish your model, agent, or developer framework to the JengaForge ecosystem.
+            Queue a model, agent, or developer tool for catalog review. This does not publish a listing automatically.
           </p>
 
           {error && (
@@ -228,12 +228,12 @@ export const SubmitToolModal: React.FC<SubmitToolModalProps> = ({ isOpen, onClos
                 {loading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Publishing...</span>
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
                     <PlusCircle className="w-4 h-4" />
-                    <span>Publish Tool</span>
+                    <span>Queue for review</span>
                   </>
                 )}
               </button>

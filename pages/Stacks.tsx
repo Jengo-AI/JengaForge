@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { PageWrapper } from '../components/PageWrapper';
 import { useAuth } from '../context/AuthContext';
 import { stackService, UserStack } from '../services/stackService';
+import { clearBrowserStackDrafts, readBrowserStackDrafts, type BrowserStackDraft } from '../services/browserStackDrafts';
 
 import { AIWorkflowSuggester } from '../components/AIWorkflowSuggester';
 
@@ -22,6 +23,8 @@ export const Stacks: React.FC = () => {
   const [stackToDelete, setStackToDelete] = useState<UserStack | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [browserDrafts, setBrowserDrafts] = useState<BrowserStackDraft[]>([]);
+  const [importingDrafts, setImportingDrafts] = useState(false);
 
   useEffect(() => {
     if (!isAuthReady) return;
@@ -36,6 +39,7 @@ export const Stacks: React.FC = () => {
       setStacks([]);
       setIsLoading(false);
     }
+    setBrowserDrafts(user ? readBrowserStackDrafts() : []);
   }, [user, isAuthReady]);
 
   const confirmDeleteStack = async () => {
@@ -102,9 +106,9 @@ export const Stacks: React.FC = () => {
         <div className="w-20 h-20 bg-dark-800 border-4 border-dark-600 rounded-none flex items-center justify-center mx-auto mb-6">
             <LogIn className="w-10 h-10 text-surface-muted" />
         </div>
-        <h1 className="text-4xl font-black text-surface-text mb-4 uppercase tracking-widest">Authentication Required</h1>
+        <h1 className="text-3xl sm:text-4xl font-black text-surface-text mb-4 uppercase tracking-widest break-words">Authentication Required</h1>
         <p className="text-surface-muted text-lg mb-10 max-w-md mx-auto font-mono">
-            Stacks are individualized structures physically bound to your identity. Log in to construct your arsenal.
+            Sign in to save private stacks. Only you can open a stack until you turn on link sharing.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button 
@@ -128,6 +132,56 @@ export const Stacks: React.FC = () => {
   return (
     <PageWrapper>
       <div className="container mx-auto px-4 py-12 pb-32">
+      {browserDrafts.length > 0 && (
+        <div className="mb-8 p-4 bg-dark-800 border-2 border-jenga-500 space-y-3">
+          <p className="text-sm font-mono text-surface-text">
+            This browser still has {browserDrafts.length} older stack {browserDrafts.length === 1 ? 'draft' : 'drafts'}. They stay on this device until you import or remove them. Import copies them into the signed-in account as private stacks.
+          </p>
+          <ul className="text-xs font-mono text-surface-muted list-disc pl-5">
+            {browserDrafts.map((draft) => (
+              <li key={`${draft.name}-${draft.toolIds.join(',')}`}>{draft.name}</li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              disabled={importingDrafts}
+              onClick={() => {
+                void (async () => {
+                  if (!user) return;
+                  setImportingDrafts(true);
+                  setActionError(null);
+                  try {
+                    for (const draft of browserDrafts) {
+                      await stackService.createStack(draft.name, draft.toolIds);
+                    }
+                    clearBrowserStackDrafts();
+                    setBrowserDrafts([]);
+                    setStacks(await stackService.getUserStacks(user.id));
+                  } catch (error) {
+                    setActionError(error instanceof Error ? error.message : 'Could not import browser drafts.');
+                  } finally {
+                    setImportingDrafts(false);
+                  }
+                })();
+              }}
+              className="min-h-11 px-4 py-2 bg-jenga-500 text-dark-950 font-black uppercase tracking-widest text-xs disabled:opacity-50"
+            >
+              {importingDrafts ? 'Importing...' : 'Import into this account'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clearBrowserStackDrafts();
+                setBrowserDrafts([]);
+              }}
+              className="min-h-11 px-4 py-2 border-2 border-dark-600 text-surface-text font-black uppercase tracking-widest text-xs"
+            >
+              Remove drafts from this browser
+            </button>
+          </div>
+        </div>
+      )}
       {actionError && (
         <div className="mb-8 p-4 bg-red-950/80 border-2 border-red-500 text-red-400 font-mono text-xs flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
@@ -146,7 +200,7 @@ export const Stacks: React.FC = () => {
           </div>
           <h1 className="text-4xl font-black text-surface-text mb-4 uppercase tracking-widest">No Stacks Yet</h1>
           <p className="text-surface-muted text-lg mb-10 max-w-md mx-auto font-mono">
-            You haven&apos;t built any intelligence stacks. Head to the forge to start organizing your AI arsenal.
+            You have not saved any stacks yet. Start from a starter stack or create a private stack of your own.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
             <Link

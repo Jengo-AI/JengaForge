@@ -17,6 +17,7 @@ const StackDetails = React.lazy(() => import('./pages/StackDetails').then(m => (
 const TermsOfService = React.lazy(() => import('./pages/TermsOfService').then(m => ({ default: m.TermsOfService })));
 const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
 const Support = React.lazy(() => import('./pages/Support').then(m => ({ default: m.Support })));
+const Partner = React.lazy(() => import('./pages/Partner').then(m => ({ default: m.Partner })));
 const Documentation = React.lazy(() => import('./pages/Documentation').then(m => ({ default: m.Documentation })));
 const ApiDocs = React.lazy(() => import('./pages/ApiDocs').then(m => ({ default: m.ApiDocs })));
 
@@ -53,6 +54,7 @@ const AppRoutes = () => {
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/partner" element={<Partner />} />
           <Route path="/documentation" element={<Documentation />} />
           <Route path="/api" element={<ApiDocs />} />
           <Route path="*" element={<Navigate to="/" replace />} />

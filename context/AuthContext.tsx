@@ -2,12 +2,11 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
-import { firebaseClient, FIREBASE_UNAVAILABLE, isProductionFirebase } from '../firebase';
+import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { isValidHttpUrl, sanitizeProfileUpdates, normalizeIsoTimestamp } from '../services/securityUtils';
 import { handleFirestoreError, OperationType } from '../services/firebaseErrors';
-import { stackService } from '../services/stackService';
 
 interface AuthContextType {
   user: User | null;
@@ -94,24 +93,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             } as User);
           }
 
-          // Migrate any legacy local storage stacks to user's Firestore collection
-          try {
-            const legacyLocalStacks = isProductionFirebase ? localStorage.getItem('user_stacks') : null;
-            if (legacyLocalStacks) {
-              const parsed = JSON.parse(legacyLocalStacks);
-              if (Array.isArray(parsed) && parsed.length > 0) {
-                for (const stack of parsed) {
-                  if (stack?.name) {
-                    await stackService.createStack(stack.name, stack.toolIds || stack.tools || []);
-                  }
-                }
-              }
-              localStorage.removeItem('user_stacks');
-            }
-          } catch {
-            console.warn("Local stack migration did not finish.");
-            if (isProductionFirebase) localStorage.removeItem('user_stacks');
-          }
         } catch (error) {
           try {
             handleFirestoreError(error, OperationType.GET);
