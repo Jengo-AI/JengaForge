@@ -254,28 +254,34 @@ interface FooterProps {
   onOpenShare: () => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ onOpenShare }) => (
+const Footer: React.FC<FooterProps> = ({ onOpenShare }) => {
+  const location = useLocation();
+  const hideFooterSignup = location.pathname === '/' || location.pathname === '/partner';
+
+  return (
   <footer className="w-full py-8 md:py-12 bg-dark-900 border-t-4 border-dark-700 mt-auto">
     <div className="max-w-7xl mx-auto w-full px-4 md:px-8 space-y-8">
+      {!hideFooterSignup && (
       <div className="bg-dark-800 border-2 border-dark-600 p-5 md:p-6">
         <NewsletterSignup source="footer" compact />
       </div>
+      )}
       <div className="flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
           <span className="text-jenga-500 font-bold font-mono uppercase tracking-widest text-sm md:text-base">JengaForge Precision Tools</span>
           <p className="font-mono text-[10px] text-surface-muted uppercase tracking-widest">&copy; 2026 JengaForge Precision Tools</p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-[12px] uppercase tracking-widest">
-          <a href="/discover/ai-tools-kenya.html" referrerPolicy="no-referrer" className="text-surface-muted hover:text-jenga-400 transition-colors">AI tool guides</a>
-          <Link to="/partner" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Submit a tool</Link>
-          <Link to="/support" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Support</Link>
-          <Link to="/documentation" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Documentation</Link>
-          <Link to="/privacy" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Privacy</Link>
-          <Link to="/terms" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Terms</Link>
-          <Link to="/api" className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">API</Link>
+          <a href="/discover/ai-tools-kenya.html" referrerPolicy="no-referrer" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors">AI tool guides</a>
+          <Link to="/partner" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Submit a tool</Link>
+          <Link to="/support" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Support</Link>
+          <Link to="/documentation" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Documentation</Link>
+          <Link to="/privacy" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Privacy</Link>
+          <Link to="/terms" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">Terms</Link>
+          <Link to="/api" className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100">API</Link>
           <button
             onClick={onOpenShare}
-            className="text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100 cursor-pointer flex items-center gap-1.5"
+            className="inline-flex items-center min-h-11 text-surface-muted hover:text-jenga-400 transition-colors opacity-80 hover:opacity-100 cursor-pointer gap-1.5"
           >
             <Share2 className="w-3.5 h-3.5 text-jenga-500" />
             <span>Share Card</span>
@@ -284,7 +290,8 @@ const Footer: React.FC<FooterProps> = ({ onOpenShare }) => (
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const showDecorations = useDeferredDecorations();

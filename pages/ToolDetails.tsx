@@ -202,18 +202,13 @@ export const ToolDetails: React.FC = () => {
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative min-h-[450px] lg:h-[450px] py-20 lg:py-0 w-full overflow-hidden"
+        className="relative w-full overflow-hidden bg-dark-950"
       >
-        <div className="absolute inset-0 bg-dark-950 z-10" />
-        
-        <div className="absolute top-6 left-4 md:left-8 z-20">
-            <Link to="/" className="flex items-center space-x-2 text-surface-text hover:text-jenga-500 transition-colors bg-dark-800 px-4 py-2 rounded-none border-2 border-dark-600 font-mono uppercase tracking-widest text-xs">
+        <div className="container mx-auto px-4 md:px-8 pt-8 pb-10">
+            <Link to="/" className="inline-flex items-center space-x-2 text-surface-text hover:text-jenga-500 transition-colors bg-dark-800 px-4 py-2 mb-8 rounded-none border-2 border-dark-600 font-mono uppercase tracking-widest text-xs min-h-11">
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Forge</span>
             </Link>
-        </div>
-
-        <div className="absolute bottom-0 left-0 w-full z-20 px-4 md:px-8 pb-10 container mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
                 <div className="max-w-2xl">
                     <div className="flex items-center space-x-3 mb-4">

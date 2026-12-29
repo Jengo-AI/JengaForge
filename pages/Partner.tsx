@@ -109,10 +109,10 @@ export const Partner: React.FC = () => {
           </div>
 
           <label htmlFor={consentId} className="flex items-start gap-3 text-xs font-mono text-surface-muted leading-relaxed">
-            <input id={consentId} type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1" required />
+            <input id={consentId} type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 w-5 h-5 shrink-0" required />
             <span>
               I agree that Jengo AI may store this note and email address in Cloud Firestore so the team can review it and reply. Read the{' '}
-              <Link to="/privacy" className="text-jenga-400 underline">privacy note</Link>.
+              <Link to="/privacy" className="inline-flex items-center min-h-11 text-jenga-400 underline">privacy note</Link>.
             </span>
           </label>
 

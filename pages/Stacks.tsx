@@ -106,7 +106,7 @@ export const Stacks: React.FC = () => {
         <div className="w-20 h-20 bg-dark-800 border-4 border-dark-600 rounded-none flex items-center justify-center mx-auto mb-6">
             <LogIn className="w-10 h-10 text-surface-muted" />
         </div>
-        <h1 className="text-4xl font-black text-surface-text mb-4 uppercase tracking-widest">Authentication Required</h1>
+        <h1 className="text-3xl sm:text-4xl font-black text-surface-text mb-4 uppercase tracking-widest break-words">Authentication Required</h1>
         <p className="text-surface-muted text-lg mb-10 max-w-md mx-auto font-mono">
             Sign in to save private stacks. Only you can open a stack until you turn on link sharing.
         </p>

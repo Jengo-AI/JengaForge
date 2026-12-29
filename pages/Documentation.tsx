@@ -12,7 +12,7 @@ export const Documentation: React.FC = () => {
             <BookOpen className="w-10 h-10 md:w-16 md:h-16 text-jenga-500" />
             Platform Docs
           </h1>
-          <p className="text-surface-muted font-mono uppercase tracking-widest text-jenga-500">JengaForge Manual / Version 4.1 (October 2026)</p>
+          <p className="text-surface-muted font-mono uppercase tracking-widest text-jenga-500">JengaForge Manual / Version 4.1 (December 2026)</p>
         </div>
 
         <section className="space-y-8">

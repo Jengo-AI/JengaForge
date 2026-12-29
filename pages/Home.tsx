@@ -168,7 +168,7 @@ export const Home: React.FC = () => {
                 type="text"
                 aria-label="Search the AI tool directory"
                 className="block w-full pl-12 pr-4 py-4 md:py-5 bg-dark-800 border-2 border-dark-600 rounded-none text-surface-text placeholder-surface-muted focus:outline-none focus:ring-0 focus:border-jenga-500 transition-all text-sm md:text-lg font-mono uppercase tracking-widest"
-                placeholder="Search Claude, DeepSeek, or video tools..."
+                placeholder="Search tools..."
                 value={searchTerm}
                 onChange={(e) => {
                   updateFilters({ q: e.target.value });
@@ -413,7 +413,7 @@ export const Home: React.FC = () => {
               updateFilters({ category: ToolCategory.AGENT });
               window.scrollTo({ top: 500, behavior: 'smooth' });
             }} 
-            className="text-jenga-500 hover:text-jenga-400 flex items-center gap-1 font-mono font-bold uppercase tracking-widest whitespace-nowrap text-sm"
+            className="text-jenga-500 hover:text-jenga-400 flex items-center gap-1 font-mono font-bold uppercase tracking-widest whitespace-nowrap text-sm min-h-11"
           >
             View all agents <ArrowRight className="w-4 h-4" />
           </button>

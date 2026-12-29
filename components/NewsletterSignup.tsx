@@ -88,12 +88,12 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({ source, comp
           type="checkbox"
           checked={consent}
           onChange={(event) => setConsent(event.target.checked)}
-          className="mt-1"
+          className="mt-1 w-5 h-5 shrink-0"
           required
         />
         <span>
           I agree to receive weekly JengaForge emails about new and updated AI tools. Jengo AI stores this email in Cloud Firestore for that purpose only. Read the{' '}
-          <Link to="/privacy" className="text-jenga-400 underline">privacy note</Link>.
+          <Link to="/privacy" className="inline-flex items-center min-h-11 text-jenga-400 underline">privacy note</Link>.
         </span>
       </label>
 
