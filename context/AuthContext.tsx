@@ -2,12 +2,11 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
-import { firebaseClient, FIREBASE_UNAVAILABLE, isProductionFirebase } from '../firebase';
+import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from 'firebase/firestore';
 import { isValidHttpUrl, sanitizeProfileUpdates, normalizeIsoTimestamp } from '../services/securityUtils';
 import { handleFirestoreError, OperationType } from '../services/firebaseErrors';
-import { stackService } from '../services/stackService';
 
 interface AuthContextType {
   user: User | null;
@@ -35,17 +34,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!firebaseClient) return;
     const { auth, db } = firebaseClient;
     let unsubscribeSnapshot: (() => void) | null = null;
+    let authGeneration = 0;
 
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      const generation = ++authGeneration;
+      const isCurrent = () => generation === authGeneration && auth.currentUser === firebaseUser;
+      setUser(null);
+      setAuthError(null);
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
       }
 
       if (firebaseUser) {
+        setIsAuthReady(false);
         const userRef = doc(db, 'users', firebaseUser.uid);
         unsubscribeSnapshot = onSnapshot(userRef, (docSnap) => {
-          if (docSnap.exists()) {
+          if (isCurrent() && docSnap.exists()) {
             const data = docSnap.data();
             setUser({
               ...data,
@@ -54,6 +59,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             } as User);
           }
         }, (error) => {
+          if (!isCurrent()) return;
           try {
             handleFirestoreError(error, OperationType.GET);
           } catch (e) {
@@ -64,6 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Initial fetch/create
         try {
           const docSnap = await getDoc(userRef);
+          if (!isCurrent()) return;
           if (!docSnap.exists()) {
             const fallbackAvatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${firebaseUser.uid}`;
             const rawAvatar = firebaseUser.photoURL?.trim() || '';
@@ -81,6 +88,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               stacksCreated: 0
             };
             await setDoc(userRef, firestorePayload);
+            if (!isCurrent()) return;
             setUser({
               ...firestorePayload,
               joinedAt: new Date().toISOString(),
@@ -94,32 +102,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             } as User);
           }
 
-          // Migrate any legacy local storage stacks to user's Firestore collection
-          try {
-            const legacyLocalStacks = isProductionFirebase ? localStorage.getItem('user_stacks') : null;
-            if (legacyLocalStacks) {
-              const parsed = JSON.parse(legacyLocalStacks);
-              if (Array.isArray(parsed) && parsed.length > 0) {
-                for (const stack of parsed) {
-                  if (stack?.name) {
-                    await stackService.createStack(stack.name, stack.toolIds || stack.tools || []);
-                  }
-                }
-              }
-              localStorage.removeItem('user_stacks');
-            }
-          } catch {
-            console.warn("Local stack migration did not finish.");
-            if (isProductionFirebase) localStorage.removeItem('user_stacks');
-          }
         } catch (error) {
+          if (!isCurrent()) return;
           try {
             handleFirestoreError(error, OperationType.GET);
           } catch (e) {
             setAuthError(e as Error);
           }
         }
-        setIsAuthReady(true);
+        if (isCurrent()) setIsAuthReady(true);
       } else {
         setUser(null);
         setIsAuthReady(true);
@@ -127,6 +118,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     return () => {
+      authGeneration++;
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
       }

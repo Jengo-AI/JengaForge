@@ -1,8 +1,9 @@
-import { collection, doc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from 'firebase/firestore';
+import { collection, doc, getDocs, getDoc, getDocFromServer, setDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from 'firebase/firestore';
 import { firebaseClient, FIREBASE_UNAVAILABLE } from '../firebase';
 import { handleFirestoreError, OperationType } from './firebaseErrors';
 import { TOOLS_REGISTRY } from '../constants';
 import { normalizeIsoTimestamp } from './securityUtils';
+import { legacyStackId, saveLegacyStackCopy, type LegacyStackDraft } from './legacyStackImport';
 
 export interface UserStack {
   id: string;
@@ -22,6 +23,41 @@ export function filterCanonicalToolIds(ids: unknown[]): string[] {
     .filter((id): id is string => typeof id === 'string' && CANONICAL_TOOL_IDS.has(id.trim()))
     .map(id => id.trim())
     .slice(0, 100);
+}
+
+// Capture the actual Firebase session before copying. Do not derive the owner
+// again after an await, even if the destination UI has already switched users.
+export function legacyStackDestination(uid: string, email: string) {
+  const client = firebaseClient;
+  const session = client?.auth.currentUser;
+  if (!client || !session || session.uid !== uid || session.email !== email) return null;
+  const isCurrent = () => client.auth.currentUser === session;
+  return {
+    uid,
+    isCurrent,
+    async save(draft: LegacyStackDraft) {
+      const toolIds = filterCanonicalToolIds(draft.toolIds);
+      if (!/^[a-f0-9]{64}$/.test(draft.key) || !draft.name || draft.name.length > 99 ||
+        toolIds.length !== draft.toolIds.length) throw new Error('Invalid browser draft');
+      const id = await legacyStackId(uid, draft.key);
+      if (!isCurrent()) throw new Error('Destination session ended');
+      const ref = doc(client.db, 'stacks', id);
+      const alreadyCopied = async () => {
+        try {
+          const prior = await getDocFromServer(ref);
+          return isCurrent() && prior.exists() && prior.data().id === id && prior.data().userId === uid;
+        } catch (error) {
+          // Existing rules also deny reads of missing private documents.
+          if ((error as { code?: string } | null)?.code === 'permission-denied') return false;
+          throw error;
+        }
+      };
+      await saveLegacyStackCopy(isCurrent, alreadyCopied, async () => {
+        await setDoc(ref, { id, userId: uid, name: draft.name, toolIds, shared: false,
+          createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      });
+    },
+  };
 }
 
 export const stackService = {
