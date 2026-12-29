@@ -1,6 +1,6 @@
 import express from "express";
-import { configureSecurity, apiLimiter, requestLogger, errorHandler } from "../server/middleware/security.js";
-import { apiRouter } from "../server/routes/apiRoutes.js";
+import { configureSecurity, createRateLimiters, requestLogger, errorHandler } from "../server/middleware/security.js";
+import { createApiRouter } from "../server/routes/apiRoutes.js";
 
 const app = express();
 const origin = "http://jengaforge.invalid";
@@ -25,9 +25,11 @@ app.use((req, res, next) => {
   next();
 });
 
+const limiters = createRateLimiters();
+const apiRouter = createApiRouter(limiters);
 configureSecurity(app);
 app.use(requestLogger);
-app.use("/api", apiLimiter, apiRouter);
+app.use("/api", limiters.apiLimiter, apiRouter);
 app.use((_req, res) => {
   res.status(404).json({ error: "API route not found." });
 });
